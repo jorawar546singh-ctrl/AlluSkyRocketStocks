@@ -1,121 +1,138 @@
 {
-  "generated_at": "2026-11-27T17:15:49-07:00",
-  "source_scrape_at": "2026-11-27T14:36:33-07:00",
+  "generated_at": "2026-11-30T17:20:06-07:00",
+  "source_scrape_at": "2026-11-30T14:33:18-07:00",
   "qualifiers": [
     {
-      "ticker": "TGLS",
-      "name": "Tecnoglass Holdings Inc",
-      "close": 59.35,
-      "max_buy": 59.6,
-      "stop": 53.41,
-      "lock": 65.28,
-      "box_top": 57.86,
-      "volume_ratio": 1.94,
-      "catalyst": "Q3 beat (record rev, record $1.43B backlog, FY guide raised); joins S&P SmallCap 600 on Dec 1 (possible index buying); Sidoti PT to $69. Extended run: ~+57% in 30 days, at 52-wk high, closed +3.6% today on 1.94x vol -- chasing risk. Also qualified Nov 25 (not new). Not in scanner signals.",
-      "earnings_date": "2027-02-25",
+      "ticker": "BEPC",
+      "name": "Brookfield Renewable Corp",
+      "close": 33.09,
+      "max_buy": 33.19,
+      "stop": 29.78,
+      "lock": 36.4,
+      "box_top": 32.22,
+      "volume_ratio": 1.73,
+      "catalyst": "Declared $0.392 quarterly dividend (Nov 29); TD Cowen named it a 2027 best stock idea; planned simplification/restructuring; US-listed share breakout on 1.73x vol. Dividend record date Dec 8 / pay Dec 21. Stock still 27% off 52-wk high. Not in AlluSkyRocketStocks scanner signals (only this pipeline).",
+      "earnings_date": null,
       "reddit": {
         "sentiment": "mixed",
-        "note": "Info only; not a buy rule. 5 search hits (1 in target subs); undated, recency unverified"
+        "note": "Info only; not a buy rule. 5 search hits (3 in target subs); recency unverified"
+      },
+      "source": "pipeline"
+    },
+    {
+      "ticker": "NET",
+      "name": "Cloudflare Inc",
+      "close": 331.75,
+      "max_buy": 336.3,
+      "stop": 298.57,
+      "lock": 364.93,
+      "box_top": 326.5,
+      "volume_ratio": 1.84,
+      "catalyst": "No company-specific news: Nov 30 sector-wide cybersecurity rally (+~10-12%) on an AI/encryption scare headline; Q3 beat Nov 5 already priced. Sympathy-spike breakout, chasing risk; confirm it holds. Not in AlluSkyRocketStocks scanner signals (only this pipeline).",
+      "earnings_date": null,
+      "reddit": {
+        "sentiment": "bullish",
+        "note": "Info only; not a buy rule. 5 search hits (2 in target subs); recency unverified"
       },
       "source": "pipeline"
     }
   ],
   "trending": [
     {
-      "ticker": "KNTK",
-      "name": "Kinetik Holdings Inc",
-      "price": 59.76,
-      "pct_change": 9.25,
-      "volume": 2294671,
+      "ticker": "SMMT",
+      "name": "Summit Therapeutics Inc",
+      "price": 20.41,
+      "pct_change": 92.0,
+      "volume": 62905763,
+      "source": "Finviz screen, Nasdaq top gainers",
+      "status_note": "extended 12.5% over box top 18.15 (max buy 18.69, 9.40x vol); wait for a new box; 30% off 52-wk high; $16.3B | close 20.41 | Reddit (info only): bullish"
+    },
+    {
+      "ticker": "LIND",
+      "name": "Lindblad Expeditions Holdings Inc",
+      "price": 40.56,
+      "pct_change": 24.84,
+      "volume": 13592507,
       "source": "Finviz screen",
-      "status_note": "extended 6.5% over box top 56.13 on 1.83x vol; +9.25% on reports Targa Resources is in talks to buy it (~$9B) -- buyout/takeover talk, not buyable | close 59.76 | Reddit (info only): mixed"
+      "status_note": "extended 12.1% over box top 36.19 (max buy 37.28, 15.12x vol); wait for a new box; 0% off 52-wk high; $2.7B | close 40.56 | Reddit (info only): mixed"
     },
     {
-      "ticker": "AMTM",
-      "name": "Amentum Holdings Inc",
-      "price": 24.71,
-      "pct_change": -0.6,
-      "volume": 3153318,
+      "ticker": "NET",
+      "name": "Cloudflare Inc",
+      "price": 331.75,
+      "pct_change": 11.78,
+      "volume": 6565705,
       "source": "Finviz screen",
-      "status_note": "3.4% under 14-day box top 25.57 (1.51x vol); needs close above 25.57 on >=1.5x vol (max buy 26.34); 35% off 52-wk high; $6.0B | close 24.71 | Reddit (info only): none"
+      "status_note": "passed all filters -- see Pipeline picks"
     },
     {
-      "ticker": "AEHL",
-      "name": "Antelope Enterprise Holdings Limited",
-      "price": 12.9,
-      "pct_change": 80.67,
-      "volume": null,
-      "source": "Nasdaq top gainers",
-      "status_note": "under $300M market cap ($245M) | close 12.9 | Reddit (info only): bullish"
+      "ticker": "LSCC",
+      "name": "Lattice Semiconductor Corp",
+      "price": 114.41,
+      "pct_change": 10.41,
+      "volume": 3670782,
+      "source": "Finviz screen",
+      "status_note": "7.1% under 14-day box top 123.18 (1.54x vol); needs close above 123.18 on >=1.5x vol (max buy 126.88); 27% off 52-wk high; $16.3B | close 114.41 | Reddit (info only): mixed"
     },
     {
-      "ticker": "SNDK",
-      "name": "Sandisk Corporation Common Stock",
-      "price": 85.36,
-      "pct_change": 15.96,
-      "volume": 97645466,
-      "source": "Nasdaq most active (shares), Nasdaq most active ($)",
-      "status_note": "41.8% under 14-day box top 126.38 (1.45x vol); needs close above 126.38 on >=1.5x vol (max buy 130.17); downtrend (below falling 50-day avg); 75% off 52-wk high; $97.2B | close 73.61 | Reddit (info only): bearish"
+      "ticker": "PANW",
+      "name": "Palo Alto Networks Inc",
+      "price": 403.96,
+      "pct_change": 10.14,
+      "volume": 12202287,
+      "source": "Finviz screen",
+      "status_note": "extended 9.2% over box top 370.00 (max buy 381.10, 1.83x vol); wait for a new box; 7% off 52-wk high; $331.6B | close 403.96 | Reddit (info only): bearish"
     },
     {
-      "ticker": "ANT",
-      "name": "Anthropic, PBC Class A Common Stock",
-      "price": 91.88,
-      "pct_change": 10.98,
-      "volume": 143652368,
-      "source": "Nasdaq most active (shares), Nasdaq most active ($)",
-      "status_note": "no price data -- check manually | close None | Reddit (info only): bullish"
+      "ticker": "WDC",
+      "name": "Western Digital Corp",
+      "price": 321.63,
+      "pct_change": 10.11,
+      "volume": 14857820,
+      "source": "Finviz screen",
+      "status_note": "breakout but fading (below falling 50-day avg 359.95); downtrend (below falling 50-day avg); 60% off 52-wk high; $120.4B | close 321.63 | Reddit (info only): mixed"
     },
     {
-      "ticker": "MU",
-      "name": "Micron Technology, Inc.",
-      "price": 646.95,
-      "pct_change": 7.6,
-      "volume": null,
-      "source": "Nasdaq most active ($)",
-      "status_note": "21.8% under 14-day box top 827.58 (0.88x vol); needs close above 827.58 on >=1.5x vol (max buy 852.41); downtrend (below falling 50-day avg); 48% off 52-wk high; $828.7B | close 646.95 | Reddit (info only): mixed"
+      "ticker": "ZS",
+      "name": "Zscaler Inc",
+      "price": 260.46,
+      "pct_change": 8.76,
+      "volume": 5178546,
+      "source": "Finviz screen",
+      "status_note": "extended 5.1% over box top 247.90 (max buy 255.34, 1.65x vol); wait for a new box; 3% off 52-wk high; $42.8B | close 260.46 | Reddit (info only): bullish"
     },
     {
-      "ticker": "INTC",
-      "name": "Intel Corporation",
-      "price": 57.4,
-      "pct_change": 5.38,
-      "volume": 76482987,
-      "source": "Nasdaq most active (shares), Nasdaq most active ($)",
-      "status_note": "10.4% under 14-day box top 64.06 (0.60x vol); needs close above 64.06 on >=1.5x vol (max buy 65.98); downtrend (below falling 50-day avg); 60% off 52-wk high; $305.1B | close 57.4 | Reddit (info only): mixed"
+      "ticker": "QNT",
+      "name": "Quantinuum Inc",
+      "price": 36.95,
+      "pct_change": 8.61,
+      "volume": 3687216,
+      "source": "Finviz screen",
+      "status_note": "16.6% under 14-day box top 44.30 (1.50x vol); needs close above 44.30 on >=1.5x vol (max buy 45.63); downtrend (below falling 50-day avg); 57% off 52-wk high; $9.8B | close 36.95 | Reddit (info only): mixed"
     },
     {
-      "ticker": "TSLA",
-      "name": "Tesla, Inc.",
-      "price": 400.0,
-      "pct_change": 5.22,
-      "volume": null,
-      "source": "Nasdaq most active ($)",
-      "status_note": "1.1% under 14-day box top 404.40 (0.73x vol); needs close above 404.40 on >=1.5x vol (max buy 416.53); 20% off 52-wk high; $1.58T | close 400.0 | Reddit (info only): bullish"
+      "ticker": "COHR",
+      "name": "Coherent Corp",
+      "price": 242.64,
+      "pct_change": 8.42,
+      "volume": 12822041,
+      "source": "Finviz screen",
+      "status_note": "1.3% under 14-day box top 245.73 (1.49x vol); needs close above 245.73 on >=1.5x vol (max buy 253.10); downtrend (below falling 50-day avg); 45% off 52-wk high; $47.8B | close 242.64 | Reddit (info only): mixed"
     },
     {
-      "ticker": "SPCX",
-      "name": "Space Exploration Technologies Corp. Class A Common Stock",
-      "price": 133.59,
-      "pct_change": 4.83,
-      "volume": null,
-      "source": "Nasdaq most active ($)",
-      "status_note": "9.5% under 14-day box top 147.60 (0.49x vol); needs close above 147.60 on >=1.5x vol (max buy 152.03); downtrend (below falling 50-day avg); 41% off 52-wk high; $1.81T | close 133.59"
-    },
-    {
-      "ticker": "AMD",
-      "name": "Advanced Micro Devices, Inc.",
-      "price": 424.54,
-      "pct_change": 4.56,
-      "volume": null,
-      "source": "Nasdaq most active ($)",
-      "status_note": "28.5% under 14-day box top 594.00 (0.71x vol); needs close above 594.00 on >=1.5x vol (max buy 611.82); downtrend (below falling 50-day avg); 36% off 52-wk high; $696.3B | close 424.54 | Reddit (info only): none"
+      "ticker": "REPL",
+      "name": "Replimune Group Inc",
+      "price": 24.32,
+      "pct_change": 8.14,
+      "volume": 4174775,
+      "source": "Finviz screen",
+      "status_note": "extended 3.3% over box top 23.54 (max buy 24.25, 1.63x vol); wait for a new box; 1% off 52-wk high; $2.3B | close 24.32 | Reddit (info only): bullish"
     }
   ],
   "holding_notes": [
     {
       "ticker": "DEO",
-      "note": "hold; close 101.70 (entry 100.69), stop 90.41, lock 110.76 not reached; 1.0% under 14-day box top 102.72 on 0.37x vol; earnings 2027-01-28. Reddit/YouTube/news: nothing material found for DEO in today's files."
+      "note": "Holding (51 sh @100.69), close 100.31, stop 94.68, lock 110.76 not reached. 2.3% under new box top 102.72 on 0.85x vol; no stop raise. News: only Nov 5 trading update (sales beat, turnaround under new CEO) and analyst notes (TD Cowen reiterate; Zacks/SA downgrades); Reddit mixed, old bearish threads, info only. Nothing new today."
     }
   ],
   "youtube": {
@@ -123,9 +140,15 @@
       "handle": "@ZipTrader",
       "url": "https://www.youtube.com/@ziptrader"
     },
-    "checked_at": "2026-11-27T16:33:54-07:00",
-    "asof_close": "2026-11-27",
+    "checked_at": "2026-11-30T16:35:36-07:00",
+    "asof_close": "2026-11-30",
     "videos": [
+      {
+        "video_id": "d7O0_LxCuEs",
+        "title": "This Is A Once In A 100 Year Investment Opportunity.",
+        "url": "https://www.youtube.com/watch?v=d7O0_LxCuEs",
+        "published_at": "2026-11-29"
+      },
       {
         "video_id": "TYPcEac-MTw",
         "title": "THE #1 CRASHED STOCK TO BUY NOW",
@@ -134,6 +157,26 @@
       }
     ],
     "stocks": [
+      {
+        "ticker": "NVDA",
+        "company": "NVIDIA Corp",
+        "stance": "bullish",
+        "context": "'Nvidia drama' fear: board said Nov 17 no plan to bring Jensen Huang back, reversed 6 days later (+31.5% on Nov 23); he is due before Congress in ~a week. Calls it noise; next big chip still on track for next year. Was down almost half from its Oct high at the Nov 20 low.",
+        "timestamp": "14:30",
+        "creator_level": null,
+        "video_id": "d7O0_LxCuEs",
+        "video_title": "This Is A Once In A 100 Year Investment Opportunity.",
+        "video_url": "https://www.youtube.com/watch?v=d7O0_LxCuEs",
+        "status": "watch",
+        "note": "15.2% under 14-day box top 179.92 (1.37x vol); needs close above 179.92 on >=1.5x vol (max buy 185.32); downtrend (below falling 50-day avg); 37% off 52-wk high; $3.68T",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 179.92,
+        "volume_ratio": 1.37,
+        "close": 152.55,
+        "earnings_date": null
+      },
       {
         "ticker": "CRWV",
         "company": "CoreWeave Inc",
@@ -145,13 +188,13 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "watch",
-        "note": "28.8% under 14-day box top 62.03 (0.70x vol); needs close above 62.03 on >=1.5x vol (max buy 63.89); downtrend (below falling 50-day avg); 68% off 52-wk high; $24.6B",
+        "note": "22.7% under 14-day box top 62.03 (1.11x vol); needs close above 62.03 on >=1.5x vol (max buy 63.89); downtrend (below falling 50-day avg); 65% off 52-wk high; $26.7B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 62.03,
-        "volume_ratio": 0.7,
-        "close": 44.15,
+        "volume_ratio": 1.11,
+        "close": 47.96,
         "earnings_date": null
       },
       {
@@ -165,7 +208,7 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "watch",
-        "note": "41.8% under 14-day box top 126.38 (1.45x vol); needs close above 126.38 on >=1.5x vol (max buy 130.17); downtrend (below falling 50-day avg); 75% off 52-wk high; $97.2B",
+        "note": "41.8% under 14-day box top 126.38 (1.45x vol); needs close above 126.38 on >=1.5x vol (max buy 130.17); downtrend (below falling 50-day avg); 75% off 52-wk high; $102.2B",
         "max_buy": null,
         "stop": null,
         "lock": null,
@@ -185,13 +228,13 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "watch",
-        "note": "25.2% under 14-day box top 217.85 (0.58x vol); needs close above 217.85 on >=1.5x vol (max buy 224.38); downtrend (below falling 50-day avg); 54% off 52-wk high; $48.2B",
+        "note": "11.7% under 14-day box top 217.85 (1.45x vol); needs close above 217.85 on >=1.5x vol (max buy 224.38); downtrend (below falling 50-day avg); 45% off 52-wk high; $56.9B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 217.85,
-        "volume_ratio": 0.58,
-        "close": 163.02,
+        "volume_ratio": 1.45,
+        "close": 192.42,
         "earnings_date": null
       },
       {
@@ -205,34 +248,14 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "watch",
-        "note": "28.5% under 14-day box top 594.00 (0.71x vol); needs close above 594.00 on >=1.5x vol (max buy 611.82); downtrend (below falling 50-day avg); 36% off 52-wk high; $696.3B",
+        "note": "28.0% under 14-day box top 594.00 (0.90x vol); needs close above 594.00 on >=1.5x vol (max buy 611.82); downtrend (below falling 50-day avg); 35% off 52-wk high; $701.6B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 594.0,
-        "volume_ratio": 0.71,
-        "close": 424.54,
+        "volume_ratio": 0.9,
+        "close": 427.78,
         "earnings_date": "2027-02-02"
-      },
-      {
-        "ticker": "NVDA",
-        "company": "NVIDIA Corp",
-        "stance": "bullish",
-        "context": "Fell ~47% from high, then +31% Monday as Jensen Huang returned; CUDA moat, Vera Rubin systems, last Q rev $115.8B (+103%), $130B guide; expects volatility/investigations short term, 'great dip buy' long term.",
-        "timestamp": "13:31",
-        "creator_level": null,
-        "video_id": "TYPcEac-MTw",
-        "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
-        "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
-        "status": "watch",
-        "note": "22.8% under 14-day box top 194.90 (0.92x vol); needs close above 194.90 on >=1.5x vol (max buy 200.75); downtrend (below falling 50-day avg); 38% off 52-wk high; $3.63T",
-        "max_buy": null,
-        "stop": null,
-        "lock": null,
-        "box_top": 194.9,
-        "volume_ratio": 0.92,
-        "close": 150.49,
-        "earnings_date": null
       },
       {
         "ticker": "NVTS",
@@ -245,18 +268,74 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "excluded",
-        "note": "under $10 (close 7.26); playbook skips it",
+        "note": "under $10 (close 7.46); playbook skips it",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 10.4,
-        "volume_ratio": 0.53,
-        "close": 7.26,
+        "volume_ratio": 0.99,
+        "close": 7.46,
         "earnings_date": null
       }
     ],
     "sponsored_excluded": [],
     "other_assets": [
+      {
+        "name": "S&P 500",
+        "type": "index",
+        "timestamp": "1:31",
+        "context": "Down 7 straight sessions Nov 12-20 (-3.7% on Nov 20), +4.7% Nov 23; -3.7% for November as of Nov 27, ~7% below the Oct 6 record.",
+        "video_id": "d7O0_LxCuEs"
+      },
+      {
+        "name": "Nasdaq 100",
+        "type": "index",
+        "timestamp": "3:36",
+        "context": "+~7% on Nov 23; down almost 6% for November.",
+        "video_id": "d7O0_LxCuEs"
+      },
+      {
+        "name": "3x leveraged ETFs",
+        "type": "etf",
+        "timestamp": "20:57",
+        "context": "Warned they decay in volatile markets; avoid margin.",
+        "video_id": "d7O0_LxCuEs"
+      },
+      {
+        "name": "10-year Treasury yield",
+        "type": "bond",
+        "timestamp": "13:21",
+        "context": "4.94% on Nov 27, same as end of October.",
+        "video_id": "d7O0_LxCuEs"
+      },
+      {
+        "name": "SpaceX",
+        "type": "recent IPO (ticker not stated)",
+        "timestamp": "15:53",
+        "context": "Up to ~800M shares unlock Dec 8; could weigh on the stock/market for weeks.",
+        "video_id": "d7O0_LxCuEs"
+      },
+      {
+        "name": "Anthropic",
+        "type": "recent IPO (ticker not stated)",
+        "timestamp": "15:53",
+        "context": "Insider selling allowed in waves from Dec 15.",
+        "video_id": "d7O0_LxCuEs"
+      },
+      {
+        "name": "Commonwealth Fusion",
+        "type": "private",
+        "timestamp": "19:26",
+        "context": "Plans to turn on its fusion machine in 2027.",
+        "video_id": "d7O0_LxCuEs"
+      },
+      {
+        "name": "METR (AI research firm)",
+        "type": "private",
+        "timestamp": "8:13",
+        "context": "AI task-length benchmark doubling every ~3.5 months.",
+        "video_id": "d7O0_LxCuEs"
+      },
       {
         "name": "OpenAI",
         "type": "private",
