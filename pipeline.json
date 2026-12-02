@@ -1,138 +1,138 @@
 {
-  "generated_at": "2026-11-30T17:20:06-07:00",
-  "source_scrape_at": "2026-11-30T14:33:18-07:00",
+  "generated_at": "2026-12-01T17:16:20-07:00",
+  "source_scrape_at": "2026-12-01T14:36:46-07:00",
   "qualifiers": [
     {
       "ticker": "BEPC",
       "name": "Brookfield Renewable Corp",
-      "close": 33.09,
-      "max_buy": 33.19,
-      "stop": 29.78,
-      "lock": 36.4,
-      "box_top": 32.22,
-      "volume_ratio": 1.73,
-      "catalyst": "Declared $0.392 quarterly dividend (Nov 29); TD Cowen named it a 2027 best stock idea; planned simplification/restructuring; US-listed share breakout on 1.73x vol. Dividend record date Dec 8 / pay Dec 21. Stock still 27% off 52-wk high. Not in AlluSkyRocketStocks scanner signals (only this pipeline).",
+      "close": 33.98,
+      "max_buy": 34.21,
+      "stop": 30.58,
+      "lock": 37.38,
+      "box_top": 33.21,
+      "volume_ratio": 1.92,
+      "catalyst": "Up ~4.5-2.7% on 1.9x vol: TD Cowen named it a 2027 best idea; declared $0.392 quarterly dividend (record Dec 8, pay Dec 21); amended simplification plan, shareholder vote Dec 9 (event risk). Second day as qualifier (also Nov 30). Not among known AlluSkyRocketStocks scanner signals (only this pipeline).",
       "earnings_date": null,
       "reddit": {
-        "sentiment": "mixed",
-        "note": "Info only; not a buy rule. 5 search hits (3 in target subs); recency unverified"
+        "sentiment": "bullish",
+        "note": "Info only; not a buy rule. 5 search hits (1 in target subs); recency unverified, likely low in last 2 days"
       },
       "source": "pipeline"
     },
     {
-      "ticker": "NET",
-      "name": "Cloudflare Inc",
-      "close": 331.75,
-      "max_buy": 336.3,
-      "stop": 298.57,
-      "lock": 364.93,
-      "box_top": 326.5,
-      "volume_ratio": 1.84,
-      "catalyst": "No company-specific news: Nov 30 sector-wide cybersecurity rally (+~10-12%) on an AI/encryption scare headline; Q3 beat Nov 5 already priced. Sympathy-spike breakout, chasing risk; confirm it holds. Not in AlluSkyRocketStocks scanner signals (only this pipeline).",
+      "ticker": "EL",
+      "name": "Estee Lauder Cos. Inc",
+      "close": 116.46,
+      "max_buy": 118.7,
+      "stop": 104.81,
+      "lock": 128.11,
+      "box_top": 115.24,
+      "volume_ratio": 1.52,
+      "catalyst": "Sixth straight up day (~+16% run) after Q1 beat/raised guidance on China and margin improvement; Raymond James Buy PT $120; Goldman removed it from Conviction List today but kept Buy. Close 116.46 is only 1.52x vol, borderline; near analyst consensus PT 116.49, so chase risk. Not among known AlluSkyRocketStocks scanner signals (only this pipeline).",
       "earnings_date": null,
       "reddit": {
-        "sentiment": "bullish",
-        "note": "Info only; not a buy rule. 5 search hits (2 in target subs); recency unverified"
+        "sentiment": "mixed",
+        "note": "Info only; not a buy rule. 5 search hits (1 in target subs); recency unverified, likely low in last 2 days"
       },
       "source": "pipeline"
     }
   ],
   "trending": [
     {
-      "ticker": "SMMT",
-      "name": "Summit Therapeutics Inc",
-      "price": 20.41,
-      "pct_change": 92.0,
-      "volume": 62905763,
-      "source": "Finviz screen, Nasdaq top gainers",
-      "status_note": "extended 12.5% over box top 18.15 (max buy 18.69, 9.40x vol); wait for a new box; 30% off 52-wk high; $16.3B | close 20.41 | Reddit (info only): bullish"
+      "ticker": "BE",
+      "name": "Bloom Energy Corp",
+      "price": 227.22,
+      "pct_change": 18.09,
+      "volume": 41240314,
+      "source": "Finviz screen",
+      "status_note": "extended 4.3% over box top 217.85 (max buy 224.38, 2.52x vol); wait for a new box; 35% off 52-wk high; $67.2B | close 227.22 | Reddit (info only): mixed | ZipTrader (info only): on watch list"
     },
     {
-      "ticker": "LIND",
-      "name": "Lindblad Expeditions Holdings Inc",
-      "price": 40.56,
-      "pct_change": 24.84,
-      "volume": 13592507,
+      "ticker": "CBRS",
+      "name": "Cerebras Systems Inc",
+      "price": 116.77,
+      "pct_change": 17.29,
+      "volume": 33873676,
       "source": "Finviz screen",
-      "status_note": "extended 12.1% over box top 36.19 (max buy 37.28, 15.12x vol); wait for a new box; 0% off 52-wk high; $2.7B | close 40.56 | Reddit (info only): mixed"
+      "status_note": "3.0% under 14-day box top 120.44 (3.06x vol); needs close above 120.44 on >=1.5x vol (max buy 124.05); downtrend (below falling 50-day avg); 70% off 52-wk high; $26.8B | close 116.77 | Reddit (info only): mixed"
     },
     {
-      "ticker": "NET",
-      "name": "Cloudflare Inc",
-      "price": 331.75,
-      "pct_change": 11.78,
-      "volume": 6565705,
+      "ticker": "MTZ",
+      "name": "Mastec Inc",
+      "price": 181.93,
+      "pct_change": 13.97,
+      "volume": 2696256,
       "source": "Finviz screen",
-      "status_note": "passed all filters -- see Pipeline picks"
+      "status_note": "5.7% under 14-day box top 193.00 (1.64x vol); needs close above 193.00 on >=1.5x vol (max buy 198.79); downtrend (below falling 50-day avg); 59% off 52-wk high; $14.6B | close 181.93 | Reddit (info only): bullish"
     },
     {
-      "ticker": "LSCC",
-      "name": "Lattice Semiconductor Corp",
-      "price": 114.41,
-      "pct_change": 10.41,
-      "volume": 3670782,
+      "ticker": "PS",
+      "name": "Pershing Square Inc",
+      "price": 36.18,
+      "pct_change": 12.5,
+      "volume": 1277309,
       "source": "Finviz screen",
-      "status_note": "7.1% under 14-day box top 123.18 (1.54x vol); needs close above 123.18 on >=1.5x vol (max buy 126.88); 27% off 52-wk high; $16.3B | close 114.41 | Reddit (info only): mixed"
+      "status_note": "29.1% under 14-day box top 51.06 (2.37x vol); needs close above 51.06 on >=1.5x vol (max buy 52.59); downtrend (below falling 50-day avg); 40% off 52-wk high; $14.5B | close 36.18 | Reddit (info only): mixed"
     },
     {
-      "ticker": "PANW",
-      "name": "Palo Alto Networks Inc",
-      "price": 403.96,
-      "pct_change": 10.14,
-      "volume": 12202287,
+      "ticker": "IPGP",
+      "name": "IPG Photonics Corp",
+      "price": 71.06,
+      "pct_change": 7.34,
+      "volume": 690128,
       "source": "Finviz screen",
-      "status_note": "extended 9.2% over box top 370.00 (max buy 381.10, 1.83x vol); wait for a new box; 7% off 52-wk high; $331.6B | close 403.96 | Reddit (info only): bearish"
+      "status_note": "1.8% under 14-day box top 72.35 (1.94x vol); needs close above 72.35 on >=1.5x vol (max buy 74.52); downtrend (below falling 50-day avg); 54% off 52-wk high; $3.0B | close 71.06 | Reddit (info only): mixed"
     },
     {
-      "ticker": "WDC",
-      "name": "Western Digital Corp",
-      "price": 321.63,
-      "pct_change": 10.11,
-      "volume": 14857820,
+      "ticker": "WTTR",
+      "name": "Select Water Solutions Inc",
+      "price": 17.18,
+      "pct_change": 5.72,
+      "volume": 2639489,
       "source": "Finviz screen",
-      "status_note": "breakout but fading (below falling 50-day avg 359.95); downtrend (below falling 50-day avg); 60% off 52-wk high; $120.4B | close 321.63 | Reddit (info only): mixed"
+      "status_note": "breakout but fading (below falling 50-day avg 17.99); downtrend (below falling 50-day avg); 24% off 52-wk high; $2.3B | close 17.18 | Reddit (info only): bullish"
     },
     {
-      "ticker": "ZS",
-      "name": "Zscaler Inc",
-      "price": 260.46,
-      "pct_change": 8.76,
-      "volume": 5178546,
+      "ticker": "NEO",
+      "name": "Neogenomics Inc",
+      "price": 17.23,
+      "pct_change": 5.45,
+      "volume": 3011978,
       "source": "Finviz screen",
-      "status_note": "extended 5.1% over box top 247.90 (max buy 255.34, 1.65x vol); wait for a new box; 3% off 52-wk high; $42.8B | close 260.46 | Reddit (info only): bullish"
+      "status_note": "TRENDING UP, not yet buyable: 2.5% under 14-day box top 17.67 (1.57x vol); needs close above 17.67 on >=1.5x vol (max buy 18.20); 14% off 52-wk high; $2.2B | close 17.23 | Reddit (info only): bullish"
     },
     {
-      "ticker": "QNT",
-      "name": "Quantinuum Inc",
-      "price": 36.95,
-      "pct_change": 8.61,
-      "volume": 3687216,
+      "ticker": "PRAX",
+      "name": "Praxis Precision Medicines Inc",
+      "price": 389.36,
+      "pct_change": 5.38,
+      "volume": 815359,
       "source": "Finviz screen",
-      "status_note": "16.6% under 14-day box top 44.30 (1.50x vol); needs close above 44.30 on >=1.5x vol (max buy 45.63); downtrend (below falling 50-day avg); 57% off 52-wk high; $9.8B | close 36.95 | Reddit (info only): mixed"
+      "status_note": "extended 3.4% over box top 376.45 (max buy 387.74, 1.52x vol); wait for a new box; 1% off 52-wk high; $10.9B | close 389.36 | Reddit (info only): mixed"
     },
     {
-      "ticker": "COHR",
-      "name": "Coherent Corp",
-      "price": 242.64,
-      "pct_change": 8.42,
-      "volume": 12822041,
+      "ticker": "VCYT",
+      "name": "Veracyte Inc",
+      "price": 28.67,
+      "pct_change": 4.67,
+      "volume": 3445249,
       "source": "Finviz screen",
-      "status_note": "1.3% under 14-day box top 245.73 (1.49x vol); needs close above 245.73 on >=1.5x vol (max buy 253.10); downtrend (below falling 50-day avg); 45% off 52-wk high; $47.8B | close 242.64 | Reddit (info only): mixed"
+      "status_note": "extended 4.1% over box top 27.53 (max buy 28.36, 1.62x vol); wait for a new box; downtrend (below falling 50-day avg); 53% off 52-wk high; $2.3B | close 28.67 | Reddit (info only): bullish"
     },
     {
       "ticker": "REPL",
       "name": "Replimune Group Inc",
-      "price": 24.32,
-      "pct_change": 8.14,
-      "volume": 4174775,
+      "price": 25.35,
+      "pct_change": 4.24,
+      "volume": 3785177,
       "source": "Finviz screen",
-      "status_note": "extended 3.3% over box top 23.54 (max buy 24.25, 1.63x vol); wait for a new box; 1% off 52-wk high; $2.3B | close 24.32 | Reddit (info only): bullish"
+      "status_note": "extended 3.6% over box top 24.47 (max buy 25.20, 1.46x vol); wait for a new box; 0% off 52-wk high; $2.4B | close 25.35 | Reddit (info only): bullish"
     }
   ],
   "holding_notes": [
     {
       "ticker": "DEO",
-      "note": "Holding (51 sh @100.69), close 100.31, stop 94.68, lock 110.76 not reached. 2.3% under new box top 102.72 on 0.85x vol; no stop raise. News: only Nov 5 trading update (sales beat, turnaround under new CEO) and analyst notes (TD Cowen reiterate; Zacks/SA downgrades); Reddit mixed, old bearish threads, info only. Nothing new today."
+      "note": "Holding (51 sh @100.69), close 100.06, stop 94.68, lock 110.76 not reached. 2.6% under box top 102.72 on 0.82x vol; no stop raise. No new news or Reddit of note (info only)."
     }
   ],
   "youtube": {
@@ -140,9 +140,15 @@
       "handle": "@ZipTrader",
       "url": "https://www.youtube.com/@ziptrader"
     },
-    "checked_at": "2026-11-30T16:35:36-07:00",
-    "asof_close": "2026-11-30",
+    "checked_at": "2026-12-01T16:38:12-07:00",
+    "asof_close": "2026-12-01",
     "videos": [
+      {
+        "video_id": "yGkhPQ53Ajs",
+        "title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
+        "url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
+        "published_at": "2026-12-01"
+      },
       {
         "video_id": "d7O0_LxCuEs",
         "title": "This Is A Once In A 100 Year Investment Opportunity.",
@@ -158,23 +164,123 @@
     ],
     "stocks": [
       {
-        "ticker": "NVDA",
-        "company": "NVIDIA Corp",
+        "ticker": "TER",
+        "company": "Teradyne Inc",
         "stance": "bullish",
-        "context": "'Nvidia drama' fear: board said Nov 17 no plan to bring Jensen Huang back, reversed 6 days later (+31.5% on Nov 23); he is due before Congress in ~a week. Calls it noise; next big chip still on track for next year. Was down almost half from its Oct high at the Nov 20 low.",
-        "timestamp": "14:30",
+        "context": "Owns Universal Robots (factory robot arms); robot unit just had its best Q3 ever, though robots are a small part vs chip-test equipment. Down >50% from its high on market fear; 'I think this is a great dip buy'.",
+        "timestamp": "13:27",
         "creator_level": null,
-        "video_id": "d7O0_LxCuEs",
-        "video_title": "This Is A Once In A 100 Year Investment Opportunity.",
-        "video_url": "https://www.youtube.com/watch?v=d7O0_LxCuEs",
+        "video_id": "yGkhPQ53Ajs",
+        "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
+        "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
         "status": "watch",
-        "note": "15.2% under 14-day box top 179.92 (1.37x vol); needs close above 179.92 on >=1.5x vol (max buy 185.32); downtrend (below falling 50-day avg); 37% off 52-wk high; $3.68T",
+        "note": "9.0% under 14-day box top 273.22 (0.83x vol); needs close above 273.22 on >=1.5x vol (max buy 281.42); downtrend (below falling 50-day avg); 49% off 52-wk high; $38.8B",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 179.92,
-        "volume_ratio": 1.37,
-        "close": 152.55,
+        "box_top": 273.22,
+        "volume_ratio": 0.83,
+        "close": 248.67,
+        "earnings_date": null
+      },
+      {
+        "ticker": "SYM",
+        "company": "Symbotic Inc",
+        "stance": "bullish",
+        "context": "Builds the robot systems in Walmart's warehouses (biggest customer); sales grew ~25% last fiscal year. Down >50% from its high; called a great dip buy alongside TER.",
+        "timestamp": "13:40",
+        "creator_level": null,
+        "video_id": "yGkhPQ53Ajs",
+        "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
+        "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
+        "status": "watch",
+        "note": "extended 3.4% over box top 40.11 (max buy 41.31, 1.31x vol); wait for a new box; 49% off 52-wk high; $25.1B",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 40.11,
+        "volume_ratio": 1.31,
+        "close": 41.46,
+        "earnings_date": null
+      },
+      {
+        "ticker": "ISRG",
+        "company": "Intuitive Surgical Inc",
+        "stance": "bullish",
+        "context": "Group 2 'robots already making money': >12,000 da Vinci systems installed, sales +22% last quarter. Suggests adding some Group 2 after a Group 1 base.",
+        "timestamp": "13:14",
+        "creator_level": null,
+        "video_id": "yGkhPQ53Ajs",
+        "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
+        "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
+        "status": "watch",
+        "note": "9.6% under 14-day box top 460.48 (0.91x vol); needs close above 460.48 on >=1.5x vol (max buy 474.29); 31% off 52-wk high; $144.4B",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 460.48,
+        "volume_ratio": 0.91,
+        "close": 416.49,
+        "earnings_date": null
+      },
+      {
+        "ticker": "NVDA",
+        "company": "NVIDIA Corp",
+        "stance": "bullish",
+        "context": "Group 1 'brains': Jetson Thor robot computer (says Boston Dynamics, Figure, Agility, Amazon use it) plus simulation software and chips \u2014 paid when robots practice and when they work. 'Build your base with Group One.'",
+        "timestamp": "12:30",
+        "creator_level": null,
+        "video_id": "yGkhPQ53Ajs",
+        "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
+        "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
+        "status": "watch",
+        "note": "11.8% under 14-day box top 177.54 (1.11x vol); needs close above 177.54 on >=1.5x vol (max buy 182.87); downtrend (below falling 50-day avg); 36% off 52-wk high; $3.78T",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 177.54,
+        "volume_ratio": 1.11,
+        "close": 156.67,
+        "earnings_date": null
+      },
+      {
+        "ticker": "GOOGL",
+        "company": "Alphabet Inc",
+        "stance": "bullish",
+        "context": "Group 1 'brains': DeepMind's Gemini Robotics AI (cardigan task 0%\u219262%, toolbox 0%\u219293% Jul\u2013Nov 2026; ran Apptronik humanoid in Mercedes pilot at 96%; learns a new robot body with <200 examples).",
+        "timestamp": "12:57",
+        "creator_level": null,
+        "video_id": "yGkhPQ53Ajs",
+        "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
+        "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
+        "status": "watch",
+        "note": "1.6% under 14-day box top 304.97 (1.18x vol); needs close above 304.97 on >=1.5x vol (max buy 314.12); downtrend (below falling 50-day avg); 27% off 52-wk high; $3.65T",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 304.97,
+        "volume_ratio": 1.18,
+        "close": 299.98,
+        "earnings_date": null
+      },
+      {
+        "ticker": "TSLA",
+        "company": "Tesla Inc",
+        "stance": "neutral",
+        "context": "Group 3 humanoids: Optimus production started Oct 2026 in California; best capitalized to scale, but Musk timelines slip. 'Not the biggest fan at current prices'; would call it a buy after another 30\u201340% drop.",
+        "timestamp": "14:04",
+        "creator_level": "Buy only after a further 30\u201340% decline",
+        "video_id": "yGkhPQ53Ajs",
+        "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
+        "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
+        "status": "watch",
+        "note": "over box top 417.00 by 1.8% but only 0.96x vol (<1.5x); needs a volume close; 15% off 52-wk high; $1.68T",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 417.0,
+        "volume_ratio": 0.96,
+        "close": 424.46,
         "earnings_date": null
       },
       {
@@ -188,13 +294,13 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "watch",
-        "note": "22.7% under 14-day box top 62.03 (1.11x vol); needs close above 62.03 on >=1.5x vol (max buy 63.89); downtrend (below falling 50-day avg); 65% off 52-wk high; $26.7B",
+        "note": "17.7% under 14-day box top 62.03 (0.86x vol); needs close above 62.03 on >=1.5x vol (max buy 63.89); downtrend (below falling 50-day avg); 63% off 52-wk high; $28.4B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 62.03,
-        "volume_ratio": 1.11,
-        "close": 47.96,
+        "volume_ratio": 0.86,
+        "close": 51.03,
         "earnings_date": null
       },
       {
@@ -208,13 +314,13 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "watch",
-        "note": "41.8% under 14-day box top 126.38 (1.45x vol); needs close above 126.38 on >=1.5x vol (max buy 130.17); downtrend (below falling 50-day avg); 75% off 52-wk high; $102.2B",
+        "note": "28.9% under 14-day box top 126.38 (1.64x vol); needs close above 126.38 on >=1.5x vol (max buy 130.17); downtrend (below falling 50-day avg); 70% off 52-wk high; $106.8B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 126.38,
-        "volume_ratio": 1.45,
-        "close": 73.61,
+        "volume_ratio": 1.64,
+        "close": 89.83,
         "earnings_date": null
       },
       {
@@ -228,13 +334,13 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "watch",
-        "note": "11.7% under 14-day box top 217.85 (1.45x vol); needs close above 217.85 on >=1.5x vol (max buy 224.38); downtrend (below falling 50-day avg); 45% off 52-wk high; $56.9B",
+        "note": "extended 4.3% over box top 217.85 (max buy 224.38, 2.52x vol); wait for a new box; 35% off 52-wk high; $67.2B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 217.85,
-        "volume_ratio": 1.45,
-        "close": 192.42,
+        "volume_ratio": 2.52,
+        "close": 227.22,
         "earnings_date": null
       },
       {
@@ -248,13 +354,13 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "watch",
-        "note": "28.0% under 14-day box top 594.00 (0.90x vol); needs close above 594.00 on >=1.5x vol (max buy 611.82); downtrend (below falling 50-day avg); 35% off 52-wk high; $701.6B",
+        "note": "21.9% under 14-day box top 594.00 (0.94x vol); needs close above 594.00 on >=1.5x vol (max buy 611.82); downtrend (below falling 50-day avg); 30% off 52-wk high; $760.5B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 594.0,
-        "volume_ratio": 0.9,
-        "close": 427.78,
+        "volume_ratio": 0.94,
+        "close": 463.7,
         "earnings_date": "2027-02-02"
       },
       {
@@ -268,18 +374,81 @@
         "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
         "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
         "status": "excluded",
-        "note": "under $10 (close 7.46); playbook skips it",
+        "note": "under $10 (close 8.34); playbook skips it",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 10.4,
-        "volume_ratio": 0.99,
-        "close": 7.46,
+        "volume_ratio": 0.95,
+        "close": 8.34,
         "earnings_date": null
       }
     ],
     "sponsored_excluded": [],
     "other_assets": [
+      {
+        "name": "Unitree Robotics",
+        "type": "foreign",
+        "timestamp": "6:16",
+        "context": "Shanghai-listed (IPO Aug 2026, +~460% day one); shipped >5,500 humanoids in 2025; sells a small humanoid for ~$4,900.",
+        "video_id": "yGkhPQ53Ajs"
+      },
+      {
+        "name": "Mercedes-Benz",
+        "type": "foreign",
+        "timestamp": "5:13",
+        "context": "Pilot where an Apptronik humanoid on Google AI sorted parts at 96% success.",
+        "video_id": "yGkhPQ53Ajs"
+      },
+      {
+        "name": "BMW",
+        "type": "foreign",
+        "timestamp": "5:13",
+        "context": "Figure robots helped build >30,000 BMW cars.",
+        "video_id": "yGkhPQ53Ajs"
+      },
+      {
+        "name": "Apptronik",
+        "type": "private",
+        "timestamp": "5:13",
+        "context": "Humanoid in the Mercedes pilot (caption garbles it as 'aptronic'/'Aptiv's' \u2014 not APTV).",
+        "video_id": "yGkhPQ53Ajs"
+      },
+      {
+        "name": "Figure",
+        "type": "private",
+        "timestamp": "5:13",
+        "context": "BMW work, 40+ hrs autonomous package sorting, factory went from 1 robot/day to 1/hour.",
+        "video_id": "yGkhPQ53Ajs"
+      },
+      {
+        "name": "Boston Dynamics",
+        "type": "private",
+        "timestamp": "5:44",
+        "context": "New Atlas swaps its own batteries (Hyundai-owned).",
+        "video_id": "yGkhPQ53Ajs"
+      },
+      {
+        "name": "1X (Neo)",
+        "type": "private",
+        "timestamp": "6:46",
+        "context": "Home robot at $20K or $499/month; 10,000 reserved in 5 days.",
+        "video_id": "yGkhPQ53Ajs"
+      },
+      {
+        "name": "Agility Robotics",
+        "type": "private",
+        "timestamp": "14:30",
+        "context": "Digit warehouse robot; Group 3 humanoid maker.",
+        "video_id": "yGkhPQ53Ajs"
+      },
+      {
+        "name": "OpenAI",
+        "type": "private",
+        "timestamp": "3:07",
+        "context": "2019 Rubik's-cube robot hand trained on ~13,000 simulated years.",
+        "video_id": "yGkhPQ53Ajs"
+      },
       {
         "name": "S&P 500",
         "type": "index",
