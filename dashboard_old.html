@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlluSkyRocketStocks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B0D; --panel:#141417; --panel2:#1A1A1E;
+    --ink:#F5F5F0; --sec:#A8A8A0; --hair:#2A2A30;
+    --amber:#FFB224; --amber-dim:rgba(255,178,36,.14);
+    --green:#3DDC84; --green-dim:rgba(61,220,132,.12);
+    --red:#FF5C5C;  --red-dim:rgba(255,92,92,.10);
+    --blue:#4FA8FF; --blue-dim:rgba(79,168,255,.14);
+    --violet:#B98CFF; --violet-dim:rgba(185,140,255,.14);
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --grot:'Space Grotesk',system-ui,sans-serif;
+    /* One easing for everything, so the page moves like a single object.
+       Durations stay short: this is a page you scan, not one you watch. */
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --fast:140ms; --mid:260ms; --slow:420ms;
+  }
+  /* The whole motion layer is opt-out in one place. Anything added later that
+     animates must sit behind .mo so this keeps working. */
+  @media (prefers-reduced-motion: reduce){
+    .mo *, .mo *::before, .mo *::after{
+      animation-duration:1ms !important; animation-iteration-count:1 !important;
+      transition-duration:1ms !important; scroll-behavior:auto !important}
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:var(--grot);
+       font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px 96px}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .up{color:var(--green)} .down{color:var(--red)} .acc{color:var(--amber)}
+
+  header{display:flex;align-items:baseline;justify-content:space-between;
+         padding:26px 0 18px;border-bottom:1px solid var(--hair);flex-wrap:wrap;gap:12px}
+  .brand{font-weight:700;letter-spacing:.05em;font-size:16px}
+  .brand span{color:var(--sec);font-weight:400}
+  .hdr-right{display:flex;align-items:baseline;gap:28px}
+  .toggle button{background:none;border:none;color:var(--sec);padding:4px 14px;cursor:pointer;
+       font-family:var(--mono);font-size:13px;letter-spacing:.12em;border-bottom:2px solid transparent}
+  .toggle button.on{color:var(--ink);border-bottom-color:var(--amber)}
+  .stamp{font-family:var(--mono);font-size:11px;color:var(--sec)}
+
+  .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--sec);
+       text-transform:uppercase;margin:42px 0 14px;display:flex;gap:14px;align-items:baseline}
+  .lbl .meta{color:var(--sec);opacity:.8;letter-spacing:.06em}
+
+  /* ---------- primary candidate ---------- */
+  .primary{border:1px solid var(--hair);background:var(--panel);padding:26px 28px;
+           display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}
+  .primary .tick{font-family:var(--mono);font-size:38px;font-weight:600}
+  .primary .tick small{display:block;font-size:11px;color:var(--sec);letter-spacing:.16em;
+                       text-transform:uppercase;margin-top:4px;font-family:var(--grot)}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:18px}
+  .stat b{display:block;font-family:var(--mono);font-size:17px;font-weight:500}
+  .stat span{font-size:10px;color:var(--sec);letter-spacing:.1em;text-transform:uppercase}
+  .rsmeter{grid-column:1/-1;height:3px;background:var(--hair);position:relative;margin-top:4px}
+  .rsmeter i{position:absolute;inset:0 auto 0 0;background:var(--amber)}
+  .ptrigger{font-family:var(--mono);font-size:12px;color:var(--amber);text-align:right;letter-spacing:.1em}
+  .empty{border:1px solid var(--hair);padding:36px 28px;color:var(--sec);
+         font-family:var(--mono);font-size:13px;background:var(--panel)}
+
+
+  /* ---------- pipeline picks (pipeline.json, written by the box consolidation routine) ---------- */
+  .pp-tbl tbody tr{cursor:default}
+  .pp-tbl td.wrap{white-space:normal;text-align:left;font-family:var(--grot);font-size:12.5px;color:var(--sec);max-width:280px}
+  .pp-trend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pp-chip{border:1px solid var(--hair);background:var(--panel);padding:8px 12px;font-family:var(--mono);font-size:12px}
+  .pp-chip b{font-weight:600;margin-right:8px}
+  .pp-chip small{display:block;color:var(--sec);font-size:10px;letter-spacing:.06em;margin-top:2px}
+  .pp-notes{margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--sec)}
+  /* ---------- From ZipTrader (YouTube) (pipeline.json -> youtube) ---------- */
+  .yt-vids{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-family:var(--mono);font-size:12px}
+  .yt-vids a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair)}
+  .yt-vids a:hover{border-color:var(--amber)}
+  .yt-vids small{color:var(--sec);margin-left:8px}
+  .yt-note{font-family:var(--mono);font-size:11px;color:var(--sec);margin:10px 0 0;letter-spacing:.04em}
+  .yt-tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:2px 6px;border:1px solid var(--hair);text-transform:uppercase}
+  .yt-tag.q{color:#0B0B0D;background:var(--green);border-color:var(--green)}
+  .yt-tag.w{color:var(--blue);border-color:var(--blue)}
+  .yt-tag.x{color:var(--sec)}
+
+  /* ---------- filter bar ---------- */
+  .fbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:8px}
+  .fbar .grp{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .fbar label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--sec);
+              text-transform:uppercase}
+  select,input[type=number]{background:var(--panel);border:1px solid var(--hair);color:var(--ink);
+       font-family:var(--mono);font-size:12px;padding:7px 10px;outline:none;width:88px}
+  select{width:auto}
+  select:focus,input:focus{border-color:var(--sec)}
+  .btn{background:var(--panel);border:1px solid var(--hair);color:var(--sec);cursor:pointer;
+       font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:8px 14px;text-transform:uppercase}
+  .btn:hover{color:var(--ink);border-color:var(--sec)}
+  .btn.on{color:#0B0B0D;font-weight:600}
+  .btn.on.f-all{background:var(--ink);border-color:var(--ink)}
+  .btn.on.f-win{background:var(--green);border-color:var(--green)}
+  .btn.on.f-TRENDING{background:var(--amber);border-color:var(--amber)}
+  .btn.on.f-FADING{background:var(--red);border-color:var(--red)}
+  .btn.on.f-WATCHING{background:var(--blue);border-color:var(--blue)}
+  .btn.on.f-today{background:var(--violet);border-color:var(--violet)}
+  .btn.on.f-live{background:var(--violet);border-color:var(--violet)}
+  .btn.on.f-chk{background:var(--panel2);color:var(--green);border-color:var(--green)}
+  .btn.on.f-more{background:var(--panel2);color:var(--ink);border-color:var(--sec)}
+  /* Losers is an outline, not a solid: FADING already owns solid red, and these
+     two tabs mean different things (FADING is a subset of what is losing). */
+  .btn.on.f-lose{background:var(--red-dim);border-color:var(--red);color:var(--red)}
+  .btn.on.f-grp{background:var(--panel2);color:var(--blue);border-color:var(--blue)}
+  .showing{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--sec);letter-spacing:.1em}
+
+  /* ---------- badges ---------- */
+  .bdg{font-family:var(--mono);font-size:9px;letter-spacing:.12em;padding:3px 7px;
+       margin-left:8px;vertical-align:2px;font-weight:600}
+  .b-new{color:var(--green);border:1px solid var(--green)}
+  .b-dup{color:var(--sec);border:1px solid var(--hair);cursor:help}
+  .b-live{color:var(--violet);border:1px solid var(--violet);background:var(--violet-dim);cursor:help}
+  .b-tip{color:var(--blue);border:1px solid var(--blue);background:var(--blue-dim);cursor:help}
+  .b-wait{color:var(--amber);border:1px solid var(--amber);cursor:help}
+  .b-TRENDING{background:var(--amber);color:#0B0B0D}
+  .b-WATCHING{color:var(--blue);border:1px solid var(--blue);background:var(--blue-dim)}
+  .b-FADING{color:var(--red);border:1px solid var(--red)}
+
+  /* ---------- table ---------- */
+  table{width:100%;border-collapse:collapse}
+  thead th{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--sec);
+       text-transform:uppercase;text-align:right;padding:12px;cursor:pointer;
+       border-bottom:1px solid var(--hair);user-select:none;white-space:nowrap}
+  thead th:first-child{text-align:left}
+  thead th.sorted{color:var(--amber)}
+  tbody td{font-family:var(--mono);font-size:13.5px;text-align:right;padding:13px 12px;
+       border-bottom:1px solid var(--hair);white-space:nowrap}
+  tbody td:first-child{text-align:left}
+  tbody tr{cursor:pointer}
+  tbody tr:hover td{background:var(--panel)}
+  tbody tr.sel td{background:var(--amber-dim)}
+  .tick-cell{font-weight:600;font-size:15px;letter-spacing:.04em}
+  .sub{color:var(--sec);font-size:11.5px}
+  .chk{color:var(--green)} .x{color:var(--red)}
+
+  /* ---------- month cohorts ---------- */
+  tbody tr.mhdr{cursor:pointer}
+  tbody tr.mhdr td{text-align:left;padding:14px 12px 10px;background:var(--panel2);
+       border-bottom:1px solid var(--hair);border-top:1px solid var(--hair);
+       font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--sec);white-space:normal}
+  tbody tr.mhdr:hover td{background:var(--panel)}
+  .mchev{display:inline-block;width:15px;color:var(--sec)}
+  .mname{color:var(--ink);font-weight:600;margin-right:18px;letter-spacing:.14em}
+  .mstat{margin-right:15px}
+  .mwarn{margin-right:15px;color:var(--amber);cursor:help;border-bottom:1px dotted var(--amber)}
+  .mcold{margin-right:15px;color:var(--sec);cursor:help;border-bottom:1px dotted var(--hair)}
+  .mcard{cursor:pointer;background:var(--panel2);border:1px solid var(--hair);
+         padding:12px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+         text-transform:uppercase;color:var(--sec)}
+  .mcard .mname{margin-right:12px}
+
+  /* ---------- detail (modal) ---------- */
+  .dback{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(2px);
+         z-index:90;display:none}
+  .dback.on{display:block}
+  .detail{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+          width:min(680px,calc(100vw - 24px));max-height:min(86vh,860px);overflow-y:auto;
+          border:1px solid var(--hair);background:var(--panel);padding:24px 28px;
+          z-index:100;display:none;border-radius:10px;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+  .detail.on{display:block}
+  .detail h3{font-family:var(--mono);font-size:20px;font-weight:600;margin-bottom:18px;padding-right:40px}
+  .detail h3 em{font-style:normal;color:var(--sec);font-size:12px;margin-left:14px;font-weight:400}
+  .dclose{position:absolute;top:14px;right:16px;background:none;border:1px solid var(--hair);
+          color:var(--sec);font-size:16px;line-height:1;padding:6px 10px;border-radius:6px;cursor:pointer}
+  .dclose:hover{color:var(--ink);border-color:var(--sec)}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 24px}
+  .stat .num{overflow-wrap:anywhere;word-break:break-word}
+  .stat.wide{grid-column:1/-1}
+  .stat.wide .num{font-size:12px;line-height:1.6}
+  .shist{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
+  .schip{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:4px;
+         border:1px solid var(--hair);color:var(--sec)}
+  .schip.h2{border-color:var(--violet);color:var(--violet);background:var(--violet-dim)}
+  .schip.h4{background:var(--violet);color:#0B0B0D;border-color:var(--violet)}
+  .schip.on{box-shadow:0 0 0 1px var(--green) inset;color:var(--green)}
+  .schip.on.h2{color:var(--violet)}
+  .schip.on.h4{color:#0B0B0D}
+  .schip.on::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;
+                    background:var(--green);margin-left:5px;vertical-align:middle}
+  .risk-lo{color:var(--green)} .risk-mid{color:var(--amber)} .risk-hi{color:var(--red)}
+  .rgm{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--hair);
+       border-radius:8px;padding:11px 14px;margin:0 0 18px;background:var(--panel)}
+  .rgm-tag{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;
+           padding:3px 9px;border-radius:4px}
+  .rgm-on{color:#0B0B0D;background:var(--green)}
+  .rgm-mid{color:#0B0B0D;background:var(--amber)}
+  .rgm-off{color:#0B0B0D;background:var(--red)}
+  .rgm-unk{color:var(--sec);border:1px solid var(--hair)}
+  .rgm-txt{font-size:12.5px;color:var(--sec);line-height:1.5}
+  .plan{margin:18px 0 4px;border:1px solid var(--hair);border-radius:8px;padding:14px 16px;background:var(--panel2)}
+  .plan-h{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+          color:var(--sec);margin-bottom:12px}
+  .plan-row{padding:10px 0;border-top:1px solid var(--hair)}
+  .plan-row:first-of-type{border-top:none;padding-top:0}
+  .plan-name{font-size:12.5px;color:var(--ink);margin-bottom:4px}
+  .plan-nums{font-family:var(--mono);font-size:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:baseline}
+  .plan-note{margin-top:5px;line-height:1.5}
+  .spark{width:100%;height:120px;display:block;margin:10px 0 16px;background:#0d0d0d;border:1px solid #222;border-radius:6px}
+  .sline{fill:none;stroke-width:2}.sline.up{stroke:#2ecc71}.sline.down{stroke:#e74c3c}
+  .sdot.up{fill:#2ecc71}.sdot.down{fill:#e74c3c}
+  .sl{stroke-width:1;stroke-dasharray:4 4}.sl.sbox{stroke:#f0a500;opacity:.55}.sl.sstop{stroke:#e74c3c;opacity:.7}
+  .slt{font-size:9px;font-family:inherit}.slt.sbox{fill:#f0a500}.slt.sstop{fill:#e74c3c}
+  .sltbg{fill:#0d0d0d;opacity:.82}
+  .links{margin-top:20px;display:flex;gap:24px}
+  .links a{color:var(--sec);font-family:var(--mono);font-size:12px;text-decoration:none;
+           border-bottom:1px solid var(--hair);padding-bottom:2px}
+  .links a:hover{color:var(--amber);border-bottom-color:var(--amber)}
+  .sizing{margin-top:20px;padding-top:16px;border-top:1px solid var(--hair);
+          font-family:var(--mono);font-size:12px;color:var(--sec)}
+  .sizing b{color:var(--ink)}
+
+  /* ---------- positions / edge ---------- */
+  .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .pos{border:1px solid var(--hair);background:var(--panel);padding:18px 20px}
+  .pos .t{font-family:var(--mono);font-size:16px;font-weight:600;margin-bottom:10px}
+  .pos .row{display:flex;justify-content:space-between;font-family:var(--mono);
+            font-size:12px;color:var(--sec);padding:3px 0}
+  .pos .row b{color:var(--ink);font-weight:400}
+  .edge{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;
+        background:var(--hair);border:1px solid var(--hair)}
+  .edge .cell{background:var(--panel);padding:20px}
+  .edge b{display:block;font-family:var(--mono);font-size:24px;font-weight:600}
+  .edge span{font-size:10px;color:var(--sec);letter-spacing:.12em;text-transform:uppercase}
+  .note{font-family:var(--mono);font-size:11px;color:var(--sec);margin-top:12px}
+
+  /* ---------- expectancy verdict ---------- */
+  .ptrigger.pv-paper{color:var(--red)}
+  .ptrigger.pv-live{color:var(--green)}
+  .ptrigger.pv-unproven{color:var(--sec)}
+  .pverdict{grid-column:1/-1;border-top:1px solid var(--hair);margin-top:4px;padding-top:14px;
+            font-size:12.5px;line-height:1.55;color:var(--sec)}
+  .pverdict b{font-family:var(--mono);font-weight:600}
+  .pverdict.pv-paper b{color:var(--red)}
+  .pverdict.pv-live b{color:var(--green)}
+  .pverdict.pv-unproven b{color:var(--amber)}
+
+  /* ---------- staleness ---------- */
+  .stale{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;
+         margin-bottom:10px;font-size:12.5px;line-height:1.5}
+  .stale-warn{border:1px solid var(--amber);background:var(--amber-dim);color:var(--sec)}
+  .stale-bad{border:1px solid var(--red);background:var(--red-dim);color:var(--sec)}
+  /* A quiet market is information, not a warning -- it must not look like an alarm. */
+  .stale-ok{border:1px solid var(--hair);background:var(--panel);color:var(--sec)}
+  .stale .funnel{font-family:var(--mono);font-size:11px;color:var(--sec);opacity:.85}
+  .stale b{font-family:var(--mono);color:var(--ink);font-weight:600}
+
+  /* ---------- month edge table ---------- */
+  .mwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mtbl{width:100%;border-collapse:collapse;margin-top:18px;min-width:420px}
+  .mtbl th{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--sec);
+       text-transform:uppercase;text-align:right;padding:10px 12px;
+       border-bottom:1px solid var(--hair);white-space:nowrap}
+  .mtbl th:first-child{text-align:left}
+  .mtbl td{font-family:var(--mono);font-size:13px;text-align:right;padding:11px 12px;
+       border-bottom:1px solid var(--hair);white-space:nowrap}
+  .mtbl td:first-child{text-align:left;color:var(--ink)}
+  .mtbl tr.pend td{color:var(--sec)}
+  .gate-none{color:var(--sec);font-size:10px;letter-spacing:.1em}
+  .gate-mixed{color:var(--amber);font-size:10px;letter-spacing:.1em;cursor:help}
+  .gate-all{color:var(--sec);font-size:10px;letter-spacing:.1em;opacity:.6}
+
+  footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--hair);
+         font-family:var(--mono);font-size:11px;color:var(--sec);
+         display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* ---------- mobile cards ---------- */
+  .cards{display:none;flex-direction:column;gap:10px}
+  .card{border:1px solid var(--hair);background:var(--panel);padding:14px 16px;cursor:pointer}
+  .card.sel{background:var(--amber-dim)}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .card .tk{font-family:var(--mono);font-size:17px;font-weight:600}
+  .card .g{font-family:var(--mono);font-size:17px;font-weight:600}
+  .card .rows{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;
+              font-family:var(--mono);font-size:12px;color:var(--sec)}
+  .card .rows b{color:var(--ink);font-weight:400}
+
+  @media(max-width:780px){
+    .wrap{padding:0 14px 64px}
+    .primary{grid-template-columns:1fr;gap:18px}
+    .ptrigger{text-align:left}
+    .primary .tick{font-size:30px}
+    /* Only the signals table swaps to cards on mobile. This was `table`,
+       which also hid every .mtbl -- so the month cohorts and tip sources
+       were blank on a phone, with no card fallback to take their place.
+       Those scroll horizontally inside .mwrap instead. */
+    .sigtbl{display:none}
+    .cards{display:flex}
+    .showing{margin-left:0;width:100%}
+    .hdr-right{width:100%;justify-content:space-between}
+  }
+  @media(prefers-reduced-motion:no-preference){.rsmeter i{transition:width .6s ease}}
+
+  /* ---------- motion ---------- */
+  @keyframes riseIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes popIn{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes pulseNew{0%,100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}
+                      35%{box-shadow:0 0 0 3px rgba(61,220,132,.22)}}
+  @keyframes flashUp{0%{background:rgba(61,220,132,.26)}100%{background:transparent}}
+  @keyframes flashDown{0%{background:rgba(255,92,92,.24)}100%{background:transparent}}
+  @keyframes drawLine{to{stroke-dashoffset:0}}
+
+  /* Rows fade up in sequence when a filter or tab changes -- the stagger is
+     the feedback that the filter applied, so it is capped at 16 rows:
+     past that it stops reading as response and starts reading as lag. */
+  .mo tbody tr.anim, .mo .card.anim{animation:riseIn var(--mid) var(--ease) both}
+  .mo .b-new{animation:pulseNew 1.6s var(--ease) 2}
+  .mo .detail.on{animation:popIn var(--mid) var(--ease)}
+  .mo .dback.on{animation:fadeIn var(--fast) var(--ease)}
+  .mo .rgm, .mo .stale, .mo .primary, .mo .empty{animation:riseIn var(--slow) var(--ease) both}
+
+  /* Moved since the last visit. The flash is the only motion on this page
+     that encodes a fact you cannot get any other way. */
+  .mo .chg-up{animation:flashUp 2.2s var(--ease) both}
+  .mo .chg-down{animation:flashDown 2.2s var(--ease) both}
+  .delta{font-family:var(--mono);font-size:10px;margin-left:6px;opacity:.9}
+  .mo .spark-path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+                  animation:drawLine var(--slow) var(--ease) forwards}
+
+  .btn,.toggle button,tbody tr,.card{transition:background var(--fast) var(--ease),
+       color var(--fast) var(--ease),border-color var(--fast) var(--ease)}
+
+  /* ---------- since-last-visit bar ---------- */
+  .since{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+         border:1px solid var(--hair);background:var(--panel);
+         padding:12px 16px;margin-bottom:10px;font-size:12.5px;color:var(--sec)}
+  .mo .since{animation:riseIn var(--slow) var(--ease) both}
+  .since b{font-family:var(--mono);color:var(--ink);font-weight:600}
+  .since .up{color:var(--green)} .since .down{color:var(--red)}
+  .since button{background:none;border:1px solid var(--hair);color:var(--sec);
+       font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:6px 12px;
+       text-transform:uppercase;cursor:pointer;margin-left:auto}
+  .since button:hover{color:var(--ink);border-color:var(--sec)}
+  .since button.on{background:var(--amber);border-color:var(--amber);color:#0B0B0D;font-weight:600}
+
+  /* ---------- view tabs ---------- */
+  .vtabs{display:flex;gap:4px;margin:26px 0 4px;border-bottom:1px solid var(--hair)}
+  .vtabs button{background:none;border:none;border-bottom:2px solid transparent;
+       color:var(--sec);font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+       text-transform:uppercase;padding:10px 18px;cursor:pointer;margin-bottom:-1px}
+  .vtabs button:hover{color:var(--ink)}
+  .vtabs button.on{color:var(--ink);border-bottom-color:var(--amber)}
+  .vtabs .vcount{font-size:10px;color:var(--sec);margin-left:7px;letter-spacing:.06em}
+  .view{display:none} .view.on{display:block}
+  .mo .view.on{animation:fadeIn var(--mid) var(--ease)}
+
+  /* ---------- sector ---------- */
+  .sect{display:block;font-family:var(--grot);font-size:10.5px;color:var(--sec);
+        letter-spacing:.04em;margin-top:2px;font-weight:400}
+  .conc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;
+        margin-bottom:10px;border:1px solid var(--amber);background:var(--amber-dim);
+        font-size:12.5px;color:var(--sec)}
+  .conc b{font-family:var(--mono);color:var(--ink);font-weight:600}
+  .mo .conc{animation:riseIn var(--slow) var(--ease) both}
+
+  /* ---------- collapsed filters ---------- */
+  .more{display:none} .more.on{display:flex}
+
+  /* ---------- actionability ---------- */
+  .act{display:inline-block;width:7px;height:7px;border-radius:50%;
+       margin-right:9px;vertical-align:1px;cursor:help}
+  .act-go{background:var(--green);box-shadow:0 0 0 2px rgba(61,220,132,.18)}
+  .act-ext{background:var(--amber)}
+  .act-no{background:var(--hair)}
+</style>
+</head>
+<body class="mo">
+<div class="wrap">
+
+  <header>
+    <div class="brand">ALLUSKYROCKETSTOCKS <span>/ signal terminal</span></div>
+    <div class="hdr-right">
+      <div class="toggle">
+        <button id="tgUS" class="on" onclick="setMarket('US')">US</button>
+        <button id="tgIN" onclick="setMarket('IN')">INDIA</button>
+        <button id="tgCA" onclick="setMarket('CA')">CANADA</button>
+      </div>
+      <div class="stamp" id="stamp">—</div>
+    </div>
+  </header>
+
+  <div class="vtabs">
+    <button id="vToday" class="on" onclick="setView('today')">Today</button>
+    <button id="vPerf" onclick="setView('perf')">Performance</button>
+    <button id="vClosed" onclick="setView('closed')">Closed<span class="vcount" id="vcClosed"></span></button>
+  </div>
+
+  <div class="view on" id="viewToday">
+  <div id="since"></div>
+  <div id="stale"></div>
+  <div id="conc"></div>
+  <div id="regime"></div>
+  <div class="lbl">Primary candidate <span class="meta" id="pmeta"></span></div>
+  <div id="primary"></div>
+
+  <div class="lbl">Pipeline picks <span class="meta" id="ppmeta"></span></div>
+  <div id="pipeline"><div class="empty">Loading pipeline…</div></div>
+
+  <div class="lbl">From ZipTrader (YouTube) <span class="meta" id="ytmeta"></span></div>
+  <div id="youtube"><div class="empty">Loading YouTube mentions…</div></div>
+
+  <div class="lbl">Signal watchlist <span class="meta" id="wmeta"></span></div>
+
+  <div class="fbar">
+    <div class="grp"><label>Sort</label>
+      <select id="fSort">
+        <option value="age_days">Age</option>
+        <option value="gain_pct">Gain</option>
+        <option value="streak">Streak</option>
+        <option value="rs_pct">RS %</option>
+        <option value="scan_date">Date</option>
+        <option value="vol_ratio">Vol ×</option>
+        <option value="risk_pct">Risk %</option>
+        <option value="entry_risk_now">Risk now</option>
+      </select>
+      <button class="btn" id="fDir" onclick="flipDir()">↑</button>
+    </div>
+    <div class="grp" id="statusBtns">
+      <button class="btn f-today" data-st="TODAY">Today 🎯</button>
+      <button class="btn f-highs" data-st="HIGHS">New highs 📈</button>
+      <button class="btn f-live" data-st="LIVE">Live ⚡</button>
+      <button class="btn f-all on" data-st="ALL">All</button>
+      <button class="btn f-TRENDING" data-st="TRENDING">Trending</button>
+      <button class="btn f-FADING" data-st="FADING">Fading</button>
+      <button class="btn f-WATCHING" data-st="WATCHING">Watching</button>
+      <button class="btn f-win" data-st="WINNERS">Winners ★</button>
+      <button class="btn f-lose" data-st="LOSERS">Losers ▼</button>
+    </div>
+  </div>
+  <div class="fbar">
+    <button class="btn f-more" id="fMore" onclick="toggleMore()">More filters</button>
+    <button class="btn f-grp" id="fGroupM" onclick="setGroup('month')">Group: month</button>
+    <button class="btn f-grp" id="fGroupS" onclick="setGroup('sector')">Group: sector</button>
+    <button class="btn" onclick="clearFilters()">Clear</button>
+    <div class="showing" id="count"></div>
+  </div>
+  <div class="fbar more" id="moreBar">
+    <div class="grp"><label>Streak ≥</label><input type="number" id="fStreak" min="0" placeholder="0"></div>
+    <div class="grp"><label>Age</label>
+      <input type="number" id="fAgeMin" min="0" placeholder="min" style="width:64px">
+      <span class="sub">–</span>
+      <input type="number" id="fAgeMax" min="0" placeholder="max" style="width:64px">
+      <label>d</label></div>
+    <div class="grp"><label>Gain</label>
+      <input type="number" id="fGainMin" placeholder="min" style="width:64px">
+      <span class="sub">–</span>
+      <input type="number" id="fGainMax" placeholder="max" style="width:64px">
+      <label>%</label></div>
+    <button class="btn f-chk" id="fVolT" onclick="toggleChk('fVolT')">Vol ✓ today</button>
+    <button class="btn f-chk" id="fBoxT" onclick="toggleChk('fBoxT')">Box ✓ today</button>
+  </div>
+
+  <table class="sigtbl">
+    <thead><tr id="thead"></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="cards" id="cards"></div>
+  <div class="dback" id="dback" onclick="select(SELECTED)"></div>
+  <div class="detail" id="detail"></div>
+
+  <div class="lbl">Open positions</div>
+  <div class="strip" id="positions"></div>
+  </div><!-- /viewToday -->
+
+  <div class="view" id="viewPerf">
+  <div class="lbl">Edge report <span class="meta">measured outcomes, not opinions</span></div>
+  <div id="edge"></div>
+  </div><!-- /viewPerf -->
+
+  <div class="view" id="viewClosed">
+  <div class="lbl">Closed signals
+      <span class="meta">every signal that ended, winners and losers — nothing is deleted</span></div>
+  <div id="closedPanel"></div>
+  </div><!-- /viewClosed -->
+
+  <footer>
+    <div>Darvas trigger · trend-gated · RS-ranked · 2% risk rule</div>
+    <div>The journal is the discipline. The dashboard is just the tool.</div>
+  </footer>
+</div>
+
+<script>
+// DIR=1 on age sorts newest-first. The old default opened the page on
+// 170-day-old survivors, which is the opposite of what a decision needs:
+// fresh setups and today's NEW badges belong at the top. One click on the
+// Age header still flips it back.
+let DATA=null, MARKET='US', DIR=1, STATUS='ALL', SELECTED=null;
+// Closed signals, from history.json. Null until loaded, and legitimately null
+// if the file is not there yet -- every reader must handle that.
+let HIST=null;
+// Month grouping is opt-in. Left always-on it would silently reorder the table
+// (months first, sort key second), and collapsing by default would hide the
+// oldest signals -- which under the two-tier retention rule are old precisely
+// BECAUSE they are still trending. So: off by default, nothing collapsed.
+// 'today' is the decision view; 'perf' is the monthly read. Split because
+// the edge report, month cohorts and tip sources are things you study, and
+// they were sitting under a table you scan.
+let VIEW='today';
+// null | 'month' | 'sector' -- was a month-only boolean.
+let GROUP=null;
+// What changed since this browser last opened the dashboard. Kept per market
+// in localStorage -- this page is served from GitHub Pages, not an artifact,
+// so storage is available and private to the device.
+// This is the question the dashboard could not answer before: "I looked on
+// Tuesday, what moved?" NEW badges only ever meant "in today's scan".
+let CHANGES={fresh:new Set(), up:new Map(), down:new Map(), flipped:new Map()};
+let ONLY_CHANGED=false;
+const SEEN_KEY=m=>`asr.seen.${m}`;
+const MOVE_MIN=2;   // percentage points -- below this it is noise, not news
+const COLLAPSED=new Set();
+const WINNER_FLOOR=5;   // % -- Winners held 62% of all signals at >0; a tab
+                        // that wide is a second All tab, not a shortlist.
+const ACCOUNT={US:1800, IN:25000};
+const fmt=(v,d=2)=>v==null?'—':Number(v).toFixed(d);
+// The date the LOADED DATA was stamped with (UTC), not the browser's clock.
+// Bug this fixes: the old helper used new Date().toISOString(), which is
+// always UTC. The scanner stamps scan_date in UTC too, so they agreed — until
+// the viewer's local evening. From 5pm Pacific onward UTC has already rolled
+// to tomorrow, so the browser asked for tomorrow's signals, found none, and
+// every evening the primary panel read "No qualified breakouts" and the NEW
+// badges vanished, while that day's scan sat right there in the table.
+// Deriving the date from the payload takes the browser clock out of the
+// comparison entirely, so it behaves identically in any timezone.
+const dataDate=()=>(DATA&&DATA.generated)?DATA.generated.slice(0,10)
+                                         :new Date().toISOString().slice(0,10);
+
+const COLS=[
+  {k:'ticker',label:'Ticker'},
+  {k:'price',label:'Breakout'},
+  {k:'now_price',label:'Now'},
+  {k:'gain_pct',label:'Gain'},
+  {k:'age_days',label:'Age'},
+  {k:'streak',label:'Streak'},
+  {k:'rs_pct',label:'RS %'},
+  {k:'box_bottom_now',label:'Box @ now → Stop'},
+  {k:'box_today',label:'Today'},
+];
+
+async function load(){
+  try{
+    const r=await fetch('data.json?'+Date.now());
+    DATA=await r.json();
+    document.getElementById('stamp').textContent=
+      'scan '+DATA.generated.replace('T',' ').slice(0,16)+' UTC';
+    // history.json is fetched separately and is allowed to be absent: it does
+    // not exist until the first export after the close lifecycle shipped, and
+    // the Today view must not break waiting for it. A failure here costs the
+    // Closed tab, nothing else.
+    try{
+      const h=await fetch('history.json?'+Date.now());
+      HIST = h.ok ? await h.json() : null;
+    }catch(e){ HIST=null; }
+    render();
+    // Written only after the diff has been rendered, so this visit becomes
+    // the baseline for the next one rather than erasing what we just showed.
+    saveSeen(MARKET,snapshot());
+  }catch(e){
+    document.getElementById('primary').innerHTML=
+      '<div class="empty">data.json not found. Run the workflow once, or serve via http (not file://).</div>';
+  }
+}
+// Tickers flagged by a tip source recently, for the TIP badge. Rebuilt per
+// market render; empty when nothing has been ingested.
+let TIPPED=new Set();
+function rebuildTipped(){
+  const m=mkt().mentions;
+  TIPPED=new Set((m&&m.recent)||[]);
+}
+function mkt(){
+  return DATA.markets[MARKET] || {signals:[], positions:[], currency:'', label:MARKET, edge:null};
+}
+function cur(){return mkt().currency;}
+function riskClass(p){return p==null?'':p<=6?'risk-lo':p<=12?'risk-mid':'risk-hi';}
+
+function setMarket(m){
+  MARKET=m; SELECTED=null; ONLY_CHANGED=false;
+  document.getElementById('tgUS').classList.toggle('on',m==='US');
+  document.getElementById('tgIN').classList.toggle('on',m==='IN');
+  document.getElementById('tgCA').classList.toggle('on',m==='CA');
+  render();
+  saveSeen(MARKET,snapshot());
+}
+function flipDir(){DIR=-DIR;document.getElementById('fDir').textContent=DIR<0?'↓':'↑';renderTable();}
+function toggleChk(id){document.getElementById(id).classList.toggle('on');renderTable();}
+function clearFilters(){
+  ['fStreak','fAgeMin','fAgeMax','fGainMin','fGainMax'].forEach(i=>document.getElementById(i).value='');
+  ['fVolT','fBoxT'].forEach(i=>document.getElementById(i).classList.remove('on'));
+  STATUS='ALL'; syncStatusBtns(); document.getElementById('fSort').value='age_days';
+  DIR=1; document.getElementById('fDir').textContent='↑'; renderTable();
+}
+function syncStatusBtns(){
+  document.querySelectorAll('#statusBtns .btn').forEach(b=>
+    b.classList.toggle('on',b.dataset.st===STATUS));
+}
+document.getElementById('statusBtns').addEventListener('click',e=>{
+  const b=e.target.closest('.btn'); if(!b)return;
+  STATUS=b.dataset.st;
+  if(STATUS==='WINNERS'){document.getElementById('fSort').value='gain_pct';DIR=-1;document.getElementById('fDir').textContent='↓';}
+  if(STATUS==='TODAY'){document.getElementById('fSort').value='entry_risk_now';DIR=1;document.getElementById('fDir').textContent='↑';}
+  if(STATUS==='LIVE'){document.getElementById('fSort').value='rs_pct';DIR=-1;document.getElementById('fDir').textContent='↓';}
+  if(STATUS==='LOSERS'){document.getElementById('fSort').value='gain_pct';DIR=1;document.getElementById('fDir').textContent='↑';}
+  if(STATUS==='HIGHS'){document.getElementById('fSort').value='dist_52w_high_pct';DIR=-1;document.getElementById('fDir').textContent='↓';}
+  syncStatusBtns(); renderTable();
+});
+
+function filtered(){
+  const st=parseInt(document.getElementById('fStreak').value);
+  const a0=parseInt(document.getElementById('fAgeMin').value);
+  const a1=parseInt(document.getElementById('fAgeMax').value);
+  const g0=parseFloat(document.getElementById('fGainMin').value);
+  const g1=parseFloat(document.getElementById('fGainMax').value);
+  const volT=document.getElementById('fVolT').classList.contains('on');
+  const boxT=document.getElementById('fBoxT').classList.contains('on');
+  const key=document.getElementById('fSort').value;
+  let rows=mkt().signals.slice();
+  if(STATUS==='WINNERS') rows=rows.filter(s=>(s.gain_pct??0)>=WINNER_FLOOR&&(s.age_days??0)>=2&&s.box_today!==false);
+  // LOSERS is deliberately every losing signal, not just the FADING ones.
+  // FADING is a subset: on US, 29 signals were down money while tagged
+  // TRENDING or WATCHING, so no tab in the dashboard ever showed them.
+  // The status badge on each row still says which kind it is.
+  else if(STATUS==='LOSERS') rows=rows.filter(s=>(s.gain_pct??0)<0&&(s.age_days??0)>=2);
+  // What the scanner is for: names pushing into new high ground that still
+  // pass the rules. At or within 2% of the 52-week high, still above the box,
+  // and not fading. Sorted closest-to-high first.
+  else if(STATUS==='HIGHS') rows=rows.filter(s=>
+      (s.new_52w_high===true || (s.dist_52w_high_pct??-99) >= -2)
+      && s.box_today!==false && s.status!=='FADING');
+  else if(STATUS==='TODAY') rows=rows.filter(s=>s.status==='TRENDING'&&(s.streak??0)>=2&&s.clean_entry===true);
+  else if(STATUS==='LIVE') rows=rows.filter(s=>s.source==='scanner_intraday');
+  else if(STATUS!=='ALL') rows=rows.filter(s=>s.status===STATUS);
+  if(!isNaN(st)) rows=rows.filter(s=>(s.streak??0)>=st);
+  if(!isNaN(a0)) rows=rows.filter(s=>(s.age_days??0)>=a0);
+  if(!isNaN(a1)) rows=rows.filter(s=>(s.age_days??1e9)<=a1);
+  if(!isNaN(g0)) rows=rows.filter(s=>(s.gain_pct??-1e9)>=g0);
+  if(!isNaN(g1)) rows=rows.filter(s=>(s.gain_pct??1e9)<=g1);
+  if(volT) rows=rows.filter(s=>s.vol_today===true);
+  if(boxT) rows=rows.filter(s=>s.box_today===true);
+  if(ONLY_CHANGED) rows=rows.filter(s=>changed(s.id));
+  rows.sort((a,b)=>{
+    const va=a[key]??-Infinity, vb=b[key]??-Infinity;
+    return (va<vb?-1:va>vb?1:0)*DIR;
+  });
+  return rows;
+}
+
+function render(){
+  rebuildTipped(); computeChanges(); renderSince(); renderStale(); renderConcentration();
+  renderPrimary(); renderTable(); renderRegime(); renderPositions();
+  renderEdge(); renderClosed(); renderDetail();
+}
+
+function loadSeen(m){
+  try{ return JSON.parse(localStorage.getItem(SEEN_KEY(m))||'null'); }
+  catch(e){ return null; }      // private mode / blocked storage: degrade quietly
+}
+function saveSeen(m,snap){
+  try{ localStorage.setItem(SEEN_KEY(m),JSON.stringify(snap)); }catch(e){}
+}
+function snapshot(){
+  const o={at:Date.now(),v:{}};
+  for(const s of mkt().signals) o.v[s.id]={g:s.gain_pct??null,st:s.status||null};
+  return o;
+}
+function computeChanges(){
+  // Compare the current payload against what this browser saw last time.
+  // Deliberately NOT "since the last scan" -- the useful frame is the
+  // viewer's own, because that is the gap they have to catch up on.
+  CHANGES={fresh:new Set(), up:new Map(), down:new Map(), flipped:new Map(), since:null};
+  const prev=loadSeen(MARKET);
+  if(!prev||!prev.v){ return; }        // first visit: nothing to diff against
+  CHANGES.since=prev.at;
+  for(const s of mkt().signals){
+    const was=prev.v[s.id];
+    if(!was){ CHANGES.fresh.add(s.id); continue; }
+    if(was.st&&s.status&&was.st!==s.status) CHANGES.flipped.set(s.id,was.st);
+    if(was.g!=null&&s.gain_pct!=null){
+      const d=s.gain_pct-was.g;
+      if(d>=MOVE_MIN) CHANGES.up.set(s.id,d);
+      else if(d<=-MOVE_MIN) CHANGES.down.set(s.id,d);
+    }
+  }
+}
+function changed(id){
+  return CHANGES.fresh.has(id)||CHANGES.up.has(id)||
+         CHANGES.down.has(id)||CHANGES.flipped.has(id);
+}
+function toggleChanged(){ ONLY_CHANGED=!ONLY_CHANGED; renderSince(); renderTable(); }
+function ago(ts){
+  const h=(Date.now()-ts)/36e5;
+  if(h<1) return 'less than an hour ago';
+  if(h<24) return `${Math.round(h)} hour${Math.round(h)===1?'':'s'} ago`;
+  const d=Math.round(h/24);
+  return `${d} day${d===1?'':'s'} ago`;
+}
+function renderSince(){
+  const el=document.getElementById('since');
+  const n=CHANGES.fresh.size, u=CHANGES.up.size, dn=CHANGES.down.size, f=CHANGES.flipped.size;
+  if(!CHANGES.since||(!n&&!u&&!dn&&!f)){ el.innerHTML=''; return; }
+  const bits=[];
+  if(n)  bits.push(`<b>${n}</b> new`);
+  if(u)  bits.push(`<b class="up">${u}</b> up ${MOVE_MIN}%+`);
+  if(dn) bits.push(`<b class="down">${dn}</b> down ${MOVE_MIN}%+`);
+  if(f)  bits.push(`<b>${f}</b> changed status`);
+  el.innerHTML=`<div class="since">
+    <span>Since your last visit, <span class="sub">${ago(CHANGES.since)}</span> — ${bits.join(' · ')}.</span>
+    <button class="${ONLY_CHANGED?'on':''}" onclick="toggleChanged()">
+      ${ONLY_CHANGED?'show all':'show only these'}</button>
+  </div>`;
+}
+
+function edgeVerdict(){
+  // The measured verdict for THIS market, in the words of the rule already
+  // printed under the edge report: positive 30-day expectancy after 50+
+  // signals = edge, anything else = keep paper trading. Rendered next to the
+  // candidate because that is where the decision actually gets made -- at the
+  // bottom of the page it was true and ignored.
+  // Judged on the LONGEST horizon with enough signals to mean anything, not
+  // always 30 days. This method rides winners for months: within 30 days only
+  // ~5% of signals ever reach +50%, so a 30-day verdict was answering a
+  // question nobody was asking. Walks down until one has 50+ outcomes.
+  const E=mkt().edge||{};
+  let d=null, horizon='30d';
+  for(const h of [['d180','180d'],['d90','90d'],['d60','60d'],['d30','30d']]){
+    if(E[h[0]] && E[h[0]].n>=50){ d=E[h[0]]; horizon=h[1]; break; }
+  }
+  if(!d) d=E.d30;
+  if(!d||!d.n) return {kind:'unproven',tag:'UNPROVEN',
+    html:'No measured outcomes for this market yet. <b>Paper only</b> until there are.'};
+  if(d.n<50) return {kind:'unproven',tag:'UNPROVEN',
+    html:`Only <b>${d.n}</b> measured outcomes here. The bar is 50+ before the number means `+
+         `anything, so this is <b>paper only</b> for now.`};
+  if(d.avg<=0) return {kind:'paper',tag:'PAPER<br>ONLY',
+    html:`This market averages <b>${fmt(d.avg,1)}%</b> over <b>${horizon}</b> across <b>${d.n}</b> `+
+         `measured signals, hit rate <b>${fmt(d.hit_rate,0)}%</b>. The breakout below is real; `+
+         `the expectancy behind it is not. Your own rule says <b>paper</b> until this turns positive.`};
+  // Positive is not the same as real. t = avg / (sd/sqrt(n)): below about 2,
+  // the average is inside the noise and could just as easily be zero.
+  const t=(d.sd&&d.sd>0)?d.avg/(d.sd/Math.sqrt(d.n)):null;
+  if(t!=null&&t<2) return {kind:'unproven',tag:'EDGE<br>THIN',
+    html:`This market averages <b>+${fmt(d.avg,1)}%</b> over <b>${horizon}</b> across <b>${d.n}</b> `+
+         `measured signals, hit rate <b>${fmt(d.hit_rate,0)}%</b> — but the spread is `+
+         `<b>${fmt(d.sd,0)}%</b>, so that average sits <b>${fmt(t,1)}</b> standard errors from `+
+         `zero. Positive, not yet distinguishable from luck. <b>Paper</b> until it separates.`};
+  return {kind:'live',tag:'EDGE<br>POSITIVE',
+    html:`This market averages <b>+${fmt(d.avg,1)}%</b> over <b>${horizon}</b> across <b>${d.n}</b> `+
+         `measured signals, hit rate <b>${fmt(d.hit_rate,0)}%</b>`+
+         (t!=null?`, <b>${fmt(t,1)}</b> standard errors above zero`:'')+`.`};
+}
+
+function renderPrimary(){
+  const t=dataDate();
+  const todays=mkt().signals.filter(s=>s.scan_date===t&&s.trend_pass)
+    .sort((a,b)=>(b.rs_pct??0)-(a.rs_pct??0));
+  document.getElementById('pmeta').textContent=
+    todays.length?`strongest RS of ${todays.length} qualified in the ${t} scan`:'';
+  const el=document.getElementById('primary');
+  if(!todays.length){
+    // Still show the verdict: it describes the market's measured expectancy,
+    // not today's candidate, and a quiet day is exactly when it is worth
+    // knowing whether this market is worth trading at all.
+    const nv=edgeVerdict();
+    el.innerHTML=`<div class="empty">No qualified breakouts in the ${t} scan. No trade is a position.</div>
+      <div class="primary" style="margin-top:10px">
+        <div class="ptrigger pv-${nv.kind}" style="text-align:left">${nv.tag}</div>
+        <div class="pverdict pv-${nv.kind}" style="grid-column:2/-1;border-top:none;margin:0;padding:0">${nv.html}</div>
+      </div>`;
+    return;
+  }
+  const s=todays[0], v=edgeVerdict();
+  el.innerHTML=`<div class="primary">
+    <div class="tick">${s.ticker}<small>${s.scan_date}</small></div>
+    <div class="pgrid">
+      <div class="stat"><b class="num">${cur()}${fmt(s.price)}</b><span>price</span></div>
+      <div class="stat"><b class="num">${cur()}${fmt(s.box_top)}</b><span>box top</span></div>
+      <div class="stat"><b class="num">${fmt(s.vol_ratio,1)}×</b><span>volume</span></div>
+      <div class="stat"><b class="num acc">${fmt(s.rs_pct,0)}</b><span>rs percentile</span></div>
+      <div class="stat"><b class="num down">${cur()}${fmt(s.suggested_stop)}</b><span>stop</span></div>
+      <div class="stat"><b class="num">${fmt(s.rr_ratio,1)}</b><span>r : r</span></div>
+      <div class="rsmeter"><i style="width:${s.rs_pct??0}%"></i></div>
+    </div>
+    <div class="ptrigger pv-${v.kind}">${v.tag}</div>
+    <div class="pverdict pv-${v.kind}">${v.html}</div>
+  </div>`;
+}
+
+function dupInfo(){
+  // For tickers with multiple signals currently loaded, rank each by
+  // scan_date so we can show "2nd of 2" etc — makes it obvious two rows
+  // for the same ticker are different historical breakouts, not a glitch.
+  const byTicker={};
+  for(const s of mkt().signals){
+    (byTicker[s.ticker]=byTicker[s.ticker]||[]).push(s);
+  }
+  const info={};
+  for(const t in byTicker){
+    const list=byTicker[t];
+    if(list.length<2) continue;
+    list.sort((a,b)=>a.scan_date<b.scan_date?-1:1);
+    list.forEach((s,i)=>{info[s.id]={rank:i+1,total:list.length};});
+  }
+  return info;
+}
+function liveBadge(s){
+  // Signals written by the mid-session (--intraday) scan. The day's candle
+  // isn't closed yet, so the breakout can still fail before 4pm. Flagged so a
+  // provisional row is never mistaken for a confirmed one.
+  return s.source==='scanner_intraday'
+    ? '<span class="bdg b-live" title="Provisional: found mid-session, close not confirmed yet. The EOD scan will confirm it with the real closing price or remove it.">LIVE</span>'
+    : '';
+}
+function waitBadge(s){
+  // The signal fired but no daily bar covers it yet (an intraday flag before
+  // the close, or a name whose data is lagging). Saying so is the honest
+  // answer; the old code filled the hole with a gain measured against the
+  // PREVIOUS bar, which inverted a ~500% move into -83%.
+  return s.awaiting_close
+    ? `<span class="bdg b-wait" title="Flagged intraday; no daily close covers this signal yet${s.last_bar?` (latest bar ${s.last_bar})`:''}. Gain and status stay blank until one does \u2014 measuring against an earlier bar would report the move backwards.">AWAITING CLOSE</span>`
+    : '';
+}
+function tipBadge(s){
+  // Marks a signal whose ticker came from a tip rather than the screener.
+  // It still passed the same gate and trigger -- this only says where the
+  // idea came from, so a run of tipped winners is visible as such.
+  return TIPPED.has(s.ticker)
+    ? '<span class="bdg b-tip" title="This ticker was flagged in a tip source (Discord / watchlist) in the last 14 days. It still had to pass the trend gate and Darvas trigger to appear here.">TIP</span>'
+    : '';
+}
+function dupBadge(s,dups){
+  const d=dups[s.id];
+  return d?`<span class="bdg b-dup" title="Signal ${d.rank} of ${d.total} for this ticker — a separate breakout at a different price/date, not a duplicate">${d.rank}/${d.total}</span>`:'';
+}
+
+const MONTH_ABBR=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function monthLabel(m){
+  const p=m.split('-');
+  return (MONTH_ABBR[parseInt(p[1],10)-1]||m)+' '+p[0];
+}
+function setView(v){
+  VIEW=v;
+  for(const [k,btn,pane] of [['today','vToday','viewToday'],
+                             ['perf','vPerf','viewPerf'],
+                             ['closed','vClosed','viewClosed']]){
+    document.getElementById(btn).classList.toggle('on',v===k);
+    document.getElementById(pane).classList.toggle('on',v===k);
+  }
+}
+function toggleMore(){
+  const b=document.getElementById('moreBar');
+  const on=b.classList.toggle('on');
+  document.getElementById('fMore').classList.toggle('on',on);
+}
+function setGroup(g){
+  GROUP = GROUP===g ? null : g;
+  document.getElementById('fGroupM').classList.toggle('on',GROUP==='month');
+  document.getElementById('fGroupS').classList.toggle('on',GROUP==='sector');
+  renderTable();
+}
+function toggleMonth(m){
+  COLLAPSED.has(m)?COLLAPSED.delete(m):COLLAPSED.add(m);
+  renderTable();
+}
+function sectorOf(s){ return s.sector || 'Unknown sector'; }
+
+function groupBySector(rows){
+  // Biggest sector first. The point of this view is noticing that today's
+  // signals are one theme wearing several tickers, so the crowd goes on top.
+  const map=new Map();
+  for(const s of rows){
+    const k=sectorOf(s);
+    if(!map.has(k)) map.set(k,[]);
+    map.get(k).push(s);
+  }
+  return [...map.entries()].sort((a,b)=>
+    b[1].length-a[1].length || (a[0]<b[0]?-1:1));
+}
+function sectorHeadInner(name,list){
+  const open=!COLLAPSED.has(name);
+  const g=list.map(s=>s.gain_pct).filter(v=>v!=null);
+  const avg=g.length?g.reduce((a,b)=>a+b,0)/g.length:null;
+  const cls=avg==null?'':avg>0?'up':'down';
+  return `<span class="mchev">${open?'▾':'▸'}</span>`+
+    `<span class="mname">${name}</span>`+
+    `<span class="mstat">${list.length} signal${list.length===1?'':'s'}</span>`+
+    (avg!=null?`<span class="mstat ${cls}">avg ${(avg>0?'+':'')+fmt(avg,1)}%</span>`:'');
+}
+function sectorKey(name){ return name.replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+function sectorHeadRow(name,list,cols){
+  return `<tr class="mhdr" onclick="toggleMonth('${sectorKey(name)}')">`+
+         `<td colspan="${cols}">${sectorHeadInner(name,list)}</td></tr>`;
+}
+function sectorHeadCard(name,list){
+  return `<div class="mcard" onclick="toggleMonth('${sectorKey(name)}')">`+
+         `${sectorHeadInner(name,list)}</div>`;
+}
+
+function renderConcentration(){
+  // Several signals in one sector is one bet, not several -- and it is how a
+  // 2% risk rule quietly becomes a 10% one. Nothing else on the page says so.
+  // Only fires on today's scan, needs at least 3 classified signals, and
+  // needs one sector to hold at least half of them: below that it is just
+  // the shape of the market, not a warning.
+  const el=document.getElementById('conc');
+  if(!el) return;
+  const t=dataDate();
+  const fresh=mkt().signals.filter(s=>s.scan_date===t);
+  const known=fresh.filter(s=>s.sector);
+  if(known.length<3){ el.innerHTML=''; return; }
+  const by=new Map();
+  for(const s of known) by.set(s.sector,(by.get(s.sector)||0)+1);
+  const [top,n]=[...by.entries()].sort((a,b)=>b[1]-a[1])[0];
+  if(n<3 || n/known.length<0.5){ el.innerHTML=''; return; }
+  el.innerHTML=`<div class="conc"><span>⚠</span><span>
+    <b>${n} of ${known.length}</b> signals in today's scan are <b>${top}</b>.
+    That is one bet across ${n} tickers, not ${n} ideas — size it as one.</span></div>`;
+}
+
+function groupByMonth(rows){
+  // Months newest-first always; the chosen sort key still orders rows WITHIN
+  // each month, and the filters have already run -- so the per-month stats
+  // describe exactly what is on screen, not the whole market.
+  const map=new Map();
+  for(const s of rows){
+    const m=(s.scan_date||'').slice(0,7);
+    if(!map.has(m)) map.set(m,[]);
+    map.get(m).push(s);
+  }
+  return [...map.entries()].sort((a,b)=>a[0]<b[0]?1:a[0]>b[0]?-1:0);
+}
+function monthStats(list){
+  const g=list.map(s=>s.gain_pct).filter(v=>v!=null);
+  return {
+    n:list.length,
+    avg:g.length?g.reduce((a,b)=>a+b,0)/g.length:null,
+    hit:g.length?g.filter(v=>v>0).length/g.length*100:null,
+  };
+}
+function retentionEdge(){
+  // export_dashboard.py keeps EVERY signal for ~30 days, then keeps only the
+  // ones still TRENDING. So the oldest signal that is NOT trending marks the
+  // boundary: before it, the losers have already been dropped and what is left
+  // is survivors. Averaging across that line is how a month whose real 30-day
+  // outcome was -10.2% comes out reading "+18.9%, 100% up".
+  //
+  // Read off the data rather than hardcoded, so it follows RECENT_DAYS.
+  let edge=null;
+  for(const s of mkt().signals){
+    if(s.status&&s.status!=='TRENDING'&&s.scan_date){
+      if(edge===null||s.scan_date<edge) edge=s.scan_date;
+    }
+  }
+  return edge;
+}
+function cohortKind(m,edge){
+  if(!edge) return 'full';
+  const em=edge.slice(0,7);
+  return m>em?'full':m===em?'partial':'survivors';
+}
+const SURV_TIP='Only the signals still TRENDING from this month are kept on the '+
+  'dashboard - the ones that failed were dropped weeks ago. An average here would '+
+  'be the survivors congratulating themselves. The Edge report reads the full '+
+  'database and is the honest number for old months.';
+const PART_TIP='Part of this month falls before the retention cutoff, so its '+
+  'earlier failures have been dropped. These figures lean optimistic.';
+
+function monthHeadInner(m,list,edge){
+  const st=monthStats(list), open=!COLLAPSED.has(m);
+  const kind=cohortKind(m,edge);
+  const cls=st.avg==null?'':st.avg>0?'up':'down';
+  let stats='';
+  if(kind==='survivors'){
+    stats=`<span class="mcold" title="${SURV_TIP}">survivors only · no average</span>`;
+  }else{
+    stats=(st.avg!=null?`<span class="mstat ${cls}">avg ${(st.avg>0?'+':'')+fmt(st.avg,1)}%</span>`:'')+
+          (st.hit!=null?`<span class="mstat">${fmt(st.hit,0)}% up</span>`:'')+
+          (kind==='partial'?`<span class="mwarn" title="${PART_TIP}">⚠ partial</span>`:'');
+  }
+  return `<span class="mchev">${open?'▾':'▸'}</span>`+
+    `<span class="mname">${monthLabel(m)}</span>`+
+    `<span class="mstat">${st.n} signal${st.n===1?'':'s'}</span>`+stats;
+}
+function monthHeadRow(m,list,cols,edge){
+  return `<tr class="mhdr" onclick="toggleMonth('${m}')"><td colspan="${cols}">${monthHeadInner(m,list,edge)}</td></tr>`;
+}
+function monthHeadCard(m,list,edge){
+  return `<div class="mcard" onclick="toggleMonth('${m}')">${monthHeadInner(m,list,edge)}</div>`;
+}
+
+function renderTable(){
+  const key=document.getElementById('fSort').value;
+  document.getElementById('thead').innerHTML=COLS.map(c=>
+    `<th class="${key===c.k?'sorted':''}" onclick="sortBy('${c.k}')">${c.label}${key===c.k?(DIR<0?' ↓':' ↑'):''}</th>`).join('');
+  const rows=filtered(), total=mkt().signals.length;
+  const trend=mkt().signals.filter(s=>s.status==='TRENDING').length;
+  const fade=mkt().signals.filter(s=>s.status==='FADING').length;
+  document.getElementById('wmeta').textContent=
+    `${total} tracked · ${trend} trending · ${fade} fading`;
+  const dups=dupInfo();
+  if(GROUP){
+    const bySector=GROUP==='sector';
+    const groups=bySector?groupBySector(rows):groupByMonth(rows);
+    const edge=bySector?null:retentionEdge();
+    const unit=bySector?'sector':'month';
+    document.getElementById('count').textContent=
+      `showing ${rows.length} of ${total} · ${groups.length} ${unit}${groups.length===1?'':'s'}`;
+    let tH='', cH='';
+    for(const g of groups){
+      tH+=bySector?sectorHeadRow(g[0],g[1],COLS.length):monthHeadRow(g[0],g[1],COLS.length,edge);
+      cH+=bySector?sectorHeadCard(g[0],g[1]):monthHeadCard(g[0],g[1],edge);
+      if(!COLLAPSED.has(g[0])){
+        tH+=g[1].map(s=>rowHTML(s,dups)).join('');
+        cH+=g[1].map(s=>cardHTML(s,dups)).join('');
+      }
+    }
+    document.getElementById('tbody').innerHTML=tH;
+    document.getElementById('cards').innerHTML=cH;
+    stagger();
+    return;
+  }
+  document.getElementById('count').textContent=`showing ${rows.length} of ${total}`;
+  document.getElementById('tbody').innerHTML=rows.map(s=>rowHTML(s,dups)).join('');
+  document.getElementById('cards').innerHTML=rows.map(s=>cardHTML(s,dups)).join('');
+  stagger();
+}
+
+function stagger(){
+  // The stagger is feedback that a filter applied, so it is capped: past
+  // ~16 rows a cascade stops reading as response and starts reading as lag.
+  // Rows beyond the cap appear immediately rather than queueing behind it.
+  const MAX=16, STEP=22;
+  const items=[...document.querySelectorAll('#tbody tr:not(.mhdr)'),
+               ...document.querySelectorAll('#cards .card')];
+  items.forEach((el,i)=>{
+    if(i>=MAX) return;
+    el.classList.add('anim');
+    el.style.animationDelay=(i*STEP)+'ms';
+  });
+}
+
+const FRESH_DAYS=14;   // the Darvas box length -- past it the breakout is no
+                       // longer a new idea, whatever the stop looks like
+
+function actDot(s){
+  // Answers the question the table could not answer at a glance: is this a
+  // setup I could act on today?
+  //
+  // The obvious definition -- clean stop + above the box -- came out green on
+  // 46% of rows, median age 77 days, because the retention rule keeps old
+  // winners and an old winner still technically has a workable stop. A colour
+  // that fires on half the page guides nothing. Adding freshness drops it to
+  // about 1%, which is the honest rate: a fresh, clean, above-the-box setup is
+  // rare, and saying so is the entire point of the marker.
+  //
+  // Amber keeps the mechanical reading for everything else -- what matters for
+  // a position already held, rather than for a new entry.
+  const fresh=(s.age_days??999)<=FRESH_DAYS;
+  const sound=s.clean_entry===true && s.box_today===true;
+  if(sound && fresh)
+    return `<span class="act act-go" title="Live setup: broke out within ${FRESH_DAYS} days, still above the box, and the box is tight enough for a sane stop. A new-entry candidate."></span>`;
+  if(sound)
+    return '<span class="act act-ext" title="Structurally fine but no longer new: above the box with a workable stop, but the breakout is older than the box length. Relevant if you hold it, not a fresh entry."></span>';
+  return '<span class="act act-no" title="No clean entry: the box is too wide for a sane stop, or price has fallen back inside it."></span>';
+}
+function deltaTag(s){
+  // Only rendered when something actually moved since the last visit, so an
+  // unchanged row stays visually silent.
+  const u=CHANGES.up.get(s.id), d=CHANGES.down.get(s.id), f=CHANGES.flipped.get(s.id);
+  let out='';
+  if(u!=null) out+=`<span class="delta up" title="Moved up since your last visit">\u25b2${fmt(u,1)}</span>`;
+  if(d!=null) out+=`<span class="delta down" title="Moved down since your last visit">\u25bc${fmt(Math.abs(d),1)}</span>`;
+  if(f) out+=`<span class="delta sub" title="Status changed since your last visit">was ${f}</span>`;
+  return out;
+}
+function chgClass(s){
+  if(CHANGES.up.has(s.id)) return ' chg-up';
+  if(CHANGES.down.has(s.id)) return ' chg-down';
+  return '';
+}
+
+function rowHTML(s,dups){
+  {
+    const fresh=s.scan_date===dataDate();
+    const g=s.gain_pct;
+    const limit=s.suggested_stop?(s.suggested_stop*0.997):null;
+    return `<tr class="${SELECTED===s.id?'sel':''}${chgClass(s)}" onclick="select(${s.id})">
+      <td class="tick-cell">${actDot(s)}${s.ticker}${waitBadge(s)}${tipBadge(s)}${liveBadge(s)}${dupBadge(s,dups)}${fresh?'<span class="bdg b-new">NEW</span>':''}${s.status?`<span class="bdg b-${s.status}">${s.status}</span>`:''}${s.sector?`<span class="sect">${s.sector}</span>`:''}</td>
+      <td>${cur()}${fmt(s.price)} <span class="sub">· ${s.scan_date.slice(5)}</span></td>
+      <td>${s.now_price!=null?cur()+fmt(s.now_price):'<span class="sub">—</span>'}</td>
+      <td class="${g>0?'up':g<0?'down':''}">${g!=null?(g>0?'+':'')+fmt(g,1)+'%'
+          :s.awaiting_close?'<span class="sub" style="font-size:11px">awaiting close</span>'
+          :'<span class="sub">—</span>'}${deltaTag(s)}</td>
+      <td>${s.age_days!=null?s.age_days+'d':'—'}</td>
+      <td>${s.streak!=null?`<b>${s.streak}</b> <span class="sub">(peak ${s.peak_streak})</span>`:'<span class="sub">—</span>'}</td>
+      <td>${s.rs_pct!=null?fmt(s.rs_pct,0):'<span class="sub">—</span>'}</td>
+      <td>${s.box_bottom_now!=null?
+          `<span class="sub">${cur()}${fmt(s.box_bottom_now)}–${fmt(s.box_top_now)}</span> <span class="${s.box_pos==='inside'?'chk':s.box_pos==='above'?'acc':'x'}" style="font-size:10px">${(s.box_pos||'').toUpperCase()}</span><br>`+
+          (s.clean_entry?`<span class="down">→ ${cur()}${fmt(s.entry_stop_now)}</span> <span class="${riskClass(s.entry_risk_now)}">${fmt(s.entry_risk_now,1)}%</span>`
+                        :`<span class="sub" style="font-size:11px">box too wide — no clean entry</span>`)
+          :`<span class="down">${cur()}${fmt(s.suggested_stop)}</span>`}</td>
+      <td>${s.vol_today==null?'<span class="sub">—</span>':
+           `Vol <span class="${s.vol_today?'chk':'x'}">${s.vol_today?'✓':'✗'}</span> · Box <span class="${s.box_today?'chk':'x'}">${s.box_today?'✓':'✗'}</span>`}</td>
+    </tr>`;
+  }
+}
+
+function cardHTML(s,dups){
+  {
+    const fresh=s.scan_date===dataDate();
+    const g=s.gain_pct;
+    return `<div class="card ${SELECTED===s.id?'sel':''}${chgClass(s)}" onclick="select(${s.id})">
+      <div class="top"><span class="tk">${actDot(s)}${s.ticker}${waitBadge(s)}${tipBadge(s)}${liveBadge(s)}${dupBadge(s,dups)}${fresh?'<span class="bdg b-new">NEW</span>':''}${s.status?`<span class="bdg b-${s.status}">${s.status}</span>`:''}</span>
+        <span class="g ${g>0?'up':g<0?'down':''}">${g!=null?(g>0?'+':'')+fmt(g,1)+'%'
+          :s.awaiting_close?'<span class="sub" style="font-size:12px">awaiting close</span>':'—'}${deltaTag(s)}</span></div>
+      <div class="rows">
+        <span>${cur()}${fmt(s.price)} → <b>${s.now_price!=null?cur()+fmt(s.now_price):'—'}</b></span>
+        <span>age <b>${s.age_days!=null?s.age_days+'d':'—'}</b> · streak <b>${s.streak??'—'}</b></span>
+        <span>RS <b class="acc">${s.rs_pct!=null?fmt(s.rs_pct,0):'—'}</b> · vol <b>${fmt(s.vol_ratio,1)}×</b></span>
+        <span>${s.box_bottom_now!=null?`box ${cur()}${fmt(s.box_bottom_now)}–${fmt(s.box_top_now)} <span class="${s.box_pos==='inside'?'chk':s.box_pos==='above'?'acc':'x'}">${(s.box_pos||'').toUpperCase()}</span>`:'stop'} ${s.box_bottom_now!=null&&!s.clean_entry?'<span class="sub">→ too wide</span>':`<b class="down">→ ${cur()}${fmt(s.entry_stop_now??s.suggested_stop)}</b>${s.entry_risk_now!=null?` <span class="${riskClass(s.entry_risk_now)}">(${fmt(s.entry_risk_now,1)}%)</span>`:''}`}</span>
+        <span>${s.vol_today==null?'—':`Vol <b class="${s.vol_today?'chk':'x'}">${s.vol_today?'✓':'✗'}</b> · Box <b class="${s.box_today?'chk':'x'}">${s.box_today?'✓':'✗'}</b>`}</span>
+      </div>
+    </div>`;
+  }
+}
+function sortBy(k){
+  const sel=document.getElementById('fSort');
+  if(sel.value===k){flipDir();return;}
+  sel.value=k; DIR=-1; document.getElementById('fDir').textContent='↓'; renderTable();
+}
+function select(id){SELECTED=SELECTED===id?null:id;renderTable();renderDetail();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SELECTED!=null)select(SELECTED);});
+
+function streakRuns(v){
+  if(!v||v.length<2) return [];
+  const runs=[]; let cur=0;
+  for(let i=1;i<v.length;i++){
+    if(v[i]>v[i-1]) cur++;
+    else { if(cur>0) runs.push(cur); cur=0; }
+  }
+  if(cur>0) runs.push(cur);
+  return runs.map((len,i)=>({len, active:i===runs.length-1 && v[v.length-1]>v[v.length-2]}));
+}
+
+function spark(s){
+  const v=s.spark;
+  if(!v||v.length<2) return '<div class="sub" style="padding:8px 0">not enough history for chart</div>';
+  const W=560,H=130,P=8,LH=11;
+  const stop=s.entry_stop_now??s.suggested_stop;
+  const refs=[s.box_top,s.box_bottom,stop].filter(x=>x!=null);
+  const lo=Math.min(...v,...refs),hi=Math.max(...v,...refs),rng=(hi-lo)||1;
+  const X=i=>P+i*(W-2*P)/(v.length-1);
+  const Y=p=>H-P-(p-lo)*(H-2*P)/rng;
+  const path=v.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p).toFixed(1)}`).join('');
+  const items=[[s.box_top,'sbox','box top'],[s.box_bottom,'sbox','box low'],[stop,'sstop','stop']]
+    .filter(x=>x[0]!=null).map(([p,cls,lbl])=>({p,cls,lbl,ly:Y(p)-3}))
+    .sort((a,b)=>a.ly-b.ly);
+  for(let i=1;i<items.length;i++)
+    if(items[i].ly-items[i-1].ly<LH) items[i].ly=items[i-1].ly+LH;
+  for(let i=items.length-1;i>=0;i--){
+    if(items[i].ly>H-3) items[i].ly=H-3;
+    if(i<items.length-1&&items[i+1].ly-items[i].ly<LH) items[i].ly=items[i+1].ly-LH;
+  }
+  // Reference LINES go under the price path; reference LABELS go over it, each
+  // on its own backing rect. Before this, everything was emitted ahead of the
+  // path, so on a big winner (price far above the signal-time box) the green
+  // line ran straight through "stop $127.77" and made it unreadable.
+  const refLines=items.map(o=>
+    `<line x1="${P}" x2="${W-P}" y1="${Y(o.p).toFixed(1)}" y2="${Y(o.p).toFixed(1)}" class="sl ${o.cls}"/>`).join('');
+  const CW=5.4;   // ~width of one 9px monospace char in viewBox units
+  const refLabels=items.map(o=>{
+    const txt=`${o.lbl} ${cur()}${fmt(o.p)}`;
+    const w=txt.length*CW+6;
+    return `<rect x="${(W-P-w).toFixed(1)}" y="${(o.ly-8).toFixed(1)}" width="${w.toFixed(1)}" height="10.5" class="sltbg"/>`+
+           `<text x="${(W-P-3).toFixed(1)}" y="${o.ly.toFixed(1)}" text-anchor="end" class="slt ${o.cls}">${txt}</text>`;
+  }).join('');
+  const up=v[v.length-1]>=v[0];
+  // Rough path length for the draw-in: the viewBox is not square and the line
+  // is mostly horizontal, so width plus total vertical travel is close enough
+  // to overshoot slightly, which is what a dash-offset animation needs.
+  let travel=0;
+  for(let i=1;i<v.length;i++) travel+=Math.abs(Y(v[i])-Y(v[i-1]));
+  const len=Math.ceil(W+travel+20);
+  return `<svg viewBox="0 0 ${W} ${H}" class="spark" preserveAspectRatio="none">
+    ${refLines}
+    <path d="${path}" class="sline spark-path ${up?'up':'down'}" style="--len:${len}"/>
+    <circle cx="${X(v.length-1).toFixed(1)}" cy="${Y(v[v.length-1]).toFixed(1)}" r="3" class="sdot ${up?'up':'down'}"/>
+    ${refLabels}
+  </svg>`;
+}
+
+function entryPlanner(s, acct){
+  // "If I buy TODAY, where does the stop go?" — two defensible answers,
+  // shown side by side so the choice is explicit per trade.
+  //
+  //   TIGHT (classic Darvas): just under the CURRENT BOX TOP. Darvas's own
+  //     rule after a breakout was that the broken box top becomes the floor;
+  //     falling back inside the box = exit. Only valid when price is actually
+  //     ABOVE the box — otherwise this "stop" sits above the price, which is
+  //     not a stop at all, so it's suppressed in that case.
+  //   FULL BOX (what the system flags/filters on): under the box BOTTOM.
+  //     Survives a dip back into the box; wider risk. This is the one every
+  //     measured stat (53-56% stop-hit rate) was earned on.
+  //
+  // Display only — no filter, no scoring, no change to Today-tab behaviour.
+  const now=s.now_price, top=s.box_top_now, bot=s.box_bottom_now;
+  if(now==null||top==null||bot==null)
+    return '<div class="plan"><div class="plan-h">If entering today</div><div class="sub">No current box — not enough recent data to place an entry stop.</div></div>';
+
+  const rows=[];
+  const mk=(name,stop,note)=>{
+    if(stop==null||stop>=now) return null;
+    const risk=(now-stop)/now*100;
+    const shares=acct?Math.floor((acct*0.02)/(now-stop)):null;
+    return {name,stop,risk,shares,note};
+  };
+  const tight=(s.box_pos==='above')?mk('Tight — under box top',+(top*0.98).toFixed(2),
+      'Classic Darvas: broken box top is the new floor. Smaller loss when wrong, but stops out more often — dips back into the box are common.')
+    :null;
+  const full=mk('Full box — under box bottom',+(bot*0.98).toFixed(2),
+      'Survives a pullback into the box. Wider risk. All measured stats use this one.');
+
+  if(tight) rows.push(tight);
+  if(full) rows.push(full);
+  if(!rows.length)
+    return `<div class="plan"><div class="plan-h">If entering today</div><div class="sub">Price (${cur()}${fmt(now)}) is at or below the box bottom — no valid stop below current price. Not an entry.</div></div>`;
+
+  const body=rows.map(r=>`
+    <div class="plan-row">
+      <div class="plan-name">${r.name}</div>
+      <div class="plan-nums">
+        <b class="down">${cur()}${fmt(r.stop)}</b>
+        <span class="${riskClass(r.risk)}">${fmt(r.risk,1)}% risk</span>
+        <span class="sub">${r.shares!=null?`${r.shares} shares @2%`:'set account size'}</span>
+      </div>
+      <div class="sub plan-note">${r.note}</div>
+    </div>`).join('');
+
+  const posNote = s.box_pos==='above'
+    ? ''
+    : `<div class="sub plan-note">Price is ${String(s.box_pos||'').toUpperCase()} the box, so the tight stop doesn't apply — it would sit above today's price.</div>`;
+
+  return `<div class="plan">
+    <div class="plan-h">If entering today at ${cur()}${fmt(now)} · box ${cur()}${fmt(bot)}–${fmt(top)}</div>
+    ${body}${posNote}
+  </div>`;
+}
+
+function renderDetail(){
+  const el=document.getElementById('detail');
+  const bk=document.getElementById('dback');
+  const s=mkt().signals.find(x=>x.id===SELECTED);
+  if(!s){el.classList.remove('on');bk.classList.remove('on');return;}
+  const acct=ACCOUNT[MARKET];
+  const riskAmt=acct?acct*0.02:null;
+  const liveStop=s.clean_entry?s.entry_stop_now:s.suggested_stop;
+  const perShare=s.price-(liveStop||s.price);
+  const maxShares=(acct&&perShare>0)?Math.floor(riskAmt/perShare):0;
+  const yq=MARKET==='IN'?s.ticker+'.NS':MARKET==='CA'?s.ticker+'.TO':s.ticker;
+  const ref=MARKET==='IN'
+    ?`<a href="https://www.screener.in/company/${s.ticker}/" target="_blank">Screener.in</a>`
+    :MARKET==='CA'
+    ?`<a href="https://money.tmx.com/en/quote/${s.ticker}" target="_blank">TMX Money</a>`
+    :`<a href="https://finviz.com/quote.ashx?t=${s.ticker}" target="_blank">Finviz</a>`;
+  const tvSymbol=MARKET==='IN'?'NSE:'+s.ticker:MARKET==='CA'?'TSX:'+s.ticker:s.ticker;
+  el.classList.add('on');bk.classList.add('on');
+  el.innerHTML=`<button class="dclose" onclick="select(SELECTED)">✕</button>
+    <h3>${s.ticker}<em>${s.scan_date} · ${(s.source||'').replace('migration_','legacy ')}</em></h3>
+    ${spark(s)}
+    ${(()=>{const runs=streakRuns(s.spark);
+      if(!runs.length) return '';
+      const heat=l=>l>=4?' h4':l>=2?' h2':'';
+      const chips=runs.map(r=>`<span class="schip${r.active?' on':''}${heat(r.len)}">${r.len}d${r.active?' current':''}</span>`).join('');
+      const note=(s.age_days??0)>60?' <span class="sub">(last 60 sessions tracked)</span>':'';
+      return `<div class="shist">${chips}</div><div class="sub" style="margin:-10px 0 16px">streak history — each run resets on a lower close${note}</div>`;
+    })()}
+    <div class="dgrid">
+      <div class="stat"><b class="num">${cur()}${fmt(s.price)} → ${s.now_price!=null?cur()+fmt(s.now_price):'—'}</b><span>breakout → now</span></div>
+      <div class="stat"><b class="num ${s.gain_pct>0?'up':s.gain_pct<0?'down':''}">${s.gain_pct!=null?(s.gain_pct>0?'+':'')+fmt(s.gain_pct,1)+'%':'—'}</b><span>gain since alert</span></div>
+      <div class="stat"><b class="num ${s.max_gain_pct>0?'up':''}">${s.max_gain_pct!=null?(s.max_gain_pct>0?'+':'')+fmt(s.max_gain_pct,1)+'%':'—'}</b><span>max gain reached</span></div>
+      <div class="stat"><b class="num ${s.max_dd_pct<0?'down':''}">${s.max_dd_pct!=null?fmt(s.max_dd_pct,1)+'%':'—'}</b><span>worst point</span></div>
+      <div class="stat"><b class="num">${cur()}${fmt(s.box_bottom)}–${fmt(s.box_top)}</b><span>darvas box</span></div>
+      <div class="stat"><b class="num">${fmt(s.vol_ratio,1)}×</b><span>vol at breakout</span></div>
+      <div class="stat"><b class="num acc">${s.rs_pct!=null?fmt(s.rs_pct,0):'—'}</b><span>rs percentile</span></div>
+      <div class="stat"><b class="num">${s.rs_excess!=null?fmt(s.rs_excess,1)+'pp':'—'}</b><span>vs benchmark 63d</span></div>
+      <div class="stat"><b class="num down">${s.clean_entry?cur()+fmt(s.entry_stop_now):cur()+fmt(s.suggested_stop)}</b><span>stop today${s.clean_entry?` · risk <b class="${riskClass(s.entry_risk_now)}">${fmt(s.entry_risk_now,1)}%</b>`:' (box too wide)'}</span></div>
+      <div class="stat"><b class="num">${cur()}${fmt(s.suggested_stop)}</b><span>stop @ signal · risk ${fmt(s.risk_pct,1)}%</span></div>
+      <div class="stat"><b class="num">${s.streak!=null?s.streak+' (peak '+s.peak_streak+')':'—'}</b><span>up-day streak</span></div>
+      <div class="stat"><b class="num">${s.ret_d30!=null?fmt(s.ret_d30,1)+'%':'pending'}</b><span>outcome 30d</span></div>
+      <div class="stat wide"><b class="num">${s.trend_detail||'legacy — not gated'}</b><span>trend gate</span></div>
+    </div>
+    ${entryPlanner(s, acct)}
+    <div class="sizing">${acct?`2% rule @ ${cur()}${acct.toLocaleString()} → max loss ${cur()}${riskAmt.toFixed(0)}
+      → <b>max ${maxShares} shares</b> at this stop. These numbers must match the journal.`
+      :`Position sizing not set up for ${MARKET} yet — add an account value to ACCOUNT in dashboard.html to enable the 2% rule calculator here.`}</div>
+    <div class="links">
+      ${ref}
+      <a href="https://finance.yahoo.com/quote/${yq}" target="_blank">Yahoo</a>
+      <a href="https://www.tradingview.com/chart/?symbol=${tvSymbol}" target="_blank">TradingView</a>
+    </div>`;
+}
+
+function tradingDaysBetween(a,b){
+  // Weekends are not missed scans, so count weekdays only. Holidays still
+  // read as one stale day, which is the safe direction to be wrong in.
+  let d=new Date(a+'T00:00:00Z'); const end=new Date(b+'T00:00:00Z'); let n=0;
+  while(d<end){
+    d.setUTCDate(d.getUTCDate()+1);
+    const w=d.getUTCDay();
+    if(w!==0&&w!==6) n++;
+  }
+  return n;
+}
+function renderStale(){
+  // "No breakouts" and "the job died" produce identical signal tables, so this
+  // reads the RUN log, not the signal log. The first version of this badge got
+  // that wrong: it used the newest signal date, and told him India was broken
+  // through a week in which India ran perfectly and correctly found nothing.
+  const el=document.getElementById('stale');
+  const h=mkt().health, gen=dataDate();
+  if(!gen){el.innerHTML='';return;}
+
+  // No run log yet (a db written before it existed). We cannot tell quiet from
+  // broken, so we say nothing rather than guess -- guessing is what broke this.
+  if(!h||!h.run_date){el.innerHTML='';return;}
+
+  const since=tradingDaysBetween(h.run_date,gen);
+  const box=(cls,icon,msg,funnel)=>{
+    el.innerHTML=`<div class="stale ${cls}"><span>${icon}</span><span>${msg}`+
+      (funnel?`<br><span class="funnel">${funnel}</span>`:'')+`</span></div>`;
+  };
+  const funnel=h.universe!=null
+    ? `scanned <b>${h.universe}</b> tickers · <b>${h.eligible??'—'}</b> passed the trend gate `+
+      `· <b>${h.breakouts??'—'}</b> broke out · <b>${h.saved??'—'}</b> new signal(s) saved`
+    : '';
+
+  // Prices can lag the scan: the feed does not always carry the latest session
+  // by the time the export runs. Every "Now" and "Gain" below comes from this
+  // bar, so when it is not the latest trading day it has to say so -- PAYS
+  // showed Friday's 14.80 as "Now" while it was trading at 15.44.
+  // Compared against the last CLOSED session, not the calendar. Before
+  // today's close yesterday's bar is the current price, and the first version
+  // of this compared dates -- so it would have cried stale every morning,
+  // which teaches you to ignore the one banner that matters.
+  const bars=mkt().bars_through, due=mkt().session_expected;
+  if(bars && due && bars < due)
+    return box('stale-bad','⚠',
+      `Prices below are from <b>${bars}</b>, not today. Every <b>Now</b>, `+
+      `<b>Gain</b> and <b>status</b> on this page is that session's — the feed `+
+      `had no newer bar when this ran.`, funnel);
+
+  if(h.status==='error')
+    return box('stale-bad','⚠',
+      `Last ${mkt().label} scan <b>failed</b> on <b>${h.run_date}</b>`+
+      (h.error?`: <b>${h.error}</b>`:'')+`. Nothing below has been updated since.`);
+
+  // A collapsed universe is the failure that looks like success: the job runs,
+  // reports ok, and finds nothing -- because it only looked at a fraction of
+  // the market. On 2026-10-19 the Finviz screener stopped returning rows and
+  // three US runs scanned 48 tickers instead of 380, each reporting no
+  // breakouts. Louder than a stale badge, because the table below is not
+  // merely old, it is misleading.
+  if(h.status==='degraded')
+    return box('stale-bad','⚠',
+      `${mkt().label} scanned only <b>${h.universe}</b> tickers on <b>${h.run_date}</b>`+
+      (h.universe_typical?` — usually <b>${h.universe_typical}</b>`:'')+
+      `. The ticker source is broken, so <b>"no breakouts" from this run means nothing</b>.`+
+      (h.error?`<br><span class="funnel">${h.error}</span>`:''), funnel);
+
+  if(since>=2)
+    return box('stale-bad','⚠',
+      `${mkt().label} has not been scanned in <b>${since} trading days</b> — last run `+
+      `<b>${h.run_date}</b>. Everything below is from that run. Check the workflow.`);
+
+  if(h.fails_7d>=2)
+    return box('stale-warn','⚠',
+      `${mkt().label} scanned <b>${h.run_date}</b>, but <b>${h.fails_7d}</b> of the last `+
+      `<b>${h.runs_7d}</b> runs failed. The data is current but the job is unreliable.`,funnel);
+
+  if(h.status==='empty_universe')
+    return box('stale-warn','⚠',
+      `${mkt().label} scanned <b>${h.run_date}</b> but the universe came back <b>empty</b> — `+
+      `the screener returned no tickers, so nothing could be found. This is a data-source `+
+      `problem, not a quiet market.`);
+
+  // Ran fine, recently. Only worth a line if the table looks stale to the eye
+  // because nothing has fired for a while -- that is the case this exists for.
+  const lastSig=mkt().last_scan;
+  const quiet=lastSig?tradingDaysBetween(lastSig,gen):null;
+  if(quiet!=null&&quiet>=2)
+    return box('stale-ok','✓',
+      `${mkt().label} scanned <b>${h.run_date}</b> and found <b>no qualifying breakouts</b>. `+
+      `Last signal was <b>${lastSig}</b>, <b>${quiet} trading days</b> ago — the job is `+
+      `healthy, the market is quiet.`,funnel);
+  el.innerHTML='';
+}
+
+function renderRegime(){
+  const el=document.getElementById('regime');
+  const r=mkt().regime;
+  if(!r||!r.label){el.innerHTML='';return;}
+  const cls={'RISK-ON':'rgm-on','MIXED':'rgm-mid','RISK-OFF':'rgm-off'}[r.label]||'rgm-unk';
+  const note={
+    'RISK-ON' :'Index above its 50 & 200-day averages — the backdrop breakouts do best in.',
+    'MIXED'   :'Index is between its averages. Breakouts still fire, but more of them fail.',
+    'RISK-OFF':'Index below its own averages. In this repo\u2019s own data, breakout months like this averaged deeply negative 30-day returns. Consider smaller size or sitting out.',
+    'UNKNOWN' :'Index data unavailable this run — no regime read.'
+  }[r.label]||'';
+  const pct=r.pct_from_200ma!=null?` <span class="sub">(${r.pct_from_200ma>0?'+':''}${fmt(r.pct_from_200ma,1)}% vs 200-day)</span>`:'';
+  el.innerHTML=`<div class="rgm">
+    <span class="rgm-tag ${cls}">${r.label}</span>
+    <span class="rgm-txt">${note}${pct}</span>
+  </div>`;
+}
+
+function renderPositions(){
+  const el=document.getElementById('positions');
+  const pos=mkt().positions;
+  if(!pos.length){el.innerHTML='<div class="empty">No open positions. Cash is a position too.</div>';return;}
+  el.innerHTML=pos.map(p=>{
+    const pl=p.pl_amount, plp=p.pl_pct, cls=pl>0?'up':pl<0?'down':'';
+    return `<div class="pos">
+      <div class="t" style="display:flex;justify-content:space-between;align-items:baseline">
+        <span>${p.ticker}</span>
+        <span class="num ${cls}" style="font-size:15px">${pl!=null?(pl<0?'-':'+')+cur()+Math.abs(pl).toFixed(2):'—'}</span></div>
+      ${plp!=null?`<div class="row"><span>return</span><b class="num ${cls}">${(plp>0?'+':'')+fmt(plp,1)}%</b></div>`:''}
+      <div class="row"><span>now</span><b class="num">${p.now_price!=null?cur()+fmt(p.now_price):'—'}</b></div>
+      <div class="row"><span>shares</span><b class="num">${p.shares}</b></div>
+      <div class="row"><span>entry</span><b class="num">${cur()}${fmt(p.entry_price)} · ${p.entry_date}</b></div>
+      <div class="row"><span>${p.stop_moved?'trailing stop':'initial stop'}</span><b class="num acc">${cur()}${fmt(p.current_stop??p.initial_stop)}${p.stop_moved?' \u2191':''}</b></div>
+    </div>`;
+  }).join('');
+}
+
+// ---------- Closed signals ----------
+// This is the only panel on the page that cannot be survivor-biased. Every
+// other number is computed over signals still in data.json, and until the
+// close lifecycle shipped the retention rule dropped a signal once it stopped
+// trending -- so the set grading the strategy was the set that had survived
+// it. history.json keeps every signal that ended, winners and losers, so the
+// counts below are the whole record rather than the flattering part of it.
+function closedRows(){
+  if(!HIST||!HIST.markets) return [];
+  const m=HIST.markets[MARKET];
+  return (m&&m.signals)?m.signals.filter(s=>s.close_reason):[];
+}
+const _avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function _median(a){
+  if(!a.length) return null;
+  const s=[...a].sort((x,y)=>x-y), i=s.length>>1;
+  return s.length%2?s[i]:(s[i-1]+s[i])/2;
+}
+function _sd(a){
+  if(a.length<2) return null;
+  const m=_avg(a);
+  return Math.sqrt(a.reduce((t,v)=>t+(v-m)*(v-m),0)/(a.length-1));
+}
+// Same test the tip-source table uses: a positive average over few samples is
+// not an edge. t = avg / (sd/sqrt(n)); below 2 the mean is inside the noise.
+function _verdict(vals){
+  const n=vals.length, a=_avg(vals), sd=_sd(vals);
+  if(n<30) return '<span class="sub">too few closes to judge</span>';
+  if(a<=0) return '<span class="down">negative — no edge</span>';
+  const t=(sd&&sd>0)?a/(sd/Math.sqrt(n)):null;
+  return (t!=null&&t<2) ? '<span class="acc">positive but inside the noise</span>'
+                        : '<span class="up">beats zero</span>';
+}
+
+function renderClosed(){
+  const el=document.getElementById('closedPanel');
+  const badge=document.getElementById('vcClosed');
+  const rows=closedRows();
+  badge.textContent = rows.length ? rows.length : '';
+
+  if(!HIST){
+    el.innerHTML='<div class="empty">history.json not loaded yet. It is written by the '+
+      'first export after the close lifecycle ships — until then there are no closed '+
+      'signals to show.</div>';
+    return;
+  }
+  if(!rows.length){
+    el.innerHTML=`<div class="empty">No closed signals for ${mkt().label} yet.</div>`;
+    return;
+  }
+
+  const fin  = rows.map(s=>s.final_return_pct).filter(v=>v!=null);
+  const peak = rows.map(s=>s.peak_gain_pct).filter(v=>v!=null);
+  const dd   = rows.map(s=>s.max_dd_pct).filter(v=>v!=null);
+  const h10  = rows.map(s=>s.hit10_before_stop).filter(v=>v!=null);
+  const hitRate = h10.length ? 100*h10.filter(Boolean).length/h10.length : null;
+
+  const aFin=_avg(fin), aPeak=_avg(peak), aDD=_avg(dd);
+  // The gap between what the method FOUND and what the exit KEPT. If the
+  // first is healthy and the second is not, the entry is working and the exit
+  // is the thing to fix -- which is a different project from changing the scan.
+  const gap=(aPeak!=null&&aFin!=null)?aPeak-aFin:null;
+  // Signals whose best move cleared +10% and which still closed negative.
+  // This is the cleanest statement of an exit problem on the page.
+  const missed=rows.filter(s=>(s.peak_gain_pct??0)>=10&&(s.final_return_pct??0)<0).length;
+
+  const c=(v,s,cls='')=>`<div class="cell"><b class="num ${cls}">${v}</b><span>${s}</span></div>`;
+  const pc=(v,d=1)=>v==null?'—':(v>0?'+':'')+fmt(v,d)+'%';
+
+  const byReason=new Map();
+  for(const s of rows) byReason.set(s.close_reason,(byReason.get(s.close_reason)||0)+1);
+  const REASON_LABEL={stopped_out:'stopped out', expired:'expired (180d)',
+                      faded:'faded', hit_target_10:'hit +10% target'};
+  const reasonRows=[...byReason.entries()].sort((a,b)=>b[1]-a[1]).map(([k,n])=>{
+    const sub=rows.filter(s=>s.close_reason===k);
+    const f=sub.map(s=>s.final_return_pct).filter(v=>v!=null);
+    const p=sub.map(s=>s.peak_gain_pct).filter(v=>v!=null);
+    return `<tr><td>${REASON_LABEL[k]||k}</td><td>${n}</td>
+      <td>${Math.round(100*n/rows.length)}%</td>
+      <td class="${(_avg(f)??0)>0?'up':'down'}">${pc(_avg(f))}</td>
+      <td>${pc(_avg(p))}</td></tr>`;
+  }).join('');
+
+  const recent=[...rows].sort((a,b)=>
+    (b.close_date||'').localeCompare(a.close_date||'')).slice(0,40);
+  const tableRows=recent.map(s=>{
+    const f=s.final_return_pct, p=s.peak_gain_pct;
+    const flag=(p!=null&&p>=10&&f!=null&&f<0)
+      ? ' <span class="acc" title="peak cleared +10% but the exit closed negative">◆</span>' : '';
+    return `<tr>
+      <td>${s.ticker}${flag}</td>
+      <td class="sub">${s.scan_date||'—'}</td>
+      <td class="sub">${s.close_date||'—'}</td>
+      <td class="sub">${REASON_LABEL[s.close_reason]||s.close_reason}</td>
+      <td class="${(f??0)>0?'up':(f??0)<0?'down':''}">${pc(f)}</td>
+      <td>${pc(p)}</td>
+      <td class="down">${pc(s.max_dd_pct)}</td>
+      <td>${s.hit10_before_stop==null?'—':s.hit10_before_stop?'yes':'no'}</td></tr>`;
+  }).join('');
+
+  el.innerHTML=`<div class="edge">
+    ${c(rows.length,'signals closed')}
+    ${c(hitRate==null?'—':Math.round(hitRate)+'%',
+        `hit +10% before the stop${h10.length<rows.length?` (n=${h10.length})`:''}`,
+        (hitRate!=null&&hitRate>=50)?'up':'down')}
+    ${c(pc(aFin),'avg final return',(aFin??0)>0?'up':'down')}
+    ${c(pc(_median(fin)),'median final return',(_median(fin)??0)>0?'up':'down')}
+    ${c(pc(aPeak),'avg peak the move offered','up')}
+    ${c(pc(aDD),'avg worst drawdown','down')}
+  </div>
+  <div class="note">Verdict on closed outcomes: ${_verdict(fin)}
+    &nbsp;·&nbsp; ${mkt().label} only. Switch market above to see the others.</div>
+
+  ${gap!=null?`<div class="lbl" style="margin-top:30px">Found vs kept
+      <span class="meta">the entry and the exit are separate problems — this says which one is yours</span></div>
+  <div class="edge">
+    ${c(pc(aPeak),'the method FOUND','up')}
+    ${c(pc(aFin),'the exit KEPT',(aFin??0)>0?'up':'down')}
+    ${c(gap==null?'—':fmt(gap,1)+' pp','given back','down')}
+    ${c(missed,'cleared +10%, still closed red',missed>0?'down':'')}
+  </div>
+  <div class="note">${missed>0
+     ? `${missed} of ${rows.length} signals (${Math.round(100*missed/rows.length)}%) had a `
+       +`peak of +10% or better and still finished negative — marked ◆ below. That is an `
+       +`exit problem, not a scan problem: the move was there and was not kept.`
+     : 'No signal cleared +10% and still closed negative.'}</div>`:''}
+
+  <div class="lbl" style="margin-top:34px">How they ended</div>
+  <div class="mwrap"><table class="mtbl">
+    <thead><tr><th>Reason</th><th>n</th><th>Share</th><th>Avg final</th><th>Avg peak</th></tr></thead>
+    <tbody>${reasonRows}</tbody></table></div>
+
+  <div class="lbl" style="margin-top:34px">Most recent closes
+      <span class="meta">last ${recent.length} of ${rows.length}</span></div>
+  <div class="mwrap"><table class="mtbl">
+    <thead><tr><th>Ticker</th><th>Signalled</th><th>Closed</th><th>Reason</th>
+      <th>Final</th><th>Peak</th><th>Worst</th><th>+10% first</th></tr></thead>
+    <tbody>${tableRows}</tbody></table></div>
+  <div class="note">Peak and Worst are intraday extremes over the whole tracking
+    window, exit ignored — what the signal identified. Final is what the exit
+    actually returned. Read the gap carefully: the peak often lands <em>after</em>
+    the exit, so closing it would have taken a different stop, not better timing —
+    and a wider stop pays for that upside with deeper losses on everything that
+    never recovers. The stop study on the Performance tab prices that trade-off.</div>`;
+}
+
+function renderEdge(){
+  const el=document.getElementById('edge');
+  const e=mkt().edge;
+  if(!e||!e.n_signals){
+    el.innerHTML='<div class="empty">No measured outcomes yet. The analyzer backfills 7/14/30-day returns as signals age — the edge report builds itself from here.</div>';return;
+  }
+  const c=(v,s,cls='')=>`<div class="cell"><b class="num ${cls}">${v}</b><span>${s}</span></div>`;
+  // Every horizon, because the answer genuinely differs by holding period and
+  // a 30-day-only report hid that for months.
+  const hz=[['d7','7d'],['d30','30d'],['d60','60d'],['d90','90d'],['d180','180d']];
+  const cells=hz.filter(h=>e[h[0]]&&e[h[0]].n).map(h=>
+    c((e[h[0]].avg>0?'+':'')+fmt(e[h[0]].avg,1)+'%',
+      `avg \u00b7 ${h[1]} (n=${e[h[0]].n})`, e[h[0]].avg>0?'up':'down')).join('');
+  el.innerHTML=`<div class="edge">
+    ${c(e.n_signals,'signals measured')}
+    ${cells}
+    ${e.d30?c(e.d30.hit_rate+'%','hit rate \u00b7 30d',e.d30.hit_rate>=50?'up':'down'):''}
+    ${e.stop_hit_rate!=null?c(e.stop_hit_rate+'%','stops hit \u00b7 30d',e.stop_hit_rate>40?'down':''):''}
+  </div>
+  <div class="note">Positive 30-day expectancy after 50+ signals = edge. Anything else = keep paper trading.</div>
+  ${stopStudyHTML()}
+  ${monthEdgeHTML()}
+  ${tipSourceHTML()}`;
+}
+
+// What a different stop would have done. Deliberately shows the average
+// return beside the hit rate, because the hit rate alone argues for an
+// ever-wider stop: more room means more signals reach +10% before being
+// taken out, while every trade that never recovers loses more.
+function stopStudyHTML(){
+  const st=mkt().stop_study;
+  if(!st||!st.variants||!st.variants.length) return '';
+  const pc=(v,d=1)=>v==null?'—':(v>0?'+':'')+fmt(v,d)+'%';
+  // Best average return, to mark the row rather than letting the eye pick the
+  // biggest hit rate -- which is the wrong column to optimise.
+  let best=st.variants.reduce((a,v)=>
+    (v.avg_return!=null&&(a==null||v.avg_return>a.avg_return))?v:a, null);
+  // Only mark a winner if it actually makes money. Flagging the least-bad of
+  // five losing variants reads as "use this one", when the honest reading is
+  // that no stop level rescues a negative edge -- the stop is not the problem.
+  if(best&&!(best.avg_return>0)) best=null;
+  // Fixed rules first, then trailing, with a divider. The split is the point:
+  // a stop that never moves above the entry price cannot produce a winning
+  // exit at all, so its win rate is ~0 by construction rather than by
+  // performance. Comparing a trailing rule against a fixed one without that
+  // context reads as a tuning difference when it is a structural one.
+  const order=['fixed','trail'];
+  const rows=order.flatMap((kind,ki)=>{
+    const group=st.variants.filter(v=>(v.kind||'fixed')===kind);
+    if(!group.length) return [];
+    const head=`<tr class="pend"><td colspan="8" style="padding-top:16px">`+
+      (kind==='fixed'
+        ? 'FIXED — stop set below entry, never moved. Cannot close in profit.'
+        : 'TRAILING — stop ratchets up as the position gains.')+`</td></tr>`;
+    return [head, ...group.map(v=>{
+      const noisy=(v.t==null||Math.abs(v.t)<2);
+      const live=v.label==='as signalled';
+      const mark=(best&&v.label===best.label)?' <span class="acc">◆</span>':'';
+      return `<tr>
+        <td>${v.label}${live?' <span class="sub">(live rule)</span>':''}${mark}</td>
+        <td>${v.n}</td>
+        <td>${v.hit10_rate==null?'—':fmt(v.hit10_rate,0)+'%'}</td>
+        <td>${v.stop_rate==null?'—':fmt(v.stop_rate,0)+'%'}</td>
+        <td class="${(v.win_rate??0)>0?'up':'sub'}">${v.win_rate==null?'—':fmt(v.win_rate,0)+'%'}</td>
+        <td class="${(v.avg_return??0)>0?'up':'down'}">${pc(v.avg_return)}</td>
+        <td>${pc(v.median_return)}</td>
+        <td class="${noisy?'sub':''}">${v.t==null?'—':fmt(v.t,1)}</td></tr>`;
+    })];
+  }).join('');
+  return `<div class="lbl" style="margin-top:34px">Stop study
+      <span class="meta">closed signals only, replayed against other stop rules</span></div>
+  <div class="mwrap"><table class="mtbl">
+    <thead><tr><th>Stop rule</th><th>n</th><th>+10% first</th><th>Stopped</th>
+      <th>Won</th><th>Avg return</th><th>Median</th><th>t</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+  <div class="note">${st.n_walkable} of ${st.n_signals} closed signals had price
+    history reaching back to their signal date, which is what an order-of-events
+    question needs. ${best
+      ? '◆ marks the best average return, not the best hit rate — widening a stop '
+        +'always lifts the hit rate, so that column on its own argues for no stop at all.'
+      : '<b>No variant returns a positive average</b>, so nothing is marked as best: '
+        +'the least-bad rule is not a recommendation.'}
+    <b>t</b> below 2 means the average is inside the noise
+    whatever its sign. The rules here were not searched for — round percentages,
+    breakeven, and the strategy's own Darvas box — but picking the best row
+    afterwards is still selection, and nine variants over one dataset is nine
+    chances for noise to look like a finding. Treat a winner here as a
+    hypothesis to test forward, not a settled answer.
+    Computed ${(st.computed_at||'').slice(0,10)}.</div>`;
+}
+
+function tipSourceHTML(){
+  // Deliberately its own block, below the signal edge report and never folded
+  // into it. The signal report answers "do my rules work". This answers "is
+  // this channel worth listening to" -- measured from the price when the tip
+  // landed, because that is when a follower would buy.
+  const m=mkt().mentions;
+  if(!m||!m.n_mentions) return '';
+  const srcs=Object.entries(m.by_source||{});
+  if(!srcs.length)
+    return `<div class="note" style="margin-top:22px"><b class="acc">${m.n_mentions}</b> `+
+           `tip(s) recorded, none old enough to score yet. A tip needs 30 days before `+
+           `it says anything.</div>`;
+  const rows=srcs.map(([name,s])=>{
+    if(!s.measured) return `<tr class="pend"><td>${name}</td><td>${s.n}</td>`+
+      `<td colspan="4">still maturing — no 30-day number yet</td></tr>`;
+    const a=s.avg_d30;
+    // Same honesty test as the market verdict: positive is not the same as real.
+    const t=(s.sd&&s.sd>0)?a/(s.sd/Math.sqrt(s.measured)):null;
+    const verdict = s.measured<30 ? '<span class="sub">too few to judge</span>'
+      : a<=0 ? '<span class="down">no edge</span>'
+      : (t!=null&&t<2) ? '<span class="acc">inside the noise</span>'
+      : '<span class="up">beats zero</span>';
+    return `<tr>
+      <td>${name}</td>
+      <td>${s.measured}${s.measured<s.n?`<span class="sub"> / ${s.n}</span>`:''}</td>
+      <td class="${a>0?'up':a<0?'down':''}">${(a>0?'+':'')+fmt(a,1)}%</td>
+      <td>${fmt(s.hit_d30,0)}%</td>
+      <td>${s.avg_max_gain!=null?'+'+fmt(s.avg_max_gain,1)+'%':'—'}</td>
+      <td>${verdict}</td></tr>`;
+  }).join('');
+  return `<div class="lbl" style="margin-top:34px">Tip sources
+      <span class="meta">measured from the price when the tip landed — not merged into the edge report above</span></div>
+    <div class="mwrap"><table class="mtbl">
+      <thead><tr><th>Source</th><th>Measured</th><th>Avg 30d</th><th>Hit</th><th>Avg peak</th><th>Verdict</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+}
+
+function monthEdgeHTML(){
+  // Straight from the db via cohorts(), NOT from the signals on this page.
+  // The dashboard drops everything over 30 days old unless it is still
+  // TRENDING, so an average taken from what is on screen would be the
+  // survivors grading themselves. These are every signal that ever fired.
+  const co=mkt().cohorts;
+  if(!co||!co.by_month||!co.by_month.length) return '';
+  const rows=co.by_month.slice().reverse().map(m=>{
+    const gate=m.gated==='mixed'
+      ? '<span class="gate-mixed" title="The trend gate went live partway through this month, so these signals are not all screened the same way.">MIXED</span>'
+      : m.gated==='none' ? '<span class="gate-none">UNGATED</span>'
+      : '<span class="gate-all">gated</span>';
+    if(!m.measured) return `<tr class="pend">
+      <td>${monthLabel(m.month)}</td><td>${m.n}</td>
+      <td colspan="3">still maturing — no 30-day number yet</td><td>${gate}</td></tr>`;
+    const a=m.avg_d30;
+    return `<tr>
+      <td>${monthLabel(m.month)}</td>
+      <td>${m.measured}${m.measured<m.n?`<span class="sub"> / ${m.n}</span>`:''}</td>
+      <td class="${a>0?'up':a<0?'down':''}">${(a>0?'+':'')+fmt(a,1)}%</td>
+      <td>${fmt(m.hit_d30,0)}%</td>
+      <td>${m.stop_hit!=null?fmt(m.stop_hit,0)+'%':'—'}</td>
+      <td>${gate}</td></tr>`;
+  }).join('');
+  const p=co.pending;
+  const pendNote=p&&p.n
+    ? `<div class="note"><b class="acc">${p.n} signals still maturing</b> · the whole batch is `+
+      `readable on <b class="acc">${p.all_mature}</b>. That is the next real verdict for this market.`+
+      (p.unmeasured?` · ${p.unmeasured} older signal${p.unmeasured===1?'':'s'} never got priced `+
+       `(delisted or fetch failure) and will not resolve.`:'')+`</div>`
+    : '';
+  return `<div class="mwrap"><table class="mtbl">
+    <thead><tr><th>Month</th><th>Measured</th><th>Avg 30d</th><th>Hit</th><th>Stops hit</th><th>Gate</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>${pendNote}`;
+}
+
+['fStreak','fAgeMin','fAgeMax','fGainMin','fGainMax'].forEach(id=>
+  document.getElementById(id).addEventListener('input',renderTable));
+
+// ---------- Pipeline picks ----------
+// pipeline.json is committed separately (weekday consolidation routine) and is
+// independent of data.json: a missing or bad file only empties this panel.
+function ppEsc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function ppNum(x,d=2){return x==null?'—':Number(x).toFixed(d);}
+function ppTime(iso){
+  if(!iso) return '—';
+  const d=new Date(iso); if(isNaN(d)) return ppEsc(iso);
+  return d.toLocaleString('en-US',{timeZone:'America/Vancouver',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' PT';
+}
+async function loadPipeline(){
+  const el=document.getElementById('pipeline'), meta=document.getElementById('ppmeta');
+  let P=null;
+  try{ const r=await fetch('pipeline.json?'+Date.now()); P=r.ok?await r.json():null; }catch(e){ P=null; }
+  renderYouTube(P&&P.youtube);
+  if(!P){ el.innerHTML='<div class="empty">No pipeline qualifiers today (pipeline.json not published yet).</div>'; return; }
+  meta.textContent='US · updated '+ppTime(P.generated_at)+(P.source_scrape_at?' · scrape '+ppTime(P.source_scrape_at):'');
+  const Q=P.qualifiers||[], T=P.trending||[], H=P.holding_notes||[];
+  let out='';
+  if(Q.length){
+    out+=`<div class="mwrap"><table class="pp-tbl"><thead><tr><th>Ticker</th><th>Close</th><th>Max buy</th><th>Stop</th><th>Lock</th><th>Vol ×</th><th style="text-align:left">Reddit</th><th style="text-align:left">Catalyst</th></tr></thead><tbody>`+
+      Q.map(q=>{const rd=q.reddit||{}; const rn=[rd.sentiment,rd.note].filter(Boolean).join(' · ');
+        return `<tr><td><span class="tick-cell">${ppEsc(q.ticker)}</span>${q.name?`<div class="sub">${ppEsc(q.name)}</div>`:''}${q.source&&q.source.includes('youtube')?'<div class="sub acc">via ZipTrader (YouTube)</div>':''}</td>`+
+        `<td>${ppNum(q.close)}</td><td class="acc">${ppNum(q.max_buy)}</td><td class="down">${ppNum(q.stop)}</td><td class="up">${ppNum(q.lock)}</td>`+
+        `<td>${q.volume_ratio==null?'—':ppNum(q.volume_ratio,1)+'×'}</td><td class="wrap">${ppEsc(rn)||'—'}</td><td class="wrap">${ppEsc(q.catalyst)||'—'}</td></tr>`;}).join('')+
+      `</tbody></table></div>`;
+  } else {
+    out+='<div class="empty">No pipeline qualifiers today.</div>';
+  }
+  if(T.length){
+    out+=`<div class="lbl" style="margin-top:26px">Trending from Nasdaq/Finviz scrape <span class="meta">context only, not buy signals</span></div><div class="pp-trend">`+
+      T.slice(0,10).map(t=>{const pc=t.pct_change;
+        return `<div class="pp-chip" title="${ppEsc(t.name)}"><b>${ppEsc(t.ticker)}</b>${ppNum(t.price)} `+
+        `<span class="${pc==null?'':pc>=0?'up':'down'}">${pc==null?'':(pc>=0?'+':'')+ppNum(pc)+'%'}</span>`+
+        `<small>${ppEsc(t.source)}${t.status_note?' · '+ppEsc(t.status_note):''}</small></div>`;}).join('')+`</div>`;
+  }
+  if(H.length){
+    out+='<div class="pp-notes">'+H.map(h=>(h.ticker?'<b class="acc">'+ppEsc(h.ticker)+'</b> ':'')+ppEsc(h.note)).join('<br>')+'</div>';
+  }
+  el.innerHTML=out;
+}
+// ---------- From ZipTrader (YouTube) ----------
+// Built from pipeline.json -> youtube (box: /home/box/shared/youtube_mentions.json). Context only:
+// a name is a buy candidate only when its playbook status is "qualifier" (it then also shows in Pipeline picks).
+function renderYouTube(Y){
+  const el=document.getElementById('youtube'), meta=document.getElementById('ytmeta');
+  if(!el) return;
+  if(!Y||!(Y.videos||[]).length){ meta.textContent=''; el.innerHTML='<div class="empty">No ZipTrader videos tracked yet.</div>'; return; }
+  meta.textContent='context only unless it passes the rules · checked '+ppTime(Y.checked_at)+(Y.asof_close?' · close '+ppEsc(Y.asof_close):'');
+  const V=Y.videos||[], S=Y.stocks||[], X=Y.sponsored_excluded||[];
+  let out='<div class="yt-vids">'+V.map(v=>`<div>▶ <a href="${ppEsc(v.url)}" target="_blank" rel="noopener">${ppEsc(v.title)}</a><small>${ppEsc(v.published_at||'')}</small></div>`).join('')+'</div>';
+  if(S.length){
+    out+=`<div class="mwrap"><table class="pp-tbl"><thead><tr><th>Ticker</th><th>Stance</th><th style="text-align:left">What was said</th><th style="text-align:left">Playbook status</th></tr></thead><tbody>`+
+      S.map(s=>{
+        const st=s.status||'watch', cls=st==='qualifier'?'q':st==='excluded'?'x':'w';
+        const stance=s.stance||'—', sc=stance==='bullish'?'up':stance==='bearish'?'down':'';
+        const ts=s.timestamp?` <a href="${ppEsc(s.video_url)}&t=${ppEsc(String(s.timestamp).split(':').reduce((a,b)=>a*60+(+b),0))}s" target="_blank" rel="noopener" class="sub">@${ppEsc(s.timestamp)}</a>`:'';
+        const lvl=s.creator_level?`<div class="sub">Level he's watching: ${ppEsc(s.creator_level)}</div>`:'';
+        const pb=st==='qualifier'
+          ? `<span class="yt-tag q">qualifier</span> max buy <b class="acc">${ppNum(s.max_buy)}</b> · stop <b class="down">${ppNum(s.stop)}</b> · lock <b class="up">${ppNum(s.lock)}</b>`
+          : `<span class="yt-tag ${cls}">${ppEsc(st)}</span> ${ppEsc(s.note)}`;
+        return `<tr><td><span class="tick-cell">${ppEsc(s.ticker)}</span>${s.company?`<div class="sub">${ppEsc(s.company)}</div>`:''}</td>`+
+          `<td class="${sc}">${ppEsc(stance)}</td><td class="wrap">${ppEsc(s.context)}${ts}${lvl}</td><td class="wrap">${pb}</td></tr>`;}).join('')+
+      `</tbody></table></div>`;
+  } else {
+    out+='<div class="empty">No stocks discussed in the latest tracked videos.</div>';
+  }
+  out+='<div class="yt-note">Sponsor reads and ads are excluded'+(X.length?': '+X.map(x=>ppEsc(x.ticker||x.name)).join(', '):' (none had tickers)')+'. These are the creator\'s opinions, not buy signals — only a "qualifier" passes the Darvas rules.</div>';
+  el.innerHTML=out;
+}
+document.getElementById('fSort').addEventListener('change',renderTable);
+load();
+loadPipeline();
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlluSkyRocketStocks</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -372,6 +373,149 @@
   .act-go{background:var(--green);box-shadow:0 0 0 2px rgba(61,220,132,.18)}
   .act-ext{background:var(--amber)}
   .act-no{background:var(--hair)}
+
+  /* =====================================================================
+     Redesign (Dec 2026): glanceable top, everything else folded.
+     Three colours carry meaning: GREEN = passes every rule (buy zone),
+     AMBER = watch (close, not there yet), GREY = info / excluded.
+     ===================================================================== */
+  .hdr-right{align-items:center;gap:14px}
+  #regime{display:flex}
+  .rgm-pill{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;
+            padding:3px 8px;border-radius:3px;cursor:help;white-space:nowrap}
+  .stamp{text-align:right}
+
+  .sec{margin-top:26px}
+  .sh{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+      color:var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+  .sh .dot{width:9px;height:9px;border-radius:50%;background:var(--sec);align-self:center;display:inline-block}
+  .sh-buy .dot{background:var(--green);box-shadow:0 0 0 3px var(--green-dim)}
+  .sh-watch .dot{background:var(--amber);box-shadow:0 0 0 3px var(--amber-dim)}
+  .sh-info .dot{background:#6b6b70}
+  .shmeta{font-weight:400;letter-spacing:.04em;text-transform:none;font-size:11.5px;color:var(--sec)}
+
+  /* --- holding --- */
+  .hold-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+  .hold{border:1px solid var(--hair);background:var(--panel);padding:16px 18px;border-radius:8px}
+  .hold .hr{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .hold .ht{font-family:var(--mono);font-size:22px;font-weight:600}
+  .hold .ht small{font-size:11.5px;font-weight:400;color:var(--sec);margin-left:8px;letter-spacing:.02em}
+  .hold .hp{font-family:var(--mono);font-size:18px;text-align:right}
+  .hold .hp small{display:block;font-size:12px}
+  .rail{position:relative;height:6px;border-radius:3px;background:var(--hair);margin:18px 0 8px}
+  .rail .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:rgba(255,255,255,.14)}
+  .rail .mk{position:absolute;top:-4px;width:2px;height:14px;background:var(--ink);transform:translateX(-1px)}
+  .rail .en{position:absolute;top:-2px;width:1px;height:10px;background:var(--sec);transform:translateX(-.5px)}
+  .railv{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px}
+  .railv div{display:flex;flex-direction:column;gap:1px}
+  .railv div:last-child{text-align:right}
+  .railv b{font-weight:500;font-size:14px}
+  .railv span{color:var(--sec);font-size:11px}
+  .hnote{margin-top:10px;font-size:12px;color:var(--sec);line-height:1.45}
+
+  /* --- buy zone --- */
+  .bz-top{border:1px solid var(--green);background:linear-gradient(180deg,var(--green-dim),rgba(61,220,132,.03));
+          border-radius:10px;padding:20px 22px}
+  .bz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+  .bz{border:1px solid rgba(61,220,132,.38);background:var(--panel);border-radius:8px;padding:13px 14px}
+  .bzh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .bzt{font-family:var(--mono);font-size:20px;font-weight:600}
+  .bz-top .bzt{font-size:32px}
+  .bzc{font-family:var(--mono);font-size:15px;color:var(--ink)}
+  .bz-top .bzc{font-size:20px}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;
+        text-transform:uppercase;padding:2px 7px;border-radius:3px;margin-left:8px;vertical-align:3px}
+  .pill-top{background:var(--green);color:#0B0B0D}
+  .pill-src{border:1px solid var(--hair);color:var(--sec)}
+  .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+  .bz .kv{grid-template-columns:repeat(2,1fr);gap:8px 10px}
+  .kv div{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .kv b{font-family:var(--mono);font-weight:500;font-size:15px;white-space:nowrap}
+  .kv span{font-size:10px;color:var(--sec);letter-spacing:.1em;text-transform:uppercase;cursor:help}
+  .kv .go b{color:var(--green)}
+  .bz-top .kv{grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px}
+  .bz-top .kv b{font-size:18px}
+  .cat{font-size:12.5px;color:var(--sec);line-height:1.45;margin-top:8px;cursor:pointer;
+       display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .cat.open,.bz-top .cat{-webkit-line-clamp:unset;display:block;overflow:visible}
+  .bz-top .cat{font-size:13.5px;color:#c9c9c2;cursor:default}
+  .size{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink);
+        border-top:1px dashed rgba(61,220,132,.35);padding-top:9px}
+  .size span{color:var(--sec)}
+  .foot{font-size:11px;color:var(--sec);margin-top:10px}
+  .earn-na{color:var(--sec)}
+
+  /* --- watch table --- */
+  .wt{width:100%;border-collapse:collapse;font-size:13px}
+  .wt td{padding:10px 8px;border-top:1px solid var(--hair);vertical-align:top}
+  .wt tr:first-child td{border-top:1px solid rgba(255,178,36,.4)}
+  .wt .wk{font-family:var(--mono);font-weight:600;color:var(--amber);white-space:nowrap}
+  .wt .wc{font-family:var(--mono);white-space:nowrap;text-align:right;width:84px;padding-right:18px}
+  .wt .wk{width:64px}
+  .wt .wn{color:var(--sec);line-height:1.4;white-space:normal;text-align:left;font-family:var(--grot)}
+  .wt .wn b{color:var(--ink);font-weight:500;font-family:var(--mono)}
+  .wt .wn small{display:block;font-size:11px;opacity:.85}
+
+  /* --- folds (collapsed, grey) --- */
+  .folds{display:flex;flex-direction:column;gap:8px}
+  details.fold{border:1px solid var(--hair);background:var(--panel);border-radius:8px}
+  details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+        padding:13px 16px;font-size:13.5px;color:#cfcfc8;min-height:46px}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary::before{content:'\25B8';color:var(--sec);transition:transform var(--fast) var(--ease);font-size:12px}
+  details.fold[open]>summary::before{transform:rotate(90deg)}
+  details.fold[open]>summary{border-bottom:1px solid var(--hair)}
+  details.fold .ft{flex:1}
+  details.fold .cnt{font-family:var(--mono);font-size:12px;color:var(--sec);background:var(--panel2);
+        border-radius:10px;padding:1px 9px;min-width:26px;text-align:center}
+  details.fold .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+        color:var(--sec);border:1px solid var(--hair);padding:2px 6px;border-radius:3px;white-space:nowrap}
+  .fbody{padding:14px 16px 16px}
+  .fnote{font-size:12px;color:var(--sec);margin:0 0 12px;line-height:1.45}
+  .fnote b{color:#cfcfc8;font-weight:500}
+  .irow{padding:10px 0;border-top:1px solid var(--hair);font-size:13px;color:var(--sec);line-height:1.45}
+  .irow:first-of-type{border-top:none}
+  .irow .it{font-family:var(--mono);font-weight:600;color:#cfcfc8;margin-right:8px}
+  .irow .is{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+        border:1px solid var(--hair);padding:1px 6px;border-radius:3px;margin-right:6px;color:var(--sec)}
+  .irow small{display:block;font-size:11.5px;margin-top:2px;opacity:.9}
+  .irow a{color:#cfcfc8}
+  .vids{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-family:var(--mono);font-size:12px}
+  .vids a{color:#cfcfc8;text-decoration:none;border-bottom:1px solid var(--hair)}
+  .vids small{color:var(--sec);margin-left:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--hair);background:var(--panel2);padding:7px 10px;font-family:var(--mono);font-size:12px;
+        border-radius:6px;color:var(--sec)}
+  .chip b{color:#cfcfc8;margin-right:6px}
+  .scanhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+  .linkbtn{background:none;border:1px solid var(--hair);color:var(--sec);font-family:var(--mono);font-size:11px;
+        letter-spacing:.08em;padding:6px 10px;border-radius:4px;cursor:pointer}
+  .linkbtn:hover{color:var(--ink);border-color:var(--sec)}
+  .topwarn{border:1px solid var(--amber);background:var(--amber-dim);color:var(--sec);padding:10px 14px;
+        font-size:12.5px;border-radius:6px;margin-top:16px}
+  .topwarn b{color:var(--ink)}
+
+  @media(max-width:780px){
+    header{padding:18px 0 12px}
+    .brand{font-size:14px}
+    .brand span{display:none}
+    .hdr-right{width:auto;gap:10px}
+    .stamp{font-size:10.5px}
+    .vtabs{margin-top:14px}
+    .vtabs button{padding:10px 12px;font-size:11px;letter-spacing:.1em}
+    .sec{margin-top:22px}
+    .hold-grid{grid-template-columns:1fr}
+    .bz-top{padding:16px 14px}
+    .bz-top .bzt{font-size:28px}
+    .bz-top .kv{grid-template-columns:repeat(2,1fr)}
+    .wt .wc{width:auto;padding-right:8px}
+    .bz-grid{grid-template-columns:1fr}
+    .bz:not(.bz-top) .kv{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .bz:not(.bz-top) .kv b{font-size:13px}
+    .bz:not(.bz-top) .kv span{font-size:9px;letter-spacing:.06em}
+    .fbody{padding:12px 12px 14px}
+    .wt td{padding:9px 4px}
+  }
 </style>
 </head>
 <body class="mo">
@@ -380,12 +524,8 @@
   <header>
     <div class="brand">ALLUSKYROCKETSTOCKS <span>/ signal terminal</span></div>
     <div class="hdr-right">
-      <div class="toggle">
-        <button id="tgUS" class="on" onclick="setMarket('US')">US</button>
-        <button id="tgIN" onclick="setMarket('IN')">INDIA</button>
-        <button id="tgCA" onclick="setMarket('CA')">CANADA</button>
-      </div>
-      <div class="stamp" id="stamp">—</div>
+      <div id="regime"></div>
+      <div class="stamp" id="stamp" title="">—</div>
     </div>
   </header>
 
@@ -396,80 +536,130 @@
   </div>
 
   <div class="view on" id="viewToday">
-  <div id="since"></div>
-  <div id="stale"></div>
-  <div id="conc"></div>
-  <div id="regime"></div>
-  <div class="lbl">Primary candidate <span class="meta" id="pmeta"></span></div>
-  <div id="primary"></div>
 
-  <div class="lbl">Pipeline picks <span class="meta" id="ppmeta"></span></div>
-  <div id="pipeline"><div class="empty">Loading pipeline…</div></div>
+    <div id="topwarn"></div>
 
-  <div class="lbl">From ZipTrader (YouTube) <span class="meta" id="ytmeta"></span></div>
-  <div id="youtube"><div class="empty">Loading YouTube mentions…</div></div>
+    <!-- 1. what I hold -->
+    <section class="sec">
+      <h2 class="sh">Holding <span class="shmeta" id="holdmeta"></span></h2>
+      <div id="holdings" class="hold-grid"><div class="empty">Loading…</div></div>
+    </section>
 
-  <div class="lbl">Signal watchlist <span class="meta" id="wmeta"></span></div>
+    <!-- 2. what passes every rule -->
+    <section class="sec">
+      <h2 class="sh sh-buy"><i class="dot"></i>Buy zone <span class="shmeta" id="buymeta"></span></h2>
+      <div id="buyzone"><div class="empty">Loading…</div></div>
+    </section>
 
-  <div class="fbar">
-    <div class="grp"><label>Sort</label>
-      <select id="fSort">
-        <option value="age_days">Age</option>
-        <option value="gain_pct">Gain</option>
-        <option value="streak">Streak</option>
-        <option value="rs_pct">RS %</option>
-        <option value="scan_date">Date</option>
-        <option value="vol_ratio">Vol ×</option>
-        <option value="risk_pct">Risk %</option>
-        <option value="entry_risk_now">Risk now</option>
-      </select>
-      <button class="btn" id="fDir" onclick="flipDir()">↑</button>
+    <!-- 3. what is close -->
+    <section class="sec">
+      <h2 class="sh sh-watch"><i class="dot"></i>Watch <span class="shmeta" id="watchmeta"></span></h2>
+      <div id="watchlist"><div class="empty">Loading…</div></div>
+    </section>
+
+    <!-- 4. everything else, folded -->
+    <h2 class="sh sh-info" style="margin-top:34px"><i class="dot"></i>More <span class="shmeta">tap to open · none of this is a buy signal on its own</span></h2>
+    <div class="folds">
+
+      <details class="fold" id="dYT">
+        <summary><span class="ft">ZipTrader (YouTube)</span><span class="cnt" id="ytcnt">0</span><span class="tag">info only</span></summary>
+        <div class="fbody" id="youtube"><div class="empty">Loading…</div></div>
+      </details>
+
+      <details class="fold" id="dRd">
+        <summary><span class="ft">Reddit sentiment</span><span class="cnt" id="rdcnt">0</span><span class="tag">info only</span></summary>
+        <div class="fbody" id="reddit"></div>
+      </details>
+
+      <details class="fold" id="dScrape">
+        <summary><span class="ft">Market scrape: top movers</span><span class="cnt" id="trcnt">0</span><span class="tag">context</span></summary>
+        <div class="fbody" id="trending"></div>
+      </details>
+
+      <details class="fold" id="dEx">
+        <summary><span class="ft">Excluded, fading &amp; dropped</span><span class="cnt" id="excnt">0</span><span class="tag">excluded</span></summary>
+        <div class="fbody" id="excluded"></div>
+      </details>
+
+      <details class="fold" id="dScan">
+        <summary><span class="ft">Scanner signals (history)</span><span class="cnt" id="scancnt">0</span><span class="tag">info only</span></summary>
+        <div class="fbody">
+          <div class="scanhead">
+            <div class="toggle">
+              <button id="tgUS" class="on" onclick="setMarket('US')">US</button>
+              <button id="tgIN" onclick="setMarket('IN')">INDIA</button>
+              <button id="tgCA" onclick="setMarket('CA')">CANADA</button>
+            </div>
+            <span class="sub" id="wmeta"></span>
+          </div>
+          <div id="since"></div>
+          <div id="stale"></div>
+          <div id="conc"></div>
+          <div class="lbl" style="margin-top:14px">Scanner’s strongest-RS signal <span class="meta" id="pmeta"></span> <span class="meta">log only, not the buy zone</span></div>
+          <div id="primary"></div>
+
+          <div class="fbar" style="margin-top:20px">
+            <div class="grp"><label>Sort</label>
+              <select id="fSort">
+                <option value="age_days">Age</option>
+                <option value="gain_pct">Gain</option>
+                <option value="streak">Streak</option>
+                <option value="rs_pct">RS %</option>
+                <option value="scan_date">Date</option>
+                <option value="vol_ratio">Vol ×</option>
+                <option value="risk_pct">Risk %</option>
+                <option value="entry_risk_now">Risk now</option>
+              </select>
+              <button class="btn" id="fDir" onclick="flipDir()">↑</button>
+            </div>
+            <div class="grp" id="statusBtns">
+              <button class="btn f-today" data-st="TODAY">Today 🎯</button>
+              <button class="btn f-highs" data-st="HIGHS">New highs 📈</button>
+              <button class="btn f-live" data-st="LIVE">Live ⚡</button>
+              <button class="btn f-all on" data-st="ALL">All</button>
+              <button class="btn f-TRENDING" data-st="TRENDING">Trending</button>
+              <button class="btn f-FADING" data-st="FADING">Fading</button>
+              <button class="btn f-WATCHING" data-st="WATCHING">Watching</button>
+              <button class="btn f-win" data-st="WINNERS">Winners ★</button>
+              <button class="btn f-lose" data-st="LOSERS">Losers ▼</button>
+            </div>
+          </div>
+          <div class="fbar">
+            <button class="btn f-more" id="fMore" onclick="toggleMore()">More filters</button>
+            <button class="btn f-grp" id="fGroupM" onclick="setGroup('month')">Group: month</button>
+            <button class="btn f-grp" id="fGroupS" onclick="setGroup('sector')">Group: sector</button>
+            <button class="btn" onclick="clearFilters()">Clear</button>
+            <div class="showing" id="count"></div>
+          </div>
+          <div class="fbar more" id="moreBar">
+            <div class="grp"><label>Streak ≥</label><input type="number" id="fStreak" min="0" placeholder="0"></div>
+            <div class="grp"><label>Age</label>
+              <input type="number" id="fAgeMin" min="0" placeholder="min" style="width:64px">
+              <span class="sub">–</span>
+              <input type="number" id="fAgeMax" min="0" placeholder="max" style="width:64px">
+              <label>d</label></div>
+            <div class="grp"><label>Gain</label>
+              <input type="number" id="fGainMin" placeholder="min" style="width:64px">
+              <span class="sub">–</span>
+              <input type="number" id="fGainMax" placeholder="max" style="width:64px">
+              <label>%</label></div>
+            <button class="btn f-chk" id="fVolT" onclick="toggleChk('fVolT')">Vol ✓ today</button>
+            <button class="btn f-chk" id="fBoxT" onclick="toggleChk('fBoxT')">Box ✓ today</button>
+          </div>
+
+          <table class="sigtbl">
+            <thead><tr id="thead"></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+          <div class="cards" id="cards"></div>
+
+          <div class="lbl">Open positions (scanner log)</div>
+          <div class="strip" id="positions"></div>
+        </div>
+      </details>
     </div>
-    <div class="grp" id="statusBtns">
-      <button class="btn f-today" data-st="TODAY">Today 🎯</button>
-      <button class="btn f-highs" data-st="HIGHS">New highs 📈</button>
-      <button class="btn f-live" data-st="LIVE">Live ⚡</button>
-      <button class="btn f-all on" data-st="ALL">All</button>
-      <button class="btn f-TRENDING" data-st="TRENDING">Trending</button>
-      <button class="btn f-FADING" data-st="FADING">Fading</button>
-      <button class="btn f-WATCHING" data-st="WATCHING">Watching</button>
-      <button class="btn f-win" data-st="WINNERS">Winners ★</button>
-      <button class="btn f-lose" data-st="LOSERS">Losers ▼</button>
-    </div>
-  </div>
-  <div class="fbar">
-    <button class="btn f-more" id="fMore" onclick="toggleMore()">More filters</button>
-    <button class="btn f-grp" id="fGroupM" onclick="setGroup('month')">Group: month</button>
-    <button class="btn f-grp" id="fGroupS" onclick="setGroup('sector')">Group: sector</button>
-    <button class="btn" onclick="clearFilters()">Clear</button>
-    <div class="showing" id="count"></div>
-  </div>
-  <div class="fbar more" id="moreBar">
-    <div class="grp"><label>Streak ≥</label><input type="number" id="fStreak" min="0" placeholder="0"></div>
-    <div class="grp"><label>Age</label>
-      <input type="number" id="fAgeMin" min="0" placeholder="min" style="width:64px">
-      <span class="sub">–</span>
-      <input type="number" id="fAgeMax" min="0" placeholder="max" style="width:64px">
-      <label>d</label></div>
-    <div class="grp"><label>Gain</label>
-      <input type="number" id="fGainMin" placeholder="min" style="width:64px">
-      <span class="sub">–</span>
-      <input type="number" id="fGainMax" placeholder="max" style="width:64px">
-      <label>%</label></div>
-    <button class="btn f-chk" id="fVolT" onclick="toggleChk('fVolT')">Vol ✓ today</button>
-    <button class="btn f-chk" id="fBoxT" onclick="toggleChk('fBoxT')">Box ✓ today</button>
-  </div>
-
-  <table class="sigtbl">
-    <thead><tr id="thead"></tr></thead>
-    <tbody id="tbody"></tbody>
-  </table>
-  <div class="cards" id="cards"></div>
-  <div class="dback" id="dback" onclick="select(SELECTED)"></div>
-  <div class="detail" id="detail"></div>
-
-  <div class="lbl">Open positions</div>
-  <div class="strip" id="positions"></div>
+    <div class="dback" id="dback" onclick="select(SELECTED)"></div>
+    <div class="detail" id="detail"></div>
   </div><!-- /viewToday -->
 
   <div class="view" id="viewPerf">
@@ -485,7 +675,7 @@
 
   <footer>
     <div>Darvas trigger · trend-gated · RS-ranked · 2% risk rule</div>
-    <div>The journal is the discipline. The dashboard is just the tool.</div>
+    <div>Reddit and YouTube are information only. They never add a name to the buy zone.</div>
   </footer>
 </div>
 
@@ -550,8 +740,7 @@ async function load(){
   try{
     const r=await fetch('data.json?'+Date.now());
     DATA=await r.json();
-    document.getElementById('stamp').textContent=
-      'scan '+DATA.generated.replace('T',' ').slice(0,16)+' UTC';
+    renderStamp();
     // history.json is fetched separately and is allowed to be absent: it does
     // not exist until the first export after the close lifecycle shipped, and
     // the Today view must not break waiting for it. A failure here costs the
@@ -657,6 +846,7 @@ function render(){
   rebuildTipped(); computeChanges(); renderSince(); renderStale(); renderConcentration();
   renderPrimary(); renderTable(); renderRegime(); renderPositions();
   renderEdge(); renderClosed(); renderDetail();
+  if(typeof renderScanCount==='function'){ renderScanCount(); renderExcluded(); }
 }
 
 function loadSeen(m){
@@ -1407,17 +1597,8 @@ function renderRegime(){
   const r=mkt().regime;
   if(!r||!r.label){el.innerHTML='';return;}
   const cls={'RISK-ON':'rgm-on','MIXED':'rgm-mid','RISK-OFF':'rgm-off'}[r.label]||'rgm-unk';
-  const note={
-    'RISK-ON' :'Index above its 50 & 200-day averages — the backdrop breakouts do best in.',
-    'MIXED'   :'Index is between its averages. Breakouts still fire, but more of them fail.',
-    'RISK-OFF':'Index below its own averages. In this repo\u2019s own data, breakout months like this averaged deeply negative 30-day returns. Consider smaller size or sitting out.',
-    'UNKNOWN' :'Index data unavailable this run — no regime read.'
-  }[r.label]||'';
-  const pct=r.pct_from_200ma!=null?` <span class="sub">(${r.pct_from_200ma>0?'+':''}${fmt(r.pct_from_200ma,1)}% vs 200-day)</span>`:'';
-  el.innerHTML=`<div class="rgm">
-    <span class="rgm-tag ${cls}">${r.label}</span>
-    <span class="rgm-txt">${note}${pct}</span>
-  </div>`;
+  const pct=r.pct_from_200ma!=null?` (${r.pct_from_200ma>0?'+':''}${fmt(r.pct_from_200ma,1)}% vs 200-day)`:'';
+  el.innerHTML=`<span class="rgm-pill ${cls}" title="Market regime: ${r.label}${pct}. ${r.detail||''}">${r.label}</span>`;
 }
 
 function renderPositions(){
@@ -1752,79 +1933,235 @@ function monthEdgeHTML(){
 ['fStreak','fAgeMin','fAgeMax','fGainMin','fGainMax'].forEach(id=>
   document.getElementById(id).addEventListener('input',renderTable));
 
-// ---------- Pipeline picks ----------
-// pipeline.json is committed separately (weekday consolidation routine) and is
-// independent of data.json: a missing or bad file only empties this panel.
+// ---------- Top of page: holding, buy zone, watch + folded info ----------
+// Sources: tracker.json (holding, curated buy zone, signal watch; written by export_tracker.py),
+// pipeline.json (scrape, Reddit, YouTube) and data.json (scanner). tracker.json is optional: without
+// it the buy zone falls back to pipeline.json qualifiers and the holding to pipeline holding_notes.
+// BUY ZONE = passes every playbook rule on the close. Reddit/YouTube can never add a name to it.
 function ppEsc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function ppNum(x,d=2){return x==null?'—':Number(x).toFixed(d);}
+function ppNum(x,d=2){return x==null?'\u2014':Number(x).toFixed(d);}
 function ppTime(iso){
-  if(!iso) return '—';
+  if(!iso) return '\u2014';
   const d=new Date(iso); if(isNaN(d)) return ppEsc(iso);
   return d.toLocaleString('en-US',{timeZone:'America/Vancouver',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' PT';
 }
-async function loadPipeline(){
-  const el=document.getElementById('pipeline'), meta=document.getElementById('ppmeta');
-  let P=null;
-  try{ const r=await fetch('pipeline.json?'+Date.now()); P=r.ok?await r.json():null; }catch(e){ P=null; }
-  renderYouTube(P&&P.youtube);
-  if(!P){ el.innerHTML='<div class="empty">No pipeline qualifiers today (pipeline.json not published yet).</div>'; return; }
-  meta.textContent='US · updated '+ppTime(P.generated_at)+(P.source_scrape_at?' · scrape '+ppTime(P.source_scrape_at):'');
-  const Q=P.qualifiers||[], T=P.trending||[], H=P.holding_notes||[];
-  let out='';
-  if(Q.length){
-    out+=`<div class="mwrap"><table class="pp-tbl"><thead><tr><th>Ticker</th><th>Close</th><th>Max buy</th><th>Stop</th><th>Lock</th><th>Vol ×</th><th style="text-align:left">Reddit</th><th style="text-align:left">Catalyst</th></tr></thead><tbody>`+
-      Q.map(q=>{const rd=q.reddit||{}; const rn=[rd.sentiment,rd.note].filter(Boolean).join(' · ');
-        return `<tr><td><span class="tick-cell">${ppEsc(q.ticker)}</span>${q.name?`<div class="sub">${ppEsc(q.name)}</div>`:''}${q.source&&q.source.includes('youtube')?'<div class="sub acc">via ZipTrader (YouTube)</div>':''}</td>`+
-        `<td>${ppNum(q.close)}</td><td class="acc">${ppNum(q.max_buy)}</td><td class="down">${ppNum(q.stop)}</td><td class="up">${ppNum(q.lock)}</td>`+
-        `<td>${q.volume_ratio==null?'—':ppNum(q.volume_ratio,1)+'×'}</td><td class="wrap">${ppEsc(rn)||'—'}</td><td class="wrap">${ppEsc(q.catalyst)||'—'}</td></tr>`;}).join('')+
-      `</tbody></table></div>`;
-  } else {
-    out+='<div class="empty">No pipeline qualifiers today.</div>';
+let PIPE=null, TRK=null;
+const $=id=>document.getElementById(id);
+const money=x=>x==null?'\u2014':'$'+Number(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ptToday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Vancouver'});
+function shortDate(d){ if(!d) return ''; const x=new Date(d+'T12:00:00Z'); return isNaN(x)?d:x.toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'}); }
+
+async function loadExtras(ready){
+  const j=async f=>{ try{ const r=await fetch(f+'?'+Date.now()); return r.ok?await r.json():null; }catch(e){ return null; } };
+  [PIPE,TRK]=await Promise.all([j('pipeline.json'),j('tracker.json')]);
+  try{ await ready; }catch(e){}
+  if(!DATA) DATA={generated:null,markets:{}};
+  renderStamp(); renderTop();
+}
+function renderStamp(){
+  const parts=[];
+  if(DATA&&DATA.generated) parts.push(['scanner',DATA.generated]);
+  if(PIPE&&PIPE.generated_at) parts.push(['pipeline',PIPE.generated_at]);
+  if(TRK&&TRK.generated_at) parts.push(['picks',TRK.generated_at]);
+  const el=$('stamp'); if(!parts.length){ el.textContent='\u2014'; return; }
+  const newest=parts.map(p=>p[1]).sort((a,b)=>new Date(a)-new Date(b)).pop();
+  el.textContent='Updated '+ppTime(newest);
+  el.title=parts.map(p=>p[0]+': '+ppTime(p[1])).join('\n');
+}
+
+function renderTop(){
+  renderTopWarn(); renderHoldings(); renderBuyZone(); renderWatch();
+  renderYouTube(PIPE&&PIPE.youtube); renderReddit(); renderTrending(); renderExcluded();
+  renderScanCount();
+}
+function renderScanCount(){ const n=(mkt().signals||[]).length; $('scancnt').textContent=n; }
+
+function renderTopWarn(){
+  let h='';
+  const r=DATA&&mkt().regime;
+  if(r&&(r.label==='RISK-OFF'||r.label==='MIXED'))
+    h+=`<div class="topwarn"><b>Market ${ppEsc(r.label)}.</b> ${r.label==='RISK-OFF'
+      ?'The index is below its 50 and 200-day averages; breakout months like this did poorly in this repo\u2019s own data. Consider smaller size.'
+      :'The index is between its averages; more breakouts fail.'}</div>`;
+  if(TRK&&TRK.as_of&&tradingDaysBetween(TRK.as_of,ptToday())>=2)
+    h+=`<div class="topwarn"><b>Picks are from the ${ppEsc(shortDate(TRK.as_of))} close.</b> The evening update has not refreshed them since.</div>`;
+  if(!TRK) h+=`<div class="topwarn"><b>Picks file not published yet.</b> Showing pipeline qualifiers only.</div>`;
+  $('topwarn').innerHTML=h;
+}
+
+// ---- holding ----
+function holdHTML(h){
+  const c=h.close, e=h.entry, s=h.stop, l=h.lock;
+  const pl=(c!=null&&e)?(c/e-1)*100:null;
+  const dS=(c!=null&&s)?(c/s-1)*100:null, dL=(c!=null&&l)?(l/c-1)*100:null;
+  let rail='';
+  if(s!=null&&l!=null&&l>s){
+    const pos=x=>clamp((x-s)/(l-s)*100,0,100);
+    rail=`<div class="rail" title="Stop ${s} \u2192 lock ${l}">
+      <div class="fill" style="width:${c!=null?pos(c):0}%"></div>
+      ${e?`<div class="en" style="left:${pos(e)}%" title="entry ${e}"></div>`:''}
+      ${c!=null?`<div class="mk" style="left:${pos(c)}%"></div>`:''}</div>`;
   }
-  if(T.length){
-    out+=`<div class="lbl" style="margin-top:26px">Trending from Nasdaq/Finviz scrape <span class="meta">context only, not buy signals</span></div><div class="pp-trend">`+
-      T.slice(0,10).map(t=>{const pc=t.pct_change;
-        return `<div class="pp-chip" title="${ppEsc(t.name)}"><b>${ppEsc(t.ticker)}</b>${ppNum(t.price)} `+
-        `<span class="${pc==null?'':pc>=0?'up':'down'}">${pc==null?'':(pc>=0?'+':'')+ppNum(pc)+'%'}</span>`+
-        `<small>${ppEsc(t.source)}${t.status_note?' · '+ppEsc(t.status_note):''}</small></div>`;}).join('')+`</div>`;
-  }
+  const box=(h.box_bottom&&h.box_top)?`Box ${ppNum(h.box_bottom)}\u2013${ppNum(h.box_top)} \u00b7 `:'';
+  return `<div class="hold">
+    <div class="hr"><div class="ht">${ppEsc(h.ticker)}<small>${h.shares??'?'} sh @ ${ppNum(e)}</small></div>
+      <div class="hp">${ppNum(c)}${pl!=null?`<small class="${pl>=0?'up':'down'}">${pl>=0?'+':''}${pl.toFixed(1)}% on entry</small>`:''}</div></div>
+    ${rail}
+    <div class="railv">
+      <div><b>${ppNum(s)}</b><span>stop${dS!=null?` \u00b7 ${dS.toFixed(1)}% below`:''}</span></div>
+      <div><b>${ppNum(l)}</b><span>lock +10%${dL!=null?` \u00b7 ${dL.toFixed(1)}% to go`:''}</span></div>
+    </div>
+    <div class="hnote">${box}no stop change unless a new box confirms or the lock trades.</div>
+  </div>`;
+}
+function renderHoldings(){
+  const el=$('holdings'), meta=$('holdmeta');
+  const H=(TRK&&TRK.holdings)||[];
   if(H.length){
-    out+='<div class="pp-notes">'+H.map(h=>(h.ticker?'<b class="acc">'+ppEsc(h.ticker)+'</b> ':'')+ppEsc(h.note)).join('<br>')+'</div>';
+    meta.textContent=shortDate(TRK.as_of)+' close';
+    el.innerHTML=H.map(holdHTML).join(''); return;
   }
-  el.innerHTML=out;
+  const notes=(PIPE&&PIPE.holding_notes)||[];
+  meta.textContent='';
+  el.innerHTML=notes.length
+    ? notes.map(n=>`<div class="hold"><div class="ht">${ppEsc(n.ticker||'')}</div><div class="hnote">${ppEsc(n.note)}</div></div>`).join('')
+    : '<div class="empty">No open positions. Cash is a position too.</div>';
 }
-// ---------- From ZipTrader (YouTube) ----------
-// Built from pipeline.json -> youtube (box: /home/box/shared/youtube_mentions.json). Context only:
-// a name is a buy candidate only when its playbook status is "qualifier" (it then also shows in Pipeline picks).
+
+// ---- buy zone ----
+function buyItems(){
+  if(TRK&&Array.isArray(TRK.buy_zone)) return {items:TRK.buy_zone, asOf:TRK.as_of};
+  const Q=(PIPE&&PIPE.qualifiers)||[];
+  return {items:Q.map((q,i)=>({ticker:q.ticker,top:i===0,close:q.close,box_top:q.box_top,max_buy:q.max_buy,stop:q.stop,
+    lock:q.lock,vol_x:q.volume_ratio,earnings:q.earnings_date,catalyst:q.catalyst})), asOf:null};
+}
+function bzHTML(b,cash){
+  const star=b.stop_basis?'*':'';
+  const tip={
+    mb:`Highest price to pay: box top ${ppNum(b.box_top)} \u00d7 1.03`,
+    st:b.stop_basis?'Initial stop, worked out from the close. Recompute from your real fill: higher of box bottom \u00d7 0.98 and fill \u221210%':'Initial stop',
+    lk:'At +10% the stop moves up to the entry, then trails under each confirmed box bottom \u00d7 0.98'};
+  let size='';
+  if(b.top&&cash!=null&&b.close){
+    const n=Math.floor(cash/b.close);
+    size=n>0
+      ? `<div class="size">${n} sh \u2248 ${money(n*b.close)} <span>\u00b7 loss at stop \u2248 ${money(n*(b.close-(b.stop||b.close*0.9)))} \u00b7 cash ${money(cash)}</span></div>`
+      : `<div class="size"><span>Cash ${money(cash)} does not cover one share.</span></div>`;
+  }
+  const earn=b.earnings?`<b>${ppEsc(b.earnings)}</b>`:'<span class="earn-na">not verified</span>';
+  return `<div class="${b.top?'bz bz-top':'bz'}">
+    <div class="bzh"><div class="bzt">${ppEsc(b.ticker)}${b.top?'<span class="pill pill-top">Top pick</span>':''}</div>
+      <div class="bzc">${ppNum(b.close)}</div></div>
+    <div class="kv">
+      <div class="go"><b>${ppNum(b.max_buy)}</b><span title="${ppEsc(tip.mb)}">max buy</span></div>
+      <div><b>${ppNum(b.stop)}${star}</b><span title="${ppEsc(tip.st)}">stop</span></div>
+      <div><b>${ppNum(b.lock)}${star}</b><span title="${ppEsc(tip.lk)}">lock</span></div>
+      <div><b>${b.vol_x==null?'\u2014':ppNum(b.vol_x,2)+'\u00d7'}</b><span title="Volume vs 50-day average; rule needs \u2265 1.5\u00d7">volume</span></div>
+    </div>
+    <div class="foot" style="margin:2px 0 0">Earnings ${earn}</div>
+    ${b.catalyst?`<div class="cat" onclick="this.classList.toggle('open')" title="Tap to expand">${ppEsc(b.catalyst)}</div>`:''}
+    ${size}
+  </div>`;
+}
+function renderBuyZone(){
+  const {items,asOf}=buyItems(), el=$('buyzone'), meta=$('buymeta');
+  if(!items.length){
+    meta.textContent=asOf?shortDate(asOf)+' close':'';
+    el.innerHTML=`<div class="empty">Nothing passes every rule${asOf?' on the '+ppEsc(shortDate(asOf))+' close':' today'}. No trade is a position.</div>`;
+    return;
+  }
+  const cash=TRK&&TRK.account?TRK.account.cash_usd:null;
+  meta.textContent=`${items.length} pass${items.length===1?'es':''} every rule${asOf?' \u00b7 '+shortDate(asOf)+' close':''}`;
+  const top=items.find(b=>b.top)||items[0], rest=items.filter(b=>b!==top);
+  const anyStar=items.some(b=>b.stop_basis);
+  el.innerHTML=bzHTML(Object.assign({},top,{top:true}),cash)+
+    (rest.length?`<div class="bz-grid">${rest.map(b=>bzHTML(Object.assign({},b,{top:false}),cash)).join('')}</div>`:'')+
+    `<div class="foot">Max buy = box top \u00d7 1.03. Price \u2265 $10, market cap \u2265 $300M, volume \u2265 1.5\u00d7, no earnings within ~5 trading days.${anyStar?' * Stop and lock worked out from the close; recompute from your actual fill.':''} Your call.</div>`;
+}
+
+// ---- watch ----
+function watchItems(){
+  const rows=[], seen=new Set();
+  ((TRK&&TRK.watch)||[]).forEach(w=>{
+    seen.add(w.ticker);
+    rows.push({t:w.ticker,close:w.close,trig:w.trigger,vol:w.vol_x,note:w.note,src:'signal'});
+  });
+  // near-breakouts from the scrape: uptrend only, not fading, trigger stated by the pipeline
+  ((PIPE&&PIPE.trending)||[]).forEach(t=>{
+    const n=t.status_note||''; if(seen.has(t.ticker)) return;
+    const m=n.match(/needs close above ([\d.]+)/); if(!m||/downtrend|fading/i.test(n)) return;
+    const v=n.match(/\(([\d.]+)x vol\)/), g=n.match(/^(?:TRENDING UP, not yet buyable: )?([\d.]+)% under/);
+    rows.push({t:t.ticker,close:t.price,trig:+m[1],vol:v?+v[1]:null,note:g?`${g[1]}% under its box top`:'',src:'scrape'});
+  });
+  return rows;
+}
+function renderWatch(){
+  const W=watchItems(), el=$('watchlist');
+  $('watchmeta').textContent=W.length?`${W.length} close \u00b7 not buyable yet`:'';
+  if(!W.length){ el.innerHTML='<div class="empty">Nothing close to a breakout right now.</div>'; return; }
+  el.innerHTML=`<table class="wt"><tbody>`+W.map(w=>{
+    const gap=(w.close&&w.trig)?((w.trig/w.close-1)*100):null;
+    return `<tr><td class="wk">${ppEsc(w.t)}</td><td class="wc">${ppNum(w.close)}</td>
+      <td class="wn">Needs a close above <b>${ppNum(w.trig)}</b> on <b>\u22651.5\u00d7</b> volume
+        <small>${gap!=null&&gap>0?gap.toFixed(1)+'% away':'at/above the top'}${w.vol!=null?' \u00b7 volume '+ppNum(w.vol,2)+'\u00d7 today':''}${w.src==='scrape'?' \u00b7 from scrape':''}</small></td></tr>`;
+  }).join('')+`</tbody></table>`;
+}
+
+// ---- folded, info only ----
 function renderYouTube(Y){
-  const el=document.getElementById('youtube'), meta=document.getElementById('ytmeta');
-  if(!el) return;
-  if(!Y||!(Y.videos||[]).length){ meta.textContent=''; el.innerHTML='<div class="empty">No ZipTrader videos tracked yet.</div>'; return; }
-  meta.textContent='context only unless it passes the rules · checked '+ppTime(Y.checked_at)+(Y.asof_close?' · close '+ppEsc(Y.asof_close):'');
-  const V=Y.videos||[], S=Y.stocks||[], X=Y.sponsored_excluded||[];
-  let out='<div class="yt-vids">'+V.map(v=>`<div>▶ <a href="${ppEsc(v.url)}" target="_blank" rel="noopener">${ppEsc(v.title)}</a><small>${ppEsc(v.published_at||'')}</small></div>`).join('')+'</div>';
-  if(S.length){
-    out+=`<div class="mwrap"><table class="pp-tbl"><thead><tr><th>Ticker</th><th>Stance</th><th style="text-align:left">What was said</th><th style="text-align:left">Playbook status</th></tr></thead><tbody>`+
-      S.map(s=>{
-        const st=s.status||'watch', cls=st==='qualifier'?'q':st==='excluded'?'x':'w';
-        const stance=s.stance||'—', sc=stance==='bullish'?'up':stance==='bearish'?'down':'';
-        const ts=s.timestamp?` <a href="${ppEsc(s.video_url)}&t=${ppEsc(String(s.timestamp).split(':').reduce((a,b)=>a*60+(+b),0))}s" target="_blank" rel="noopener" class="sub">@${ppEsc(s.timestamp)}</a>`:'';
-        const lvl=s.creator_level?`<div class="sub">Level he's watching: ${ppEsc(s.creator_level)}</div>`:'';
-        const pb=st==='qualifier'
-          ? `<span class="yt-tag q">qualifier</span> max buy <b class="acc">${ppNum(s.max_buy)}</b> · stop <b class="down">${ppNum(s.stop)}</b> · lock <b class="up">${ppNum(s.lock)}</b>`
-          : `<span class="yt-tag ${cls}">${ppEsc(st)}</span> ${ppEsc(s.note)}`;
-        return `<tr><td><span class="tick-cell">${ppEsc(s.ticker)}</span>${s.company?`<div class="sub">${ppEsc(s.company)}</div>`:''}</td>`+
-          `<td class="${sc}">${ppEsc(stance)}</td><td class="wrap">${ppEsc(s.context)}${ts}${lvl}</td><td class="wrap">${pb}</td></tr>`;}).join('')+
-      `</tbody></table></div>`;
-  } else {
-    out+='<div class="empty">No stocks discussed in the latest tracked videos.</div>';
-  }
-  out+='<div class="yt-note">Sponsor reads and ads are excluded'+(X.length?': '+X.map(x=>ppEsc(x.ticker||x.name)).join(', '):' (none had tickers)')+'. These are the creator\'s opinions, not buy signals — only a "qualifier" passes the Darvas rules.</div>';
+  const el=$('youtube'), S=(Y&&Y.stocks)||[];
+  $('ytcnt').textContent=S.length;
+  if(!Y||!(Y.videos||[]).length){ el.innerHTML='<div class="empty">No ZipTrader videos tracked yet.</div>'; return; }
+  const V=Y.videos||[], X=Y.sponsored_excluded||[];
+  let out=`<p class="fnote"><b>Information only, not buy signals.</b> The creator\u2019s opinions, checked ${ppTime(Y.checked_at)}${Y.asof_close?' against the '+ppEsc(shortDate(Y.asof_close))+' close':''}. A name only counts if it also shows in the buy zone above.</p>`;
+  out+='<div class="vids">'+V.map(v=>`<div>\u25b6 <a href="${ppEsc(v.url)}" target="_blank" rel="noopener">${ppEsc(v.title)}</a><small>${ppEsc(shortDate(v.published_at))}</small></div>`).join('')+'</div>';
+  out+=S.map(s=>{
+    const sec=s.timestamp?String(s.timestamp).split(':').reduce((a,b)=>a*60+(+b),0):null;
+    const ts=sec!=null&&s.video_url?` <a href="${ppEsc(s.video_url)}&t=${sec}s" target="_blank" rel="noopener">@${ppEsc(s.timestamp)}</a>`:'';
+    return `<div class="irow"><span class="it">${ppEsc(s.ticker)}</span><span class="is">${ppEsc(s.stance||'\u2014')}</span><span class="is">${ppEsc(s.status||'watch')}</span>${ppEsc(s.context)}${ts}
+      <small>${ppEsc(s.note||'')}</small></div>`;}).join('')||'<div class="empty">No stocks discussed in the latest tracked videos.</div>';
+  out+=`<p class="fnote" style="margin-top:12px">Sponsor reads and ads are excluded${X.length?': '+X.map(x=>ppEsc(x.ticker||x.name)).join(', '):' (none had tickers)'}.</p>`;
   el.innerHTML=out;
 }
+function redditRows(){
+  const rows=[];
+  ((PIPE&&PIPE.qualifiers)||[]).forEach(q=>{ const r=q.reddit||{}; if(r.sentiment) rows.push({t:q.ticker,s:r.sentiment,n:r.note||'',w:'in buy zone / pipeline'}); });
+  ((PIPE&&PIPE.trending)||[]).forEach(t=>{ const m=(t.status_note||'').match(/Reddit \(info only\): (\w+)/); if(m) rows.push({t:t.ticker,s:m[1],n:'',w:'top mover'}); });
+  return rows;
+}
+function renderReddit(){
+  const R=redditRows(); $('rdcnt').textContent=R.length;
+  $('reddit').innerHTML=`<p class="fnote"><b>Information only, not buy signals.</b> Sentiment from a Reddit search, recency often unverified. It never adds or removes a name from the buy zone.</p>`+
+    (R.map(r=>`<div class="irow"><span class="it">${ppEsc(r.t)}</span><span class="is">${ppEsc(r.s)}</span>${ppEsc(r.w)}<small>${ppEsc(r.n.replace(/^Info only; not a buy rule\.\s*/,''))}</small></div>`).join('')
+    ||'<div class="empty">No Reddit read today.</div>');
+}
+function renderTrending(){
+  const T=(PIPE&&PIPE.trending)||[]; $('trcnt').textContent=T.length;
+  $('trending').innerHTML=`<p class="fnote">Top movers from the Nasdaq/Finviz scrape${PIPE&&PIPE.source_scrape_at?' ('+ppTime(PIPE.source_scrape_at)+')':''}. Context only. Tap a row to read why it is or is not buyable.</p>`+
+    T.map(t=>{ const pc=t.pct_change;
+      return `<details class="irow"><summary style="cursor:pointer;list-style:none"><span class="it">${ppEsc(t.ticker)}</span>${ppNum(t.price)} <span class="${pc==null?'':pc>=0?'up':'down'}">${pc==null?'':(pc>=0?'+':'')+ppNum(pc)+'%'}</span> <span class="sub">${ppEsc(t.name||'')}</span></summary><small>${ppEsc(t.status_note||'')}</small></details>`;}).join('')
+    ||'<div class="empty">No scrape today.</div>';
+}
+function renderExcluded(){
+  const E=((TRK&&TRK.excluded)||[]), Y=((PIPE&&PIPE.youtube&&PIPE.youtube.stocks)||[]).filter(s=>s.status==='excluded');
+  const fade=(mkt().signals||[]).filter(s=>s.status==='FADING').length;
+  let n=E.length+Y.length;
+  let out=`<p class="fnote">Names the rules rule out: buyouts, under $10 or under $300M market cap, fading, or dropped from the watch. Kept here so nothing disappears silently.</p>`;
+  out+=E.map(e=>`<div class="irow"><span class="it">${ppEsc(e.ticker)}</span><span class="is">${ppEsc(shortDate(e.date))}</span>${ppEsc(e.reason)}</div>`).join('');
+  out+=Y.map(s=>`<div class="irow"><span class="it">${ppEsc(s.ticker)}</span><span class="is">ZipTrader</span>${ppEsc(s.note)}</div>`).join('');
+  if(fade) out+=`<div class="irow"><span class="it">${fade}</span>scanner signals are tagged FADING. <button class="linkbtn" onclick="openScanner('FADING')">Show them</button></div>`;
+  $('excnt').textContent=n+fade;
+  $('excluded').innerHTML=out;
+}
+function openScanner(st){
+  $('dScan').open=true; STATUS=st; syncStatusBtns(); renderTable();
+  $('dScan').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 document.getElementById('fSort').addEventListener('change',renderTable);
-load();
-loadPipeline();
+const DATA_READY=load();
+loadExtras(DATA_READY);
 </script>
 </body>
 </html>

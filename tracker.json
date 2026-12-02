@@ -1,0 +1,193 @@
+{
+ "generated_at": "2026-12-01T21:06:05-07:00",
+ "as_of": "2026-12-01",
+ "account": {
+  "cash_usd": 939.67
+ },
+ "source_ok": true,
+ "holdings": [
+  {
+   "ticker": "DEO",
+   "shares": 51,
+   "entry": 100.69,
+   "stop": 94.68,
+   "lock": 110.76,
+   "close": 100.06,
+   "box_bottom": 96.61,
+   "box_top": 102.72,
+   "note": "lock10_then_trail (no target). Stop 94.68 (box 96.61-102.72 intact: Dec 1 low 99.75, high 100.62). Lock 110.76 not reached; close 100.06 - as of 2026-12-01",
+   "as_of": "2026-12-01"
+  }
+ ],
+ "buy_zone": [
+  {
+   "ticker": "DIS",
+   "rank": 1,
+   "top": true,
+   "close": 130.98,
+   "box_top": 127.48,
+   "max_buy": 131.3,
+   "stop": 117.88,
+   "lock": 144.08,
+   "stop_basis": "if filled at close",
+   "vol_x": 1.69,
+   "earnings": "2027-02-01 (est, BMO)",
+   "catalyst": "Hulu + Live TV rolled into Disney+ Dec 1 (100+ live channels, Starz/Paramount+ add-ons); 52w high, 6 straight up closes"
+  },
+  {
+   "ticker": "EL",
+   "rank": 2,
+   "top": false,
+   "close": 116.46,
+   "box_top": 115.24,
+   "max_buy": 118.7,
+   "stop": 104.81,
+   "lock": 128.11,
+   "stop_basis": null,
+   "vol_x": 1.52,
+   "earnings": null,
+   "catalyst": "6th up day after Q1 beat/raise; Goldman removed from Conviction List (kept Buy); near consensus PT - chase risk; pipeline + dashboard"
+  },
+  {
+   "ticker": "SN",
+   "rank": 3,
+   "top": false,
+   "close": 240.42,
+   "box_top": 238.99,
+   "max_buy": 246.16,
+   "stop": 216.38,
+   "lock": 264.46,
+   "stop_basis": "if filled at close",
+   "vol_x": 13.39,
+   "earnings": null,
+   "catalyst": "S&P 500 addition effective before open Dec 2 - volume is index-rebalance buying; can reverse"
+  },
+  {
+   "ticker": "CODI",
+   "rank": 4,
+   "top": false,
+   "close": 14.64,
+   "box_top": 14.37,
+   "max_buy": 14.8,
+   "stop": 13.18,
+   "lock": 16.1,
+   "stop_basis": null,
+   "vol_x": 2.14,
+   "earnings": null,
+   "catalyst": "ADW Capital activist board slate (Nov 23) follow-through; earnings not verified"
+  },
+  {
+   "ticker": "BEPC",
+   "rank": 5,
+   "top": false,
+   "close": 33.98,
+   "box_top": 33.21,
+   "max_buy": 34.21,
+   "stop": 30.58,
+   "lock": 37.38,
+   "stop_basis": null,
+   "vol_x": 1.92,
+   "earnings": null,
+   "catalyst": "pipeline: TD Cowen 2027 pick, dividend; shareholder vote Dec 9"
+  }
+ ],
+ "watch": [
+  {
+   "ticker": "ALKS",
+   "close": 50.78,
+   "trigger": 51.73,
+   "max_buy": 53.28,
+   "vol_x": 0.82,
+   "status": "WATCHING",
+   "needs": "close above 51.73 on \u22651.5\u00d7 volume",
+   "note": "50.78 -1.0%, inside 51.73 top on 0.82x - needs close >51.73 on >=1.5x"
+  },
+  {
+   "ticker": "KSS",
+   "close": 27.03,
+   "trigger": 28.78,
+   "max_buy": 29.64,
+   "vol_x": 1.27,
+   "status": "WATCHING",
+   "needs": "close above 28.78 on \u22651.5\u00d7 volume",
+   "note": "27.03 -2.5%, under 28.78 top, still above 25.60 breakout"
+  },
+  {
+   "ticker": "KYMR",
+   "close": 173.77,
+   "trigger": 180.0,
+   "max_buy": 185.4,
+   "vol_x": 1.46,
+   "status": "TRENDING",
+   "needs": "close above 180.00 on \u22651.5\u00d7 volume",
+   "note": "173.77, under 180 top, 21.6% over breakout - extended"
+  }
+ ],
+ "excluded": [
+  {
+   "ticker": "BIP",
+   "date": "2026-12-01",
+   "reason": "dropped: faded back under 47.54 breakout (close 45.55, -6.1% on 2.71x)"
+  },
+  {
+   "ticker": "LIND",
+   "date": "2026-12-01",
+   "reason": "dropped: buyout ($41 Advance cash offer)"
+  },
+  {
+   "ticker": "HPQ",
+   "date": "2026-11-30",
+   "reason": "dropped: dashboard status FADING (box_today false, gain -1.57%)"
+  },
+  {
+   "ticker": "WWW",
+   "date": "2026-11-30",
+   "reason": "dropped: ~10+ trading days since 11-14 signal without setting up"
+  },
+  {
+   "ticker": "DLTR",
+   "date": "2026-11-27",
+   "reason": "dropped: no longer a non-FADING recent dashboard signal ([('2026-11-25', 'FADING')])"
+  },
+  {
+   "ticker": "GME",
+   "date": "2026-11-27",
+   "reason": "dropped: no longer a non-FADING recent dashboard signal ([('2026-11-20', 'FADING')])"
+  },
+  {
+   "ticker": "ENR",
+   "date": "2026-11-25",
+   "reason": "faded two sessions below new box top 29.26 (close 27.92)"
+  },
+  {
+   "ticker": "DCTH",
+   "date": "2026-11-24",
+   "reason": "~10 trading days (Nov 10 signal) without setting up"
+  },
+  {
+   "ticker": "SG",
+   "date": "2026-11-24",
+   "reason": "~10 trading days (Nov 10 signal) without setting up"
+  },
+  {
+   "ticker": "SGRY",
+   "date": "2026-11-24",
+   "reason": "~10 trading days (Nov 10 signal) without setting up"
+  },
+  {
+   "ticker": "VIA",
+   "date": "2026-11-24",
+   "reason": "~10 trading days (Nov 10 signal) without setting up"
+  },
+  {
+   "ticker": "IMVT",
+   "date": "2026-11-24",
+   "reason": "~10 trading days (Nov 10 signal) without setting up"
+  },
+  {
+   "ticker": "INSM",
+   "date": "2026-11-24",
+   "reason": "buyout: Sanofi to acquire at $175/sh cash (announced Nov 24) - excluded"
+  }
+ ]
+}
