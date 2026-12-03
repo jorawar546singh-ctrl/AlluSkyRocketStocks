@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T21:06:05-07:00",
- "as_of": "2026-12-01",
+ "generated_at": "2026-12-02T17:54:52-07:00",
+ "as_of": "2026-12-02",
  "account": {
   "cash_usd": 939.67
  },
@@ -12,118 +12,169 @@
    "entry": 100.69,
    "stop": 94.68,
    "lock": 110.76,
-   "close": 100.06,
+   "close": 103.6,
    "box_bottom": 96.61,
    "box_top": 102.72,
-   "note": "lock10_then_trail (no target). Stop 94.68 (box 96.61-102.72 intact: Dec 1 low 99.75, high 100.62). Lock 110.76 not reached; close 100.06 - as of 2026-12-01",
-   "as_of": "2026-12-01"
+   "note": "lock10_then_trail (no target). Stop 94.68 (box 96.61-102.72; Dec 2 high 104.11 broke above top, new box forming - no raise until confirmed). Lock 110.76 not reached; close 103.60 - as of 2026-12-02",
+   "as_of": "2026-12-02"
   }
  ],
  "buy_zone": [
   {
-   "ticker": "DIS",
+   "ticker": "REPL",
    "rank": 1,
    "top": true,
-   "close": 130.98,
-   "box_top": 127.48,
-   "max_buy": 131.3,
-   "stop": 117.88,
-   "lock": 144.08,
+   "close": 25.58,
+   "box_top": 25.48,
+   "max_buy": 26.24,
+   "stop": 23.02,
+   "lock": 28.14,
    "stop_basis": "if filled at close",
-   "vol_x": 1.69,
-   "earnings": "2027-02-01 (est, BMO)",
-   "catalyst": "Hulu + Live TV rolled into Disney+ Dec 1 (100+ live channels, Starz/Paramount+ add-ons); 52w high, 6 straight up closes"
+   "vol_x": 1.58,
+   "earnings": "2027-02-02 (est, BMO)",
+   "catalyst": "Tudriqev (melanoma) launch update Dec 2: ordering accounts 17 -> 34+, >70% repeat dosing, two large health plans covering; 4th straight up close, 52w high. Up 59% since Oct 28 signal; avg analyst PT ~$25.50 = at price; box top is only Dec 1 high"
   },
   {
-   "ticker": "EL",
+   "ticker": "RKT",
    "rank": 2,
    "top": false,
-   "close": 116.46,
-   "box_top": 115.24,
-   "max_buy": 118.7,
-   "stop": 104.81,
-   "lock": 128.11,
+   "close": 15.58,
+   "box_top": 15.4,
+   "max_buy": 15.86,
+   "stop": 14.02,
+   "lock": 17.14,
    "stop_basis": null,
-   "vol_x": 1.52,
-   "earnings": null,
-   "catalyst": "6th up day after Q1 beat/raise; Goldman removed from Conviction List (kept Buy); near consensus PT - chase risk; pipeline + dashboard"
+   "vol_x": 3.08,
+   "earnings": "none upcoming (reported 2026-10-29)",
+   "catalyst": "pipeline: S&P 500 addition effective Dec 4 (index buying ~$1.6B est) - pop can fade after effective date"
   },
   {
-   "ticker": "SN",
+   "ticker": "VSTS",
    "rank": 3,
    "top": false,
-   "close": 240.42,
-   "box_top": 238.99,
-   "max_buy": 246.16,
-   "stop": 216.38,
-   "lock": 264.46,
-   "stop_basis": "if filled at close",
-   "vol_x": 13.39,
-   "earnings": null,
-   "catalyst": "S&P 500 addition effective before open Dec 2 - volume is index-rebalance buying; can reverse"
+   "close": 16.32,
+   "box_top": 15.87,
+   "max_buy": 16.35,
+   "stop": 14.69,
+   "lock": 17.95,
+   "stop_basis": null,
+   "vol_x": 2.71,
+   "earnings": "none upcoming (reported 2026-12-01)",
+   "catalyst": "pipeline: Baird upgrade to Outperform (PT $21) after Q4 results Dec 1; max buy only 3c over close"
   },
   {
-   "ticker": "CODI",
+   "ticker": "PRAX",
    "rank": 4,
    "top": false,
-   "close": 14.64,
-   "box_top": 14.37,
-   "max_buy": 14.8,
-   "stop": 13.18,
-   "lock": 16.1,
+   "close": 401.71,
+   "box_top": 394.58,
+   "max_buy": 406.42,
+   "stop": 361.54,
+   "lock": 441.88,
    "stop_basis": null,
-   "vol_x": 2.14,
-   "earnings": null,
-   "catalyst": "ADW Capital activist board slate (Nov 23) follow-through; earnings not verified"
-  },
-  {
-   "ticker": "BEPC",
-   "rank": 5,
-   "top": false,
-   "close": 33.98,
-   "box_top": 33.21,
-   "max_buy": 34.21,
-   "stop": 30.58,
-   "lock": 37.38,
-   "stop_basis": null,
-   "vol_x": 1.92,
-   "earnings": null,
-   "catalyst": "pipeline: TD Cowen 2027 pick, dividend; shareholder vote Dec 9"
+   "vol_x": 1.84,
+   "earnings": "none upcoming (reported 2026-11-09)",
+   "catalyst": "pipeline: Raymond James PT $1,000; two NDAs under FDA review (binary risk); ~$400/share = 2 shares with current cash"
   }
  ],
  "watch": [
   {
    "ticker": "ALKS",
-   "close": 50.78,
+   "close": 51.93,
    "trigger": 51.73,
    "max_buy": 53.28,
-   "vol_x": 0.82,
+   "vol_x": 0.89,
    "status": "WATCHING",
    "needs": "close above 51.73 on \u22651.5\u00d7 volume",
-   "note": "50.78 -1.0%, inside 51.73 top on 0.82x - needs close >51.73 on >=1.5x"
+   "note": "51.93 +2.3%, just over 51.73 top but 0.89x - needs close >51.73 on >=1.5x"
+  },
+  {
+   "ticker": "CODI",
+   "close": 14.89,
+   "trigger": 14.91,
+   "max_buy": 15.36,
+   "vol_x": 1.55,
+   "status": "TRENDING",
+   "needs": "close above 14.91 on \u22651.5\u00d7 volume",
+   "note": "14.89 on 1.55x, 2c under 14.91 top - needs close >14.91 on >=1.5x (max buy 15.36)"
+  },
+  {
+   "ticker": "DIS",
+   "close": 131.35,
+   "trigger": 131.59,
+   "max_buy": 135.54,
+   "vol_x": 1.25,
+   "status": "WATCHING",
+   "needs": "close above 131.59 on \u22651.5\u00d7 volume",
+   "note": "131.35 +0.3% on 1.25x, holding above 127.48 breakout; now 3.0% over (max buy 131.30 passed by 5c) and inside new 131.59 top - needs close >131.59 on >=1.5x"
+  },
+  {
+   "ticker": "EL",
+   "close": 117.72,
+   "trigger": 117.36,
+   "max_buy": 120.88,
+   "vol_x": 1.17,
+   "status": "TRENDING",
+   "needs": "close above 117.36 on \u22651.5\u00d7 volume",
+   "note": "117.72 +1.1%, 0.3% over 117.36 top but 1.17x - needs >=1.5x close"
+  },
+  {
+   "ticker": "GTLB",
+   "close": 53.71,
+   "trigger": 48.17,
+   "max_buy": 49.62,
+   "vol_x": 5.83,
+   "status": "WATCHING",
+   "needs": "close above 48.17 on \u22651.5\u00d7 volume",
+   "note": "NEW Dec 2: 53.71 +12.9% on 5.83x after FQ3 beat/raise (rev $293.6M +20%, guide raised) - 11.5% over 48.17 top, extended; watch for a new box"
   },
   {
    "ticker": "KSS",
-   "close": 27.03,
+   "close": 26.62,
    "trigger": 28.78,
    "max_buy": 29.64,
-   "vol_x": 1.27,
+   "vol_x": 0.63,
    "status": "WATCHING",
    "needs": "close above 28.78 on \u22651.5\u00d7 volume",
-   "note": "27.03 -2.5%, under 28.78 top, still above 25.60 breakout"
+   "note": "26.62 -1.5% on 0.63x, under 28.78 top, still above 25.60 breakout"
   },
   {
    "ticker": "KYMR",
-   "close": 173.77,
+   "close": 178.23,
    "trigger": 180.0,
    "max_buy": 185.4,
-   "vol_x": 1.46,
+   "vol_x": 1.26,
    "status": "TRENDING",
    "needs": "close above 180.00 on \u22651.5\u00d7 volume",
-   "note": "173.77, under 180 top, 21.6% over breakout - extended"
+   "note": "178.23 +2.6% on 1.26x, just under 180 top (24.7% over breakout) - needs close >180 on >=1.5x"
+  },
+  {
+   "ticker": "ROIV",
+   "close": 46.67,
+   "trigger": 45.62,
+   "max_buy": 46.99,
+   "vol_x": 1.46,
+   "status": "TRENDING",
+   "needs": "close above 45.62 on \u22651.5\u00d7 volume",
+   "note": "46.67 +3.3% on 1.46x, 2.3% over 45.62 top - just short of 1.5x volume (max buy 46.99)"
+  },
+  {
+   "ticker": "SG",
+   "close": 14.39,
+   "trigger": 13.46,
+   "max_buy": 13.86,
+   "vol_x": 1.67,
+   "status": "TRENDING",
+   "needs": "close above 13.46 on \u22651.5\u00d7 volume",
+   "note": "14.39 +7.6% on 1.67x, fresh breakout but 6.9% over 13.46 top - extended"
   }
  ],
  "excluded": [
+  {
+   "ticker": "NWL",
+   "date": "2026-12-02",
+   "reason": "under $10"
+  },
   {
    "ticker": "BIP",
    "date": "2026-12-01",
@@ -158,36 +209,6 @@
    "ticker": "ENR",
    "date": "2026-11-25",
    "reason": "faded two sessions below new box top 29.26 (close 27.92)"
-  },
-  {
-   "ticker": "DCTH",
-   "date": "2026-11-24",
-   "reason": "~10 trading days (Nov 10 signal) without setting up"
-  },
-  {
-   "ticker": "SG",
-   "date": "2026-11-24",
-   "reason": "~10 trading days (Nov 10 signal) without setting up"
-  },
-  {
-   "ticker": "SGRY",
-   "date": "2026-11-24",
-   "reason": "~10 trading days (Nov 10 signal) without setting up"
-  },
-  {
-   "ticker": "VIA",
-   "date": "2026-11-24",
-   "reason": "~10 trading days (Nov 10 signal) without setting up"
-  },
-  {
-   "ticker": "IMVT",
-   "date": "2026-11-24",
-   "reason": "~10 trading days (Nov 10 signal) without setting up"
-  },
-  {
-   "ticker": "INSM",
-   "date": "2026-11-24",
-   "reason": "buyout: Sanofi to acquire at $175/sh cash (announced Nov 24) - excluded"
   }
  ]
 }
