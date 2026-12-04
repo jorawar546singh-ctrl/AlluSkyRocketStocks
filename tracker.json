@@ -1,24 +1,11 @@
 {
- "generated_at": "2026-12-03T17:46:56-07:00",
+ "generated_at": "2026-12-04T09:12:15-07:00",
  "as_of": "2026-12-03",
  "account": {
-  "cash_usd": 939.67
+  "cash_usd": 6330.89
  },
  "source_ok": true,
- "holdings": [
-  {
-   "ticker": "DEO",
-   "shares": 51,
-   "entry": 100.69,
-   "stop": 94.68,
-   "lock": 110.76,
-   "close": 104.19,
-   "box_bottom": 96.61,
-   "box_top": 104.12,
-   "note": "lock10_then_trail (no target). Stop 94.68 (box 96.61-104.12; Dec 3 high 104.25 = new high, box still forming - no raise until confirmed). Lock 110.76 not reached; close 104.19 - as of 2026-12-03",
-   "as_of": "2026-12-03"
-  }
- ],
+ "holdings": [],
  "buy_zone": [
   {
    "ticker": "CHYM",
