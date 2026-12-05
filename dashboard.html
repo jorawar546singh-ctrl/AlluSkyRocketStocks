@@ -15,6 +15,7 @@
     --green:#3DDC84; --green-dim:rgba(61,220,132,.12);
     --red:#FF5C5C;  --red-dim:rgba(255,92,92,.10);
     --blue:#4FA8FF; --blue-dim:rgba(79,168,255,.14);
+    --teal:#3BB3A8; --teal-dim:rgba(59,179,168,.14);
     --violet:#B98CFF; --violet-dim:rgba(185,140,255,.14);
     --mono:'IBM Plex Mono',ui-monospace,monospace;
     --grot:'Space Grotesk',system-ui,sans-serif;
@@ -376,8 +377,9 @@
 
   /* =====================================================================
      Redesign (Dec 2026): glanceable top, everything else folded.
-     Three colours carry meaning: GREEN = passes every rule (buy zone),
-     AMBER = watch (close, not there yet), GREY = info / excluded.
+     Four colours carry meaning: GREEN = passes every rule (buy zone),
+     AMBER = watch (close, not there yet), TEAL = trending winners (not buy signals),
+     GREY = info / excluded.
      ===================================================================== */
   .hdr-right{align-items:center;gap:14px}
   #regime{display:flex}
@@ -456,6 +458,41 @@
   .wt .wn b{color:var(--ink);font-weight:500;font-family:var(--mono)}
   .wt .wn small{display:block;font-size:11px;opacity:.85}
 
+  /* --- leaders (trending winners, not buy signals) --- */
+  .sh-lead .dot{background:var(--teal);box-shadow:0 0 0 3px var(--teal-dim)}
+  .lead-blurb{font-size:12.5px;color:var(--sec);margin:-4px 0 12px;line-height:1.45;max-width:740px}
+  .lead-new{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .lchip{border:1px solid rgba(59,179,168,.4);background:var(--teal-dim);border-radius:6px;
+         padding:5px 9px;font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+  .lchip b{color:var(--green);margin-left:6px;font-weight:600}
+  .lchip span{color:var(--sec);margin-left:6px;font-size:11px}
+  .lt{width:100%;border-collapse:collapse}
+  .lt th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+         color:var(--sec);font-weight:500;text-align:right;padding:0 8px 6px;border:0}
+  .lt th:first-child,.lt th.ln{text-align:left}
+  .lt th.ls{text-align:center;width:84px}
+  .lt td{padding:9px 8px;border-top:1px solid var(--hair);vertical-align:middle}
+  .lt tbody tr:first-child td{border-top:1px solid rgba(59,179,168,.45)}
+  .lt .lk{font-family:var(--mono);font-weight:600;color:var(--teal);white-space:nowrap;width:1%}
+  .lt .lk small{display:block;font-size:10.5px;font-weight:400;color:var(--sec);
+                letter-spacing:0;text-transform:none;font-family:var(--grot);max-width:160px;
+                overflow:hidden;text-overflow:ellipsis}
+  .lt .lg{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--green);
+          white-space:nowrap;text-align:right;width:1%}
+  .lt .l5{font-family:var(--mono);font-size:13px;white-space:nowrap;text-align:right;width:1%}
+  .lt .ld{font-family:var(--mono);font-size:13px;color:var(--sec);white-space:nowrap;text-align:right;width:1%}
+  .lt .ls{width:84px;padding-left:10px;padding-right:10px}
+  .lspark{width:80px;height:26px;display:block}
+  .lspark path{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .lspark path.down{stroke:#8a8a86}
+  .lt .ln{color:var(--sec);font-size:12.5px;line-height:1.4;font-family:var(--grot);text-align:left}
+  .lt tbody td{text-align:right;cursor:default}
+  .lt tbody td.lk,.lt tbody td.ln{text-align:left}
+  .lt tbody td.ls{text-align:center}
+  .lt tbody tr{cursor:default}
+  .lt tbody tr:hover td{background:transparent}
+  .pill-new{background:var(--teal);color:#0B0B0D;margin-left:6px;vertical-align:2px}
+
   /* --- folds (collapsed, grey) --- */
   .folds{display:flex;flex-direction:column;gap:8px}
   details.fold{border:1px solid var(--hair);background:var(--panel);border-radius:8px}
@@ -515,6 +552,18 @@
     .bz:not(.bz-top) .kv span{font-size:9px;letter-spacing:.06em}
     .fbody{padding:12px 12px 14px}
     .wt td{padding:9px 4px}
+    .lt thead{display:none}
+    .lt tbody tr{display:grid;grid-template-columns:auto 1fr auto auto;column-gap:8px;row-gap:2px;
+                 align-items:center;padding:10px 0;border-top:1px solid var(--hair)}
+    .lt tbody tr:first-child{border-top:1px solid rgba(59,179,168,.45)}
+    .lt td,.lt tbody td{border:0;padding:2px 0;width:auto}
+    .lt .lk{grid-column:1;grid-row:1;min-width:4.6em}
+    .lt .lk small{display:none}
+    .lt .lg{grid-column:2;grid-row:1;text-align:left;font-size:18px}
+    .lt .l5{grid-column:3;grid-row:1}
+    .lt .ld{grid-column:4;grid-row:1}
+    .lt .ls{display:none}
+    .lt .ln{grid-column:1/-1;grid-row:2;font-size:12px;white-space:normal;padding-top:2px}
   }
 </style>
 </head>
@@ -557,7 +606,14 @@
       <div id="watchlist"><div class="empty">Loading…</div></div>
     </section>
 
-    <!-- 4. everything else, folded -->
+    <!-- 4. trending winners (not buy signals) -->
+    <section class="sec" id="leadsec" hidden>
+      <h2 class="sh sh-lead"><i class="dot"></i>Leaders <span class="shmeta" id="leadmeta"></span></h2>
+      <p class="lead-blurb">Trending winners, not buy signals. They become buyable when they break a new box on volume.</p>
+      <div id="leaders"></div>
+    </section>
+
+    <!-- 5. everything else, folded -->
     <h2 class="sh sh-info" style="margin-top:34px"><i class="dot"></i>More <span class="shmeta">tap to open · none of this is a buy signal on its own</span></h2>
     <div class="folds">
 
@@ -1934,9 +1990,10 @@ function monthEdgeHTML(){
   document.getElementById(id).addEventListener('input',renderTable));
 
 // ---------- Top of page: holding, buy zone, watch + folded info ----------
-// Sources: tracker.json (holding, curated buy zone, signal watch; written by export_tracker.py),
+// Sources: tracker.json (holding, curated buy zone, signal watch, leaders; written by export_tracker.py),
 // pipeline.json (scrape, Reddit, YouTube) and data.json (scanner). tracker.json is optional: without
 // it the buy zone falls back to pipeline.json qualifiers and the holding to pipeline holding_notes.
+// If leaders is missing, the Leaders section is hidden.
 // BUY ZONE = passes every playbook rule on the close. Reddit/YouTube can never add a name to it.
 function ppEsc(x){return String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function ppNum(x,d=2){return x==null?'\u2014':Number(x).toFixed(d);}
@@ -1971,7 +2028,7 @@ function renderStamp(){
 }
 
 function renderTop(){
-  renderTopWarn(); renderHoldings(); renderBuyZone(); renderWatch();
+  renderTopWarn(); renderHoldings(); renderBuyZone(); renderWatch(); renderLeaders();
   renderYouTube(PIPE&&PIPE.youtube); renderReddit(); renderTrending(); renderExcluded();
   renderScanCount();
 }
@@ -2106,6 +2163,52 @@ function renderWatch(){
       <td class="wn">Needs a close above <b>${ppNum(w.trig)}</b> on <b>\u22651.5\u00d7</b> volume
         <small>${gap!=null&&gap>0?gap.toFixed(1)+'% away':'at/above the top'}${w.vol!=null?' \u00b7 volume '+ppNum(w.vol,2)+'\u00d7 today':''}${w.src==='scrape'?' \u00b7 from scrape':''}</small></td></tr>`;
   }).join('')+`</tbody></table>`;
+}
+
+// ---- leaders (trending winners, not buy signals) ----
+function leadSpark(pts){
+  if(!pts||pts.length<2) return '';
+  const W=80,H=26,P=2;
+  const lo=Math.min(...pts),hi=Math.max(...pts),rng=(hi-lo)||1;
+  const X=i=>P+i*(W-2*P)/(pts.length-1);
+  const Y=p=>H-P-(p-lo)*(H-2*P)/rng;
+  const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p).toFixed(1)}`).join('');
+  const up=pts[pts.length-1]>=pts[0];
+  return `<svg viewBox="0 0 ${W} ${H}" class="lspark" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="${up?'':'down'}"/></svg>`;
+}
+function renderLeaders(){
+  const sec=$('leadsec'), el=$('leaders');
+  if(!sec||!el) return;
+  const L=(TRK&&Array.isArray(TRK.leaders))?TRK.leaders:null;
+  // Missing leaders (old tracker.json, or no tracker.json) → hide the section.
+  if(!L||!L.length){ sec.hidden=true; el.innerHTML=''; return; }
+  sec.hidden=false;
+  const news=L.filter(x=>x.new_leader);
+  const top=L.slice().sort((a,b)=>(b.gain_pct??-999)-(a.gain_pct??-999)).slice(0,12);
+  $('leadmeta').textContent=top.length+' trending \u00b7 not buy signals'+(news.length?' \u00b7 '+news.length+' new this close':'');
+  const pct=(x,d=1)=>{ if(x==null||x==='') return '\u2014'; const n=Number(x); return (n>0?'+':'')+n.toFixed(d)+'%'; };
+  let html='';
+  if(news.length){
+    html+='<div class="lead-new">'+news.map(r=>
+      `<span class="lchip">${ppEsc(r.ticker)}<b>${pct(r.gain_pct)}</b><span>${r.chg_5d==null?'':pct(r.chg_5d)+' 5d'}</span></span>`
+    ).join('')+'</div>';
+  }
+  html+=`<table class="lt"><thead><tr>
+      <th></th><th>Since signal</th><th>5-day</th><th>Days</th><th class="ls"></th><th class="ln"></th>
+    </tr></thead><tbody>`+top.map(r=>{
+    const pill=r.new_leader?'<span class="pill pill-new">New</span>':'';
+    const co=r.company?`<small>${ppEsc(r.company)}</small>`:'';
+    const days=r.days_since_signal!=null?r.days_since_signal+'d':'\u2014';
+    return `<tr>
+      <td class="lk">${ppEsc(r.ticker)}${pill}${co}</td>
+      <td class="lg">${pct(r.gain_pct)}</td>
+      <td class="l5 ${r.chg_5d==null?'':(r.chg_5d>=0?'up':'down')}">${pct(r.chg_5d)}</td>
+      <td class="ld">${ppEsc(String(days))}</td>
+      <td class="ls">${leadSpark(r.spark)}</td>
+      <td class="ln">${ppEsc(r.setup||'')}</td>
+    </tr>`;
+  }).join('')+'</tbody></table>';
+  el.innerHTML=html;
 }
 
 // ---- folded, info only ----
