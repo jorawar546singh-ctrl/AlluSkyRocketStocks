@@ -14,8 +14,14 @@ Shape:
    runners:[{ticker,company,signal_date,signal_price,close,gain_pct,chg_5d,chg_20d,
              days_since_signal,days_as_runner,pct_off_52w_high,box_top,box_bottom,
              box_pos,vol_x,setup,state,under_10,new_leader,last_bar,spark}],
-   runner_counts:{total,running,basing,rolling_over,new_leader,coverage_missing},
+   runner_counts:{total,running,basing,rolling_over,new_leader,coverage_missing,sweep},
+   sweep_runners:[{ticker,company,close,chg_1m,chg_5d,at_52w_high,pct_off_high,market_cap,sector,
+                   vol_x,box_top,box_bottom,state,setup,reason,first_seen,first_price,since_seen_pct,
+                   days_tracked,new,last_bar,spark}],
+   sweep_meta:{date,stale,flagged,excluded,checked,skipped_scanner_covered},
    excluded:[...]}
+sweep_runners = strong US stocks the scanner never flagged (runner_sweep.py -> /home/box/shared/runner_sweep.json).
+           Tracking only, never buy signals. A ticker already in runners is dropped from this list.
 buy_zone = names that pass every playbook rule on the as_of close. Reddit / YouTube never add to it.
 runners  = every US ticker in data.json (any age) union winners_daily and runners.json,
            if ANY of its dashboard signals still shows gain since signal >= +10% (or a
@@ -38,6 +44,8 @@ SRC = arg("--src", "/workspace/stock-tracker")
 OUT = arg("--out", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tracker.json"))
 PIPE = arg("--pipeline", "/home/box/shared/pipeline.json")
 DATA = arg("--data", "")
+SWEEP = arg("--sweep", "/home/box/shared/runner_sweep.json")
+SWEEP_MAX_AGE_DAYS = 5
 PT = zoneinfo.ZoneInfo("America/Vancouver")
 LOOKBACK_DAYS = 60
 RUNNERS_PATH = os.path.join(SRC, "runners.json")
@@ -679,10 +687,31 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
 
 runners, runner_counts, runner_removals = build_and_store_runners(winners, data, hist, as_of)
 
+# ---- market sweep (stocks the scanner never flagged) ----
+sweep_rows, sweep_meta = [], dict(date=None, stale=True, flagged=0, excluded=0, checked=0, skipped_scanner_covered=0)
+try:
+    sw = load(SWEEP, None)
+    if sw and sw.get("runners") is not None:
+        age = (dt.date.fromisoformat(as_of) - dt.date.fromisoformat(sw["date"])).days if as_of and sw.get("date") else 99
+        stale = age > SWEEP_MAX_AGE_DAYS
+        in_runners = {r["ticker"] for r in runners}
+        if not stale:
+            sweep_rows = [r for r in sw["runners"] if r.get("ticker") not in in_runners]
+        sweep_meta = dict(date=sw.get("date"), stale=stale, flagged=len(sw.get("flagged") or []),
+                          excluded=len(sw.get("excluded") or []), checked=sw.get("candidates_checked"),
+                          skipped_scanner_covered=sw.get("skipped_scanner_covered"))
+        if stale: print(f"warning: sweep is stale (date {sw.get('date')} vs as_of {as_of}); sweep_runners left empty")
+    else:
+        print("warning: no sweep file; sweep_runners left empty")
+except Exception as e:
+    print(f"warning: sweep not loaded: {e}")
+runner_counts["sweep"] = len(sweep_rows)
+
 out = dict(generated_at=dt.datetime.now(PT).isoformat(timespec="seconds"), as_of=as_of,
            account=dict(cash_usd=acct.get("cash_usd")), source_ok=bool(nsw),
            holdings=holdings, buy_zone=buy, watch=watch,
            runners=runners, runner_counts=runner_counts,
+           sweep_runners=sweep_rows, sweep_meta=sweep_meta,
            leaders=runners,  # alias: older readers still work
            excluded=excluded)
 with open(OUT, "w") as f: json.dump(out, f, indent=1)
@@ -690,4 +719,4 @@ print(f"tracker.json: as_of={as_of} holdings={len(holdings)} buy_zone={len(buy)}
       f"runners={runner_counts.get('total', 0)} running={runner_counts.get('running', 0)} "
       f"basing={runner_counts.get('basing', 0)} rolling_over={runner_counts.get('rolling_over', 0)} "
       f"new_leader={runner_counts.get('new_leader', 0)} removed={len(runner_removals)} excluded={len(excluded)} "
-      f"coverage_missing={runner_counts.get('coverage_missing')}")
+      f"coverage_missing={runner_counts.get('coverage_missing')} sweep={len(sweep_rows)}")
