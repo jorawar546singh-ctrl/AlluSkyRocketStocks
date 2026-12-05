@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04T09:13:49-07:00",
- "as_of": "2026-12-03",
+ "generated_at": "2026-12-04T17:54:27-07:00",
+ "as_of": "2026-12-04",
  "account": {
   "cash_usd": 6786.5
  },
@@ -8,188 +8,184 @@
  "holdings": [],
  "buy_zone": [
   {
-   "ticker": "CHYM",
+   "ticker": "FLYW",
    "rank": 1,
    "top": true,
-   "close": 35.51,
-   "box_top": 35.29,
-   "max_buy": 36.35,
-   "stop": 31.96,
-   "lock": 39.06,
+   "close": 24.24,
+   "box_top": 24.07,
+   "max_buy": 24.79,
+   "stop": 21.82,
+   "lock": 26.66,
    "stop_basis": null,
-   "vol_x": 1.7,
-   "earnings": "2027-02-24 (est, AMC; not yet confirmed)",
-   "catalyst": "Jefferies initiated Buy, $45 PT (Dec 3) on bank-charter transformation; follows Q3 beat (rev +32% to $718M, 3rd straight GAAP profit, FY guide raised; B.Riley $45, Wells $42). New 52w high, +1.9% on 1.70x. Scanner signal Nov 17. Stop/lock assume fill at 35.51; recompute from actual fill (stop = fill x0.90, lock = fill x1.10)."
+   "vol_x": 2.13,
+   "earnings": "2027-02-22 (est, AMC)",
+   "catalyst": "BTIG raised PT to $25 from $22, Buy (Dec 4) on 2027 fintech outlook; follows Q3 beat (rev $250.3M, EPS $0.57) and raised 2026 guide. Closed 24.24 +4.1% on 2.13x, new 52w high, 0.7% over 24.07 box top. Note $25 PT is only ~3% above. Stop/lock assume fill at 24.24; recompute from actual fill (stop = fill x0.90, lock = fill x1.10)."
   },
   {
-   "ticker": "IPGP",
+   "ticker": "RDWR",
    "rank": 2,
    "top": false,
-   "close": 72.59,
-   "box_top": 71.76,
-   "max_buy": 73.91,
-   "stop": 65.33,
-   "lock": 79.85,
+   "close": 42.65,
+   "box_top": 41.49,
+   "max_buy": 42.73,
+   "stop": 38.39,
+   "lock": 46.92,
    "stop_basis": null,
-   "vol_x": 1.78,
-   "earnings": "none upcoming (reported 2026-11-03)",
-   "catalyst": "pipeline: Q3 beat (rev +15% to $287.5M), pending Lumibird Medical deal; +3.4% on 1.78x"
-  },
-  {
-   "ticker": "WMB",
-   "rank": 3,
-   "top": false,
-   "close": 73.83,
-   "box_top": 73.07,
-   "max_buy": 75.26,
-   "stop": 66.45,
-   "lock": 81.21,
-   "stop_basis": null,
-   "vol_x": 1.54,
-   "earnings": "none upcoming (reported 2026-11-02)",
-   "catalyst": "pipeline: Project Argo 2.5 GW Texas power deal for a hyperscaler (20-yr contract); PTs $86-87"
+   "vol_x": 1.64,
+   "earnings": "2027-02-10 (est, BMO)",
+   "catalyst": "Sector move: cyber stocks rallied Dec 3 on US gov/tech joint call to overhaul encryption vs AI/quantum threats; Radware says Alteon/DefensePro already support post-quantum crypto (Dec 4 PR). Q3 rev +12%, cloud ARR +21%. +4.8% on 1.64x, 2.8% over box - only 8c below max buy. Consensus Hold, $40 PT."
   }
  ],
  "watch": [
   {
    "ticker": "ALKS",
-   "close": 52.65,
-   "trigger": 52.3,
-   "max_buy": 53.87,
-   "vol_x": 0.71,
+   "close": 53.15,
+   "trigger": 53.33,
+   "max_buy": 54.93,
+   "vol_x": 0.85,
    "status": "TRENDING",
-   "needs": "close above 52.30 on \u22651.5\u00d7 volume",
-   "note": "52.65 +1.4% on 0.71x, just over 52.30 top but low volume - needs close >52.30 on >=1.5x (max buy 53.87)"
+   "needs": "close above 53.33 on \u22651.5\u00d7 volume",
+   "note": "53.15 +1.0% on 0.85x, 3rd up close; 0.3% under new 53.33 top - needs close >53.33 on >=1.5x (max buy 54.93)"
   },
   {
    "ticker": "BIIB",
-   "close": 308.25,
-   "trigger": 269.98,
-   "max_buy": 278.08,
-   "vol_x": 4.77,
+   "close": 301.54,
+   "trigger": 309.22,
+   "max_buy": 318.5,
+   "vol_x": 1.51,
    "status": "WATCHING",
-   "needs": "close above 269.98 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 308.25 +18.7% on 4.77x - 14.2% over 269.98 top, extended; wait for a new box"
+   "needs": "close above 309.22 on \u22651.5\u00d7 volume",
+   "note": "301.54 -2.2% on 1.51x, holding 11.7% over 269.98 breakout; inside new 309.22 top - wait for a new box"
   },
   {
    "ticker": "CVLT",
-   "close": 174.48,
-   "trigger": 168.89,
-   "max_buy": 173.96,
-   "vol_x": 1.9,
+   "close": 180.26,
+   "trigger": 178.27,
+   "max_buy": 183.62,
+   "vol_x": 1.19,
    "status": "WATCHING",
-   "needs": "close above 168.89 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 174.48 +7.5% on 1.90x - 3.3% over 168.89 top (max buy 173.96 missed by 52c); watch for a pullback/new box"
+   "needs": "close above 178.27 on \u22651.5\u00d7 volume",
+   "note": "180.26 +3.3% on 1.19x, closed over new 178.27 top but volume short - needs close >178.27 on >=1.5x (max buy 183.62)"
   },
   {
    "ticker": "DIS",
-   "close": 129.95,
+   "close": 130.03,
    "trigger": 131.64,
    "max_buy": 135.59,
-   "vol_x": 1.22,
+   "vol_x": 0.93,
    "status": "WATCHING",
    "needs": "close above 131.64 on \u22651.5\u00d7 volume",
-   "note": "129.95 -1.1% on 1.22x, still 1.9% above 127.48 breakout but under new 131.64 top - needs close >131.64 on >=1.5x"
+   "note": "130.03 flat on 0.93x, 2.0% above 127.48 breakout, under 131.64 top - needs close >131.64 on >=1.5x"
   },
   {
    "ticker": "FFIV",
-   "close": 391.9,
-   "trigger": 338.34,
-   "max_buy": 348.49,
-   "vol_x": 3.44,
+   "close": 395.9,
+   "trigger": 399.48,
+   "max_buy": 411.46,
+   "vol_x": 2.49,
    "status": "WATCHING",
-   "needs": "close above 338.34 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 391.90 +18.1% on 3.44x - 15.8% over 338.34 top, extended"
+   "needs": "close above 399.48 on \u22651.5\u00d7 volume",
+   "note": "395.90 +1.0% on 2.49x, holding 17% over breakout; just under 399.48 top - extended vs signal, needs new box"
+  },
+  {
+   "ticker": "FTNT",
+   "close": 178.25,
+   "trigger": 170.31,
+   "max_buy": 175.42,
+   "vol_x": 1.88,
+   "status": "TRENDING",
+   "needs": "close above 170.31 on \u22651.5\u00d7 volume",
+   "note": "NEW Dec 4: 178.25 +8.3% on 1.88x (cyber rally) - 4.7% over 170.31 top (max buy 175.42), extended; watch for pullback/new box"
   },
   {
    "ticker": "GTLB",
-   "close": 54.14,
+   "close": 53.54,
    "trigger": 58.51,
    "max_buy": 60.27,
-   "vol_x": 1.51,
-   "status": "WATCHING",
+   "vol_x": 1.1,
+   "status": "TRENDING",
    "needs": "close above 58.51 on \u22651.5\u00d7 volume",
-   "note": "54.14 +0.8% on 1.51x, holding after earnings gap; inside new 58.51 top (12.4% over breakout) - needs close >58.51 on >=1.5x"
+   "note": "53.54 -1.1% on 1.10x, inside 58.51 top, 11% over breakout - needs close >58.51 on >=1.5x"
   },
   {
    "ticker": "KSS",
-   "close": 27.14,
+   "close": 26.76,
    "trigger": 28.78,
    "max_buy": 29.64,
-   "vol_x": 0.66,
+   "vol_x": 0.65,
    "status": "WATCHING",
    "needs": "close above 28.78 on \u22651.5\u00d7 volume",
-   "note": "27.14 +2.0% on 0.66x, under 28.78 top, holding above 25.60 breakout"
+   "note": "26.76 -1.4% on 0.65x, under 28.78 top, still 4.5% above 25.60 breakout"
   },
   {
    "ticker": "KYMR",
-   "close": 178.72,
-   "trigger": 180.0,
-   "max_buy": 185.4,
-   "vol_x": 1.32,
+   "close": 172.34,
+   "trigger": 182.26,
+   "max_buy": 187.73,
+   "vol_x": 1.36,
    "status": "TRENDING",
-   "needs": "close above 180.00 on \u22651.5\u00d7 volume",
-   "note": "178.72 +0.3% on 1.32x, 0.7% under 180 top (3rd up close) - needs close >180 on >=1.5x (max buy 185.40)"
+   "needs": "close above 182.26 on \u22651.5\u00d7 volume",
+   "note": "172.34 -3.6% on 1.36x, pulled back from 182.26 top; still 20.6% over breakout - needs close >182.26 on >=1.5x"
   },
   {
    "ticker": "NET",
-   "close": 373.65,
-   "trigger": 338.07,
-   "max_buy": 348.21,
-   "vol_x": 2.76,
+   "close": 384.01,
+   "trigger": 389.0,
+   "max_buy": 400.67,
+   "vol_x": 1.67,
    "status": "WATCHING",
-   "needs": "close above 338.07 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 373.65 +13.2% on 2.76x - 10.5% over 338.07 top, extended"
+   "needs": "close above 389.00 on \u22651.5\u00d7 volume",
+   "note": "384.01 +2.8% on 1.67x, holding 13.6% over breakout; 1.3% under new 389.00 top - extended vs signal"
   },
   {
    "ticker": "NTSK",
-   "close": 37.03,
-   "trigger": 29.3,
-   "max_buy": 30.18,
-   "vol_x": 4.2,
+   "close": 36.91,
+   "trigger": 37.25,
+   "max_buy": 38.37,
+   "vol_x": 1.83,
    "status": "WATCHING",
-   "needs": "close above 29.30 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 37.03 +30.8% on 4.2x - 26% over 29.30 top, extended"
+   "needs": "close above 37.25 on \u22651.5\u00d7 volume",
+   "note": "36.91 -0.3% on 1.83x, holding 26% over breakout; under 37.25 top - extended vs signal"
   },
   {
    "ticker": "PANW",
-   "close": 461.91,
-   "trigger": 411.85,
-   "max_buy": 424.21,
-   "vol_x": 3.01,
+   "close": 466.61,
+   "trigger": 474.29,
+   "max_buy": 488.52,
+   "vol_x": 1.36,
    "status": "WATCHING",
-   "needs": "close above 411.85 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 461.91 +14.2% on 3.01x - 12.2% over 411.85 top, extended"
+   "needs": "close above 474.29 on \u22651.5\u00d7 volume",
+   "note": "466.61 +1.0% on 1.36x, holding 13% over breakout; under 474.29 top"
   },
   {
    "ticker": "SAIC",
-   "close": 169.18,
-   "trigger": 154.6,
-   "max_buy": 159.24,
-   "vol_x": 4.19,
+   "close": 169.67,
+   "trigger": 176.57,
+   "max_buy": 181.87,
+   "vol_x": 3.04,
    "status": "WATCHING",
-   "needs": "close above 154.60 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 169.18 +12.8% on 4.19x - reported earnings today; 9.4% over 154.60 top, extended"
+   "needs": "close above 176.57 on \u22651.5\u00d7 volume",
+   "note": "169.67 +0.3% on 3.04x, post-earnings; under 176.57 top (pipeline: trending up) - needs close >176.57 on >=1.5x (max buy 181.87)"
   },
   {
    "ticker": "SAIL",
-   "close": 27.46,
-   "trigger": 24.41,
-   "max_buy": 25.14,
-   "vol_x": 2.16,
+   "close": 26.27,
+   "trigger": 27.86,
+   "max_buy": 28.7,
+   "vol_x": 1.65,
    "status": "WATCHING",
-   "needs": "close above 24.41 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 27.46 +17.7% on 2.16x - 12.5% over 24.41 top, extended; earnings Dec 8 (blocked)"
+   "needs": "close above 27.86 on \u22651.5\u00d7 volume",
+   "note": "26.27 -4.3% on 1.65x, pulling back; earnings Dec 8 (blocked)"
   },
   {
    "ticker": "TENB",
-   "close": 55.97,
-   "trigger": 50.1,
-   "max_buy": 51.6,
-   "vol_x": 2.29,
+   "close": 56.11,
+   "trigger": 56.79,
+   "max_buy": 58.49,
+   "vol_x": 0.68,
    "status": "WATCHING",
-   "needs": "close above 50.10 on \u22651.5\u00d7 volume",
-   "note": "NEW Dec 3: 55.97 +12.2% on 2.29x - 11.7% over 50.10 top, extended"
+   "needs": "close above 56.79 on \u22651.5\u00d7 volume",
+   "note": "56.11 +0.3% on 0.68x, holding 12% over breakout; under 56.79 top"
   }
  ],
  "excluded": [
