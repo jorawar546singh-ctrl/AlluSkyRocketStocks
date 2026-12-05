@@ -14,17 +14,22 @@ Shape:
    runners:[{ticker,company,signal_date,signal_price,close,gain_pct,chg_5d,chg_20d,
              days_since_signal,days_as_runner,pct_off_52w_high,box_top,box_bottom,
              box_pos,vol_x,setup,state,under_10,new_leader,last_bar,spark}],
-   runner_counts:{total,running,basing,rolling_over,new_leader},
+   runner_counts:{total,running,basing,rolling_over,new_leader,coverage_missing},
    excluded:[...]}
 buy_zone = names that pass every playbook rule on the as_of close. Reddit / YouTube never add to it.
-runners  = every tracked name (latest winners_daily, plus anyone seen in the last ~60 days)
-           with gain since signal >= +10% or a 5-day change >= +10%. FADING and under-$10
-           names stay on the list. A name leaves only when gain since signal drops below +10%
+runners  = every US ticker in data.json (any age) union winners_daily and runners.json,
+           if ANY of its dashboard signals still shows gain since signal >= +10% (or a
+           5-day change >= +10%). The strongest (highest-gain) signal is the primary row;
+           other signal dates are in other_signals / also_signaled. FADING and under-$10
+           names stay. A name leaves only when gain since the primary signal drops below +10%
            (logged to runners_log.json). Not buy signals; buying is the Buy zone.
+           runner_counts.coverage_missing must be 0 (US data.json tickers >= +10% not in runners,
+           after explaining closed/unpriced rows).
 Also writes /workspace/stock-tracker/runners.json (persistent registry) and runners_log.json.
 `leaders` is kept as an alias of `runners` so older readers still work.
 """
-import datetime as dt, json, os, re, sys, zoneinfo
+import datetime as dt, json, os, re, sys, urllib.request, zoneinfo
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 def arg(name, default):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
@@ -71,6 +76,7 @@ winners = load(f"{SRC}/winners_daily.json", {}) or {}
 data_path = DATA or first_file(
     os.path.join(os.path.dirname(os.path.abspath(OUT)), "data.json"),
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json"),
+    os.path.join(os.getcwd(), "data.json"),
     "/home/box/shared/pipeline/repo/data.json",
     f"{SRC}/live_data.json",
 )
@@ -320,6 +326,113 @@ def recover_signal(v, daily, dates, ticker, meta, close):
         except Exception: pass
     return sig_date, sig_px, gain
 
+def signals_by_ticker(data):
+    out = {}
+    for s in us_signals(data):
+        t = s.get("ticker")
+        if t: out.setdefault(t, []).append(s)
+    return out
+
+def gain_from(sig_px, close):
+    if not sig_px or close is None or sig_px <= 0: return None
+    try: return (float(close) / float(sig_px) - 1) * 100
+    except Exception: return None
+
+def strongest_signal(rows, close):
+    """Highest current gain among all dashboard signals for a ticker.
+
+    A stopped-out or expired *trade* still counts: the stock may have kept running,
+    and that original signal is the winner we do not want to skip. The current
+    official close is used when we have one.
+    """
+    scored = []
+    for s in rows or []:
+        g = gain_from(s.get("price"), close)
+        if g is None: g = s.get("gain_pct")
+        scored.append((g if g is not None else -999, s.get("scan_date") or "", s, g))
+    if not scored:
+        return None, None, []
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    _, _, best, gain = scored[0]
+    others = []
+    for _, _, s, g in scored[1:]:
+        others.append(dict(
+            date=s.get("scan_date"),
+            price=r2(s.get("price")),
+            gain_pct=r2(g if g is not None else s.get("gain_pct")),
+            closed=s.get("close_date") or None,
+        ))
+    return best, gain, others
+
+def yahoo_close(ticker, asof):
+    """Last daily close on or before asof, from Yahoo. None if the request fails."""
+    try:
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=15d&interval=1d"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            d = json.load(resp)
+        res = (d.get("chart") or {}).get("result") or []
+        if not res: return None, None
+        res = res[0]
+        q = (res.get("indicators") or {}).get("quote") or [{}]
+        ts, cs = res.get("timestamp") or [], (q[0] or {}).get("close") or []
+        rows = []
+        for tsv, c in zip(ts, cs):
+            if c is None: continue
+            day = dt.datetime.fromtimestamp(tsv, dt.timezone.utc).date().isoformat()
+            rows.append((day, float(c)))
+        if not rows: return None, None
+        if asof:
+            for day, c in reversed(rows):
+                if day <= asof: return c, day
+        return rows[-1][1], rows[-1][0]
+    except Exception:
+        return None, None
+
+def official_close_map(tickers, daily, asof, meta_map):
+    """winners_daily close for asof, else Yahoo, else data.json now_price."""
+    out = {}
+    need = []
+    today = (daily or {}).get(asof) or {}
+    for t in tickers:
+        row = today.get(t) or {}
+        if row.get("close") is not None:
+            out[t] = (float(row["close"]), asof, "winners_daily")
+        else:
+            need.append(t)
+    if need:
+        with ThreadPoolExecutor(max_workers=10) as ex:
+            futs = {ex.submit(yahoo_close, t, asof): t for t in need}
+            for fut in as_completed(futs):
+                t = futs[fut]
+                try:
+                    c, day = fut.result()
+                except Exception:
+                    c, day = None, None
+                if c is not None:
+                    out[t] = (c, day, "yahoo")
+                else:
+                    m = meta_map.get(t) or {}
+                    p = m.get("now_price")
+                    if p is not None:
+                        bar = m.get("last_bar") or asof
+                        if asof and (not bar or bar < asof):
+                            bar = asof  # now_price is the current quote
+                        out[t] = (float(p), bar, "now_price")
+    return out
+
+def also_signaled_text(others):
+    if not others: return None
+    parts = []
+    for o in others:
+        d = o.get("date") or ""
+        try:
+            label = dt.date.fromisoformat(d).strftime("%b %-d")
+        except Exception:
+            label = d
+        if label: parts.append(label)
+    return ", ".join(parts) if parts else None
+
 def build_and_store_runners(daily, data, hist, prefer_as_of=None):
     meta_map = merge_meta(data, hist)
     prev_reg = load(RUNNERS_PATH, {}) or {}
@@ -334,11 +447,12 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
     dates = sorted(daily) if daily else []
     asof = prefer_as_of if prefer_as_of in daily else (dates[-1] if dates else prefer_as_of)
     if not asof:
-        return [], {"total": 0, "running": 0, "basing": 0, "rolling_over": 0, "new_leader": 0}
+        return [], {"total": 0, "running": 0, "basing": 0, "rolling_over": 0, "new_leader": 0, "coverage_missing": 0}
 
     cut = (dt.date.fromisoformat(asof) - dt.timedelta(days=LOOKBACK_DAYS)).isoformat()
     window = [d for d in dates if d >= cut]
-    tickers = set()
+    sig_map = signals_by_ticker(data)
+    tickers = set(sig_map)
     for d in window:
         tickers |= set(daily[d])
     tickers |= set(prev_reg)
@@ -346,28 +460,40 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
     prev_dates = [d for d in dates if d < asof]
     prev_asof = prev_dates[-1] if prev_dates else None
 
+    closes = official_close_map(tickers, daily, asof, meta_map)
+
     kept, removals = [], []
     for t in tickers:
         last_d, v = last_row(daily, window or dates, t)
         v = dict(v or {})
         m = meta_map.get(t) or {}
-        close = v.get("close")
-        last_bar = last_d
-        # now_price is the scanner's latest quote. Do not use meta.price / meta.close:
-        # those are often the original signal-day close and would silently drop a runner.
-        fresh = m.get("now_price")
-        if fresh is not None and last_d != asof:
-            close = fresh
-            bar = m.get("last_bar") or m.get("close_date")
-            if bar and bar >= (last_d or ""):
-                last_bar = bar
-        elif close is None and fresh is not None:
-            close = fresh
+        rows = sig_map.get(t) or []
+        # Official close: winners_daily, else Yahoo, else now_price.
+        oc = closes.get(t)
+        close, last_bar, close_src = (oc[0], oc[1], oc[2]) if oc else (v.get("close"), last_d, None)
+        if close is None and m.get("now_price") is not None:
+            close, last_bar, close_src = m["now_price"], last_d or asof, "now_price"
+        if last_bar is None:
+            last_bar = last_d or asof
 
-        sig_date, sig_px, gain = recover_signal(v, daily, dates, t, m, v.get("close") if last_d else close)
+        best, gain, other_sigs = strongest_signal(rows, close)
+        if best:
+            sig_date, sig_px = best.get("scan_date"), r2(best.get("price"))
+            if gain is None and sig_px and close is not None:
+                gain = gain_from(sig_px, close)
+            # fill gaps from winners_daily if this ticker has no data.json signal
+            if not sig_date or sig_px is None:
+                d2, p2, g2 = recover_signal(v, daily, dates, t, m, close)
+                sig_date = sig_date or d2
+                sig_px = sig_px if sig_px is not None else p2
+                if gain is None: gain = g2
+        else:
+            sig_date, sig_px, gain = recover_signal(v, daily, dates, t, m, close)
+            other_sigs = []
         if sig_px and close is not None:
             try: gain = (close / sig_px - 1) * 100
             except Exception: pass
+        also = also_signaled_text(other_sigs)
 
         # 5d/20d from the last daily bar we have (not a mixed scanner close)
         chg5 = chg_n(daily, dates, t, last_d, 5) if last_d else None
@@ -379,24 +505,20 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
                 except Exception: pass
 
         prev_v = ((daily.get(prev_asof) or {}).get(t) if prev_asof else None) or {}
-        prev_gain = prev_v.get("gain_pct")
-        if prev_gain is None and t in prev_reg:
+        prev_close = (prev_v or {}).get("close")
+        # Compare today's gain to yesterday's gain from the SAME primary signal price.
+        prev_gain = gain_from(sig_px, prev_close) if (sig_px and prev_close) else None
+        if prev_gain is None and t in prev_reg and (prev_reg[t] or {}).get("signal_date") == sig_date:
             prev_gain = (prev_reg[t] or {}).get("current_gain")
         prev_chg5 = chg_n(daily, dates, t, prev_asof, 5) if prev_asof and t in (daily.get(prev_asof) or {}) else None
         new = False
-        if gain is not None and gain >= 25 and (prev_gain is None or prev_gain < 25):
-            # only "new" if the cross is today, not a first-ever backfill from months ago
-            if last_d == asof or (prev_gain is not None and prev_gain < 25):
-                new = True
-        if chg5 is not None and chg5 >= 10 and (prev_chg5 is None or prev_chg5 < 10):
-            if last_d == asof or (prev_chg5 is not None):
-                new = True
-        # first registry build: a name whose first_qualified_date is before today is not new
+        if gain is not None and gain >= 25 and prev_gain is not None and prev_gain < 25:
+            new = True
+        if chg5 is not None and chg5 >= 10 and (prev_chg5 is None or prev_chg5 < 10) and last_d == asof:
+            new = True
         first_hist = first_qualified_date(daily, dates, t)
-        if new and first_hist and first_hist < asof and t not in prev_reg and prev_gain is None and not (prev_chg5 is not None):
-            # crossed the +25 / +10 5d bar on a prior daily session; don't flag on the first export
-            if not (gain is not None and prev_gain is not None):
-                new = False
+        if first_hist is None and sig_date and gain is not None and gain >= 10:
+            first_hist = sig_date
 
         # Qualify / stay / leave
         in_reg = t in prev_reg
@@ -418,8 +540,9 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
             # no current gain we can trust — keep rather than drop silently
             gain = (prev_reg[t] or {}).get("current_gain")
 
-        top, bot = v.get("box_top"), v.get("box_bottom")
-        pos = box_pos_of(close, top, bot, v.get("box_pos"))
+        top = v.get("box_top") if v.get("box_top") is not None else (m.get("box_top_now") or m.get("box_top"))
+        bot = v.get("box_bottom") if v.get("box_bottom") is not None else (m.get("box_bottom_now") or m.get("box_bottom"))
+        pos = box_pos_of(close, top, bot, v.get("box_pos") or m.get("box_pos"))
         vol = v.get("vol_x50") if v.get("vol_x50") is not None else v.get("vol_x")
         off = None
         high = m.get("high_52w")
@@ -429,12 +552,18 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
             off = r2(m.get("dist_52w_high"))
         state = runner_state(close, v, m, pos, off)
         spark = spark_closes(daily, dates, t, last_d or asof, extra=m.get("spark"))
-        age = v.get("age")
-        if age is None and sig_date and asof:
+        # Age is from the primary (strongest) signal, not winners_daily's youngest row.
+        age = None
+        if sig_date and asof:
             try: age = (dt.date.fromisoformat(asof) - dt.date.fromisoformat(sig_date)).days
-            except Exception: age = None
+            except Exception: age = v.get("age")
+        else:
+            age = v.get("age")
 
-        first = (prev_reg.get(t) or {}).get("first_date") or first_hist or last_d or asof
+        first = (prev_reg.get(t) or {}).get("first_date") or first_hist or sig_date or last_d or asof
+        # If we just uncovered an earlier, still-winning dashboard signal, date the runner from that.
+        if sig_date and (not first or sig_date < first) and gain is not None and gain >= 10:
+            first = sig_date
         try:
             days_as = (dt.date.fromisoformat(asof) - dt.date.fromisoformat(first)).days + 1
         except Exception:
@@ -465,6 +594,8 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
             new_leader=bool(new),
             last_bar=last_bar,
             spark=spark if len(spark) >= 2 else None,
+            other_signals=other_sigs or None,
+            also_signaled=also,
         ))
 
     kept.sort(key=lambda r: (STATE_ORDER.get(r.get("state"), 9),
@@ -477,7 +608,7 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
         old = prev_reg.get(t) or {}
         new_reg[t] = dict(
             ticker=t,
-            first_date=old.get("first_date") or first_qualified_date(daily, dates, t) or r.get("last_bar") or asof,
+            first_date=min(x for x in [old.get("first_date"), r.get("signal_date"), first_qualified_date(daily, dates, t), r.get("last_bar"), asof] if x),
             peak_gain=r2(r.get("gain_pct") if old.get("peak_gain") is None else max(float(old["peak_gain"]), float(r["gain_pct"] or old["peak_gain"] or 0))),
             current_gain=r.get("gain_pct"),
             last_state=r.get("state"),
@@ -504,10 +635,46 @@ def build_and_store_runners(daily, data, hist, prefer_as_of=None):
             print(f"warning: could not write {RUNNERS_LOG}: {e}")
 
     counts = dict(total=len(kept), running=0, basing=0, rolling_over=0,
-                  new_leader=sum(1 for r in kept if r.get("new_leader")))
+                  new_leader=sum(1 for r in kept if r.get("new_leader")),
+                  coverage_missing=0)
     for r in kept:
         k = {"running": "running", "basing": "basing", "rolling over": "rolling_over"}.get(r.get("state"))
         if k: counts[k] += 1
+
+    # Self-check: every US data.json ticker with any signal ≥ +10% must be in runners,
+    # or be explained (no current price, or official close puts the gain under +10%).
+    kept_set = {r["ticker"] for r in kept}
+    missing = []
+    explained = []
+    for t, rows in sig_map.items():
+        oc = closes.get(t)
+        close_t = oc[0] if oc else ((meta_map.get(t) or {}).get("now_price"))
+        best, g, _ = strongest_signal(rows, close_t)
+        data_g = max((s.get("gain_pct") or -999) for s in rows) if rows else -999
+        if data_g < 10 and (g is None or g < 10):
+            continue
+        if t in kept_set:
+            continue
+        # data.json says ≥ +10%, but this ticker is not a runner
+        if close_t is None:
+            explained.append((t, data_g, "no current price"))
+            continue
+        if g is not None and g < 10:
+            explained.append((t, data_g, f"official close puts gain at {r2(g)}% (below +10%)"))
+            continue
+        missing.append((t, r2(g if g is not None else data_g), (best or {}).get("scan_date"),
+                        (best or {}).get("close_date")))
+    counts["coverage_missing"] = len(missing)
+    if explained:
+        print("coverage explained (not in runners):")
+        for t, g, why in explained:
+            print(f"  {t}  data.json {r2(g)}%  {why}")
+    if missing:
+        print("WARNING coverage_missing=" + str(len(missing)) + " (must be 0):")
+        for t, g, sd, cd in missing:
+            print(f"  {t}  {g}%  signal {sd}  closed {cd}")
+    else:
+        print(f"coverage_missing=0  (data.json US tickers with a signal ≥ +10% are all in runners; explained={len(explained)})")
     return kept, counts, removals
 
 runners, runner_counts, runner_removals = build_and_store_runners(winners, data, hist, as_of)
@@ -522,4 +689,5 @@ with open(OUT, "w") as f: json.dump(out, f, indent=1)
 print(f"tracker.json: as_of={as_of} holdings={len(holdings)} buy_zone={len(buy)} watch={len(watch)} "
       f"runners={runner_counts.get('total', 0)} running={runner_counts.get('running', 0)} "
       f"basing={runner_counts.get('basing', 0)} rolling_over={runner_counts.get('rolling_over', 0)} "
-      f"new_leader={runner_counts.get('new_leader', 0)} removed={len(runner_removals)} excluded={len(excluded)}")
+      f"new_leader={runner_counts.get('new_leader', 0)} removed={len(runner_removals)} excluded={len(excluded)} "
+      f"coverage_missing={runner_counts.get('coverage_missing')}")

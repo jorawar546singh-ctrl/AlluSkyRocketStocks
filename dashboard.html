@@ -488,6 +488,7 @@
   .lspark path{fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
   .lspark path.down{stroke:#8a8a86}
   .lt .ln{color:var(--sec);font-size:12px;line-height:1.35;font-family:var(--grot);text-align:left}
+  .lt .ln small{display:block;font-size:11px;opacity:.85;margin-top:1px}
   .lt tbody td{text-align:right;cursor:default}
   .lt tbody td.lk,.lt tbody td.ln{text-align:left}
   .lt tbody td.ls{text-align:center}
@@ -2251,7 +2252,7 @@ function renderRunners(){
         <td class="l5 ${r.chg_5d==null?'':(r.chg_5d>=0?'up':'down')}">${pct(r.chg_5d)}</td>
         <td class="ld">${ppEsc(String(days))}</td>
         <td class="ls">${leadSpark(r.spark)}</td>
-        <td class="ln">${ppEsc(r.setup||'')}${stale}</td>
+        <td class="ln">${ppEsc(r.setup||'')}${stale}${r.also_signaled?' <small>also signaled '+ppEsc(r.also_signaled)+'</small>':''}</td>
       </tr>`;
     }).join('');
   });
