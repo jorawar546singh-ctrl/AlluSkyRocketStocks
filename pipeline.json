@@ -1,103 +1,121 @@
 {
-  "generated_at": "2026-12-04T17:11:33-07:00",
-  "source_scrape_at": "2026-12-04T14:35:48-07:00",
-  "qualifiers": [],
+  "generated_at": "2026-12-07T17:25:55-07:00",
+  "source_scrape_at": "2026-12-07T14:34:24-07:00",
+  "qualifiers": [
+    {
+      "ticker": "BAH",
+      "name": "Booz Allen Hamilton Holding Corp",
+      "close": 105.71,
+      "max_buy": 106.16,
+      "stop": 95.14,
+      "lock": 116.28,
+      "box_top": 103.07,
+      "volume_ratio": 2.78,
+      "catalyst": "No company-specific announcement today. Q2 FY27 (Oct 23) beat: adj EPS $1.76 vs $1.48 est, FY27 adj EPS guide raised to $6.50-6.70, backlog $40.9B, book-to-bill 1.5x; $413M GSA Alliant Air Force training task order reported Dec 7. The Dec 3-7 run (+20% in 3 sessions, 88.07 to 105.71 on 3.8M/4.3M/5.4M shares) follows peer SAIC results/raised guide, federal-tech and cyber optimism, and positive EPS-estimate revisions (Zacks). Zacks Rank #3 (Hold). Sector-sympathy move on a stock already extended; max buy 106.16 is only 0.4% above the close. Also an AlluSkyRocketStocks scanner signal (Dec 5, WATCHING).",
+      "earnings_date": "none upcoming; last reported 2026-10-23 (next report ~late Jan/early Feb, unconfirmed)",
+      "reddit": {
+        "sentiment": "none",
+        "note": "Info only; not a buy rule. 0 posts in the five target subreddits in the last ~2 days"
+      },
+      "source": "pipeline"
+    }
+  ],
   "trending": [
     {
-      "ticker": "ATRC",
-      "name": "Atricure Inc",
-      "price": 66.02,
-      "pct_change": 23.89,
-      "volume": 2305967,
+      "ticker": "MOD",
+      "name": "Modexus Solutions Inc",
+      "price": 189.06,
+      "pct_change": 32.59,
+      "volume": 9539761,
       "source": "Finviz screen",
-      "status_note": "extended 13.1% over box top 58.37 (max buy 60.12, 2.82x vol); wait for a new box; 2% off 52-wk high; $3.4B | close 66.02 | Reddit (info only): bearish"
+      "status_note": "extended 25.4% over box top (+32.6% on 4.52x vol, gap); wait for a new box. | extended 25.4% over box top 150.72 (max buy 155.24, 4.52x vol); wait for a new box; 42% off 52-wk high; $10.1B | close 189.06"
     },
     {
-      "ticker": "S",
-      "name": "SentinelOne Inc",
-      "price": 31.89,
-      "pct_change": 19.98,
-      "volume": 41783705,
+      "ticker": "RBLX",
+      "name": "Roblox Corp",
+      "price": 64.5,
+      "pct_change": 7.97,
+      "volume": 22229234,
       "source": "Finviz screen",
-      "status_note": "extended 15.3% over box top 27.66 (max buy 28.49, 3.76x vol); wait for a new box; 1% off 52-wk high; $11.1B | close 31.89 | Reddit (info only): bullish"
+      "status_note": "uptrend but extended 7.7% over box top 59.91 (+8% today on 2.21x vol); wait for a new box. No news checked. | extended 7.7% over box top 59.91 (max buy 61.71, 2.21x vol); wait for a new box; 36% off 52-wk high; $46.2B | close 64.5"
     },
     {
-      "ticker": "FTNT",
-      "name": "Fortinet Inc",
-      "price": 178.25,
-      "pct_change": 8.31,
-      "volume": 9493096,
+      "ticker": "AD",
+      "name": "Array Digital Infrastructure Inc",
+      "price": 34.14,
+      "pct_change": 6.85,
+      "volume": 828818,
       "source": "Finviz screen",
-      "status_note": "extended 4.7% over box top 170.31 (max buy 175.42, 1.88x vol); wait for a new box; 10% off 52-wk high; $131.0B | close 178.25 | Reddit (info only): mixed"
+      "status_note": "extended 6.0% over box top 32.20 (+6.9%, 2.63x vol) but still below falling 50- and 200-day averages (downtrend); skip. | extended 6.0% over box top 32.20 (max buy 33.17, 2.63x vol); wait for a new box; 44% off 52-wk high; $3.0B | close 34.14"
+    },
+    {
+      "ticker": "QBTS",
+      "name": "D-Wave Quantum Inc",
+      "price": 9.86,
+      "pct_change": 3.68,
+      "volume": 27514230,
+      "source": "Finviz screen",
+      "status_note": "under $10 (close 9.86); playbook skips it | close 9.86"
     },
     {
       "ticker": "BAH",
       "name": "Booz Allen Hamilton Holding Corp",
-      "price": 102.49,
-      "pct_change": 4.52,
-      "volume": 4277782,
+      "price": 105.71,
+      "pct_change": 3.14,
+      "volume": 5449796,
       "source": "Finviz screen",
-      "status_note": "extended 3.4% over box top 99.12 (max buy 102.09, 2.25x vol); wait for a new box; 6% off 52-wk high; $12.2B | close 102.49 | Reddit (info only): bearish"
+      "status_note": "passed all filters -- see Pipeline picks"
+    },
+    {
+      "ticker": "S",
+      "name": "SentinelOne Inc",
+      "price": 32.22,
+      "pct_change": 1.03,
+      "volume": 32475662,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: uptrend (above rising 50-day and 200-day); needs close above 32.30 (Dec 4 high) on >=1.5x vol; max buy 33.27. Up 20% on Dec 4 (SentinelOne, 42M shares), held the gain Dec 7 on 2.74x vol. | 0.2% under 14-day box top 32.30 (2.74x vol); needs close above 32.30 on >=1.5x vol (max buy 33.27); 4% off 52-wk high; $11.2B | close 32.22 | AlluSkyRocketStocks scanner signal"
+    },
+    {
+      "ticker": "IONQ",
+      "name": "IonQ Inc",
+      "price": 31.21,
+      "pct_change": 0.71,
+      "volume": 47202135,
+      "source": "Finviz screen",
+      "status_note": "13.8% under 14-day box top 36.22 (1.85x vol); needs close above 36.22 on >=1.5x vol (max buy 37.31); downtrend (below falling 50-day avg); 58% off 52-wk high; $13.5B | close 31.21"
+    },
+    {
+      "ticker": "FFIV",
+      "name": "F5 Inc",
+      "price": 395.88,
+      "pct_change": -0.01,
+      "volume": 2044529,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: bounced after +18% Dec 3 (cyber rally on AI-encryption / post-quantum push); above 200-day but the 50-day is still falling, so uptrend not clean; needs close above 399.48 on >=1.5x vol (max buy 411.46). Dec 7 reached 429 intraday then closed flat 395.88 on 2.25x vol (reversal bar). | 0.9% under 14-day box top 399.48 (2.25x vol); needs close above 399.48 on >=1.5x vol (max buy 411.46); 18% off 52-wk high; $22.5B | close 395.88 | AlluSkyRocketStocks scanner signal"
     },
     {
       "ticker": "SAIC",
       "name": "Science Applications International Corp",
-      "price": 169.67,
-      "pct_change": 0.29,
-      "volume": 1347073,
+      "price": 167.0,
+      "pct_change": -1.57,
+      "volume": 701638,
       "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: 3.9% under 14-day box top 176.57 (3.04x vol); needs close above 176.57 on >=1.5x vol (max buy 181.87); 4% off 52-wk high; $7.1B | close 169.67 | Reddit (info only): bullish"
+      "status_note": "TRENDING UP, not yet buyable: uptrend; needs close above 176.57 on >=1.5x vol (max buy 181.87); 1.52x vol, down 1.6% today after the Dec 3 results gap (+12.8%). | 5.4% under 14-day box top 176.57 (1.52x vol); needs close above 176.57 on >=1.5x vol (max buy 181.87); 5% off 52-wk high; $7.0B | close 167.0 | AlluSkyRocketStocks scanner signal"
     },
     {
-      "ticker": "LIND",
-      "name": "Lindblad Expeditions Holdings Inc",
-      "price": 40.43,
-      "pct_change": 0.05,
-      "volume": 2542882,
+      "ticker": "VSTS",
+      "name": "Vestis Corp",
+      "price": 16.16,
+      "pct_change": -2.24,
+      "volume": 2207021,
       "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: 0.8% under 14-day box top 40.75 (1.83x vol); needs close above 40.75 on >=1.5x vol (max buy 41.97); 1% off 52-wk high; $2.6B | close 40.43 | Reddit (info only): mixed"
-    },
-    {
-      "ticker": "LCFYW",
-      "name": "Locafy Limited",
-      "price": 11.91,
-      "pct_change": 53.68,
-      "volume": null,
-      "source": "Nasdaq top gainers",
-      "status_note": "no price data -- check manually | close None"
-    },
-    {
-      "ticker": "GSIW",
-      "name": "Garden Stage Limited",
-      "price": 14.28,
-      "pct_change": 52.56,
-      "volume": null,
-      "source": "Nasdaq top gainers",
-      "status_note": "under $300M market cap ($160M) | close 14.43"
-    },
-    {
-      "ticker": "ANT",
-      "name": "Anthropic, PBC Class A Common Stock",
-      "price": 126.0,
-      "pct_change": 4.1,
-      "volume": 179752680,
-      "source": "Nasdaq most active (shares), Nasdaq most active ($)",
-      "status_note": "no price data -- check manually | close None"
-    },
-    {
-      "ticker": "SNDK",
-      "name": "Sandisk Corporation Common Stock",
-      "price": 102.5,
-      "pct_change": 1.36,
-      "volume": 151851864,
-      "source": "Nasdaq most active (shares), Nasdaq most active ($)",
-      "status_note": "12.8% under 14-day box top 117.44 (1.68x vol); needs close above 117.44 on >=1.5x vol (max buy 120.96); downtrend (below falling 50-day avg); 65% off 52-wk high; $116.6B | close 102.46 | Reddit (info only): bullish"
+      "status_note": "TRENDING UP, not yet buyable: uptrend (above rising 50/200-day); needs close above 16.84 on >=1.5x vol (max buy 17.35); 1.63x vol today but close fell 2.2%; Baird upgrade Dec 1 on turnaround. | 4.0% under 14-day box top 16.84 (1.63x vol); needs close above 16.84 on >=1.5x vol (max buy 17.35); 4% off 52-wk high; $2.1B | close 16.16"
     }
   ],
   "holding_notes": [
     {
-      "ticker": "DEO",
-      "note": "Position closed today (see holdings.json closed, exit 2026-12-04); no open holdings. DEO close 105.04, 0.72x vol (info only)."
+      "ticker": "(none)",
+      "note": "No open holdings (holdings.json empty; DEO closed Dec 4). Nothing in Reddit, ZipTrader or news to act on for positions."
     }
   ],
   "youtube": {
@@ -105,8 +123,8 @@
       "handle": "@ZipTrader",
       "url": "https://www.youtube.com/@ziptrader"
     },
-    "checked_at": "2026-12-04T16:36:55-07:00",
-    "asof_close": "2026-12-04",
+    "checked_at": "2026-12-07T16:35:45-07:00",
+    "asof_close": "2026-12-07",
     "videos": [
       {
         "video_id": "WNZ4aADk2ko",
@@ -145,13 +163,13 @@
         "video_title": "ALL SPACEX HOLDERS, GET READY!",
         "video_url": "https://www.youtube.com/watch?v=WNZ4aADk2ko",
         "status": "watch",
-        "note": "10.4% under 14-day box top 147.29 (0.71x vol); needs close above 147.29 on >=1.5x vol (max buy 151.71); downtrend (below falling 50-day avg); 42% off 52-wk high; $1.79T",
+        "note": "13.0% under 14-day box top 147.29 (0.85x vol); needs close above 147.29 on >=1.5x vol (max buy 151.71); downtrend (below falling 50-day avg); 43% off 52-wk high; $1.74T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 147.29,
-        "volume_ratio": 0.71,
-        "close": 132.01,
+        "volume_ratio": 0.85,
+        "close": 128.2,
         "earnings_date": null
       },
       {
@@ -165,13 +183,13 @@
         "video_title": "ALL SPACEX HOLDERS, GET READY!",
         "video_url": "https://www.youtube.com/watch?v=WNZ4aADk2ko",
         "status": "watch",
-        "note": "8.0% under 14-day box top 234.15 (0.88x vol); needs close above 234.15 on >=1.5x vol (max buy 241.17); downtrend (below falling 50-day avg); 39% off 52-wk high; $63.7B",
+        "note": "16.6% under 14-day box top 234.15 (0.86x vol); needs close above 234.15 on >=1.5x vol (max buy 241.17); downtrend (below falling 50-day avg); 44% off 52-wk high; $57.7B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 234.15,
-        "volume_ratio": 0.88,
-        "close": 215.51,
+        "volume_ratio": 0.86,
+        "close": 195.27,
         "earnings_date": null
       },
       {
@@ -185,13 +203,13 @@
         "video_title": "ALL SPACEX HOLDERS, GET READY!",
         "video_url": "https://www.youtube.com/watch?v=WNZ4aADk2ko",
         "status": "watch",
-        "note": "19.1% under 14-day box top 171.50 (1.56x vol); needs close above 171.50 on >=1.5x vol (max buy 176.65); downtrend (below falling 50-day avg); 43% off 52-wk high; $3.35T",
+        "note": "23.7% under 14-day box top 171.50 (1.49x vol); needs close above 171.50 on >=1.5x vol (max buy 176.65); downtrend (below falling 50-day avg); 46% off 52-wk high; $3.15T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 171.5,
-        "volume_ratio": 1.56,
-        "close": 138.81,
+        "volume_ratio": 1.49,
+        "close": 130.87,
         "earnings_date": null
       },
       {
@@ -205,13 +223,13 @@
         "video_title": "ALL SPACEX HOLDERS, GET READY!",
         "video_url": "https://www.youtube.com/watch?v=WNZ4aADk2ko",
         "status": "watch",
-        "note": "4.6% under 14-day box top 430.50 (0.84x vol); needs close above 430.50 on >=1.5x vol (max buy 443.42); 18% off 52-wk high; $1.62T",
+        "note": "14.5% under 14-day box top 430.50 (2.02x vol); needs close above 430.50 on >=1.5x vol (max buy 443.42); 26% off 52-wk high; $1.46T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 430.5,
-        "volume_ratio": 0.84,
-        "close": 410.65,
+        "volume_ratio": 2.02,
+        "close": 368.12,
         "earnings_date": null
       },
       {
@@ -225,13 +243,13 @@
         "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
         "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
         "status": "watch",
-        "note": "10.7% under 14-day box top 263.96 (0.95x vol); needs close above 263.96 on >=1.5x vol (max buy 271.88); downtrend (below falling 50-day avg); 52% off 52-wk high; $36.8B",
+        "note": "14.9% under 14-day box top 260.50 (0.89x vol); needs close above 260.50 on >=1.5x vol (max buy 268.31); downtrend (below falling 50-day avg); 54% off 52-wk high; $34.6B",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 263.96,
-        "volume_ratio": 0.95,
-        "close": 235.6,
+        "box_top": 260.5,
+        "volume_ratio": 0.89,
+        "close": 221.81,
         "earnings_date": null
       },
       {
@@ -245,13 +263,13 @@
         "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
         "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
         "status": "watch",
-        "note": "8.8% under 14-day box top 43.08 (0.74x vol); needs close above 43.08 on >=1.5x vol (max buy 44.37); 47% off 52-wk high; $23.8B",
+        "note": "14.2% under 14-day box top 43.08 (0.95x vol); needs close above 43.08 on >=1.5x vol (max buy 44.37); downtrend (below falling 50-day avg); 50% off 52-wk high; $4.8B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 43.08,
-        "volume_ratio": 0.74,
-        "close": 39.3,
+        "volume_ratio": 0.95,
+        "close": 36.95,
         "earnings_date": null
       },
       {
@@ -265,13 +283,13 @@
         "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
         "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
         "status": "watch",
-        "note": "6.1% under 14-day box top 448.85 (0.65x vol); needs close above 448.85 on >=1.5x vol (max buy 462.32); 30% off 52-wk high; $146.2B",
+        "note": "6.0% under 14-day box top 446.20 (0.66x vol); needs close above 446.20 on >=1.5x vol (max buy 459.59); 31% off 52-wk high; $145.4B",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 448.85,
-        "volume_ratio": 0.65,
-        "close": 421.63,
+        "box_top": 446.2,
+        "volume_ratio": 0.66,
+        "close": 419.33,
         "earnings_date": null
       },
       {
@@ -285,13 +303,13 @@
         "video_title": "If You Missed Palantir Or Nvidia, THIS IS BIGGER!",
         "video_url": "https://www.youtube.com/watch?v=yGkhPQ53Ajs",
         "status": "watch",
-        "note": "6.4% under 14-day box top 304.97 (0.82x vol); needs close above 304.97 on >=1.5x vol (max buy 314.12); downtrend (below falling 50-day avg); 30% off 52-wk high; $3.47T",
+        "note": "4.6% under 14-day box top 301.68 (0.70x vol); needs close above 301.68 on >=1.5x vol (max buy 310.73); downtrend (below falling 50-day avg); 30% off 52-wk high; $3.52T",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 304.97,
-        "volume_ratio": 0.82,
-        "close": 285.39,
+        "box_top": 301.68,
+        "volume_ratio": 0.7,
+        "close": 287.75,
         "earnings_date": null
       },
       {
