@@ -11,8 +11,8 @@
       "lock": 116.28,
       "box_top": 103.07,
       "volume_ratio": 2.78,
-      "catalyst": "No company-specific announcement today. Q2 FY27 (Oct 23) beat: adj EPS $1.76 vs $1.48 est, FY27 adj EPS guide raised to $6.50-6.70, backlog $40.9B, book-to-bill 1.5x; $413M GSA Alliant Air Force training task order reported Dec 7. The Dec 3-7 run (+20% in 3 sessions, 88.07 to 105.71 on 3.8M/4.3M/5.4M shares) follows peer SAIC results/raised guide, federal-tech and cyber optimism, and positive EPS-estimate revisions (Zacks). Zacks Rank #3 (Hold). Sector-sympathy move on a stock already extended; max buy 106.16 is only 0.4% above the close. Also an AlluSkyRocketStocks scanner signal (Dec 5, WATCHING).",
-      "earnings_date": "none upcoming; last reported 2026-10-23 (next report ~late Jan/early Feb, unconfirmed)",
+      "catalyst": "No company-specific announcement found for Dec 7. The Dec 3-7 run (+20% in 3 sessions, 88.07 to 105.71, volume 3.8M/4.3M/5.4M) is tied to Q2 FY27 (Oct 23) results: adj EPS $1.76 vs $1.48 est, FY27 adj EPS guide raised to $6.50-6.70, backlog $40.9B, book-to-bill 1.5x; optimism on federal tech spending after peer SAIC's strong results and raised guide, cyber demand, and positive EPS-estimate revisions (Zacks, Rank #3 Hold). Max buy 106.16 is only 0.4% above the close. Also an AlluSkyRocketStocks scanner signal (Dec 4 close, WATCHING).",
+      "earnings_date": "none upcoming; last reported 2026-10-23",
       "reddit": {
         "sentiment": "none",
         "note": "Info only; not a buy rule. 0 posts in the five target subreddits in the last ~2 days"
@@ -37,7 +37,7 @@
       "pct_change": 7.97,
       "volume": 22229234,
       "source": "Finviz screen",
-      "status_note": "uptrend but extended 7.7% over box top 59.91 (+8% today on 2.21x vol); wait for a new box. No news checked. | extended 7.7% over box top 59.91 (max buy 61.71, 2.21x vol); wait for a new box; 36% off 52-wk high; $46.2B | close 64.5"
+      "status_note": "uptrend but extended 7.7% over box top 59.91 (+8% today on 2.21x vol); wait for a new box. | extended 7.7% over box top 59.91 (max buy 61.71, 2.21x vol); wait for a new box; 36% off 52-wk high; $46.2B | close 64.5"
     },
     {
       "ticker": "AD",
@@ -109,7 +109,7 @@
       "pct_change": -2.24,
       "volume": 2207021,
       "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: uptrend (above rising 50/200-day); needs close above 16.84 on >=1.5x vol (max buy 17.35); 1.63x vol today but close fell 2.2%; Baird upgrade Dec 1 on turnaround. | 4.0% under 14-day box top 16.84 (1.63x vol); needs close above 16.84 on >=1.5x vol (max buy 17.35); 4% off 52-wk high; $2.1B | close 16.16"
+      "status_note": "TRENDING UP, not yet buyable: uptrend (above rising 50/200-day); needs close above 16.84 on >=1.5x vol (max buy 17.35); 1.63x vol today but close fell 2.2%; Baird upgrade Dec 1 on turnaround. | 4.0% under 14-day box top 16.84 (1.63x vol); needs close above 16.84 on >=1.5x vol (max buy 17.35); 4% off 52-wk high; $2.1B | close 16.16 | only this pipeline (not a scanner signal)"
     }
   ],
   "holding_notes": [
