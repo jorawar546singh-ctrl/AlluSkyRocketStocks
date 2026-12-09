@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T17:54:55-07:00",
+ "generated_at": "2026-12-08T17:55:36-07:00",
  "as_of": "2026-12-08",
  "account": {
   "cash_usd": 25.58
@@ -121,16 +121,6 @@
  ],
  "watch": [
   {
-   "ticker": "ALKS",
-   "close": 50.44,
-   "trigger": 54.62,
-   "max_buy": 56.26,
-   "vol_x": 0.81,
-   "status": "WATCHING",
-   "needs": "close above 54.62 on \u22651.5\u00d7 volume",
-   "note": "50.44 -3.7% on 0.81x; under 54.62 top, 4.4% over breakout; ~10 trading days without setting up - DROPPED"
-  },
-  {
    "ticker": "ATEN",
    "close": 40.22,
    "trigger": 38.3,
@@ -209,16 +199,6 @@
    "status": "WATCHING",
    "needs": "close above 44.29 on \u22651.5\u00d7 volume",
    "note": "NEW: 43.37 +2.9% on 0.96x; 2.1% under 44.29 top, 1.2% over breakout - needs close >44.29 on >=1.5x"
-  },
-  {
-   "ticker": "KYMR",
-   "close": 164.24,
-   "trigger": 182.26,
-   "max_buy": 187.73,
-   "vol_x": 0.69,
-   "status": "TRENDING",
-   "needs": "close above 182.26 on \u22651.5\u00d7 volume",
-   "note": "164.24 -0.6% on 0.69x; still 14.9% over breakout but under 182.26 top; ~10 trading days without setting up - DROPPED from new-signal watch (still tracked as a runner)"
   },
   {
    "ticker": "MMSI",
