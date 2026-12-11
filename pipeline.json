@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-09T17:18:04-07:00",
-  "source_scrape_at": "2026-12-09T14:30:09-07:00",
+  "generated_at": "2026-12-10T17:15:45-07:00",
+  "source_scrape_at": "2026-12-10T14:34:06-07:00",
   "qualifiers": [
     {
-      "ticker": "OC",
-      "name": "Owens Corning",
-      "close": 136.99,
-      "max_buy": 138.03,
-      "stop": 123.29,
-      "lock": 150.69,
-      "box_top": 134.01,
-      "volume_ratio": 2.41,
-      "catalyst": "Dec 9 +4.4% to 136.99 on 2.41x vol (this run's bar; Dec 8 had already popped ~8-9%). Activist Ancora disclosed a stake at the Bloomberg Activism Forum on Dec 8 and is pushing for a strategic review: spin/focus on roofing or a sale of the whole company. This is an activist push, not an announced or agreed deal (not a buyout), so it passes the buyout rule, but the move is headline-driven and can reverse if the board rejects it. Last earnings Nov 4. Not among scanner signals (only this pipeline).",
+      "ticker": "VAC",
+      "name": "Marriott Vacations Worldwide Corp",
+      "close": 125.32,
+      "max_buy": 125.66,
+      "stop": 112.79,
+      "lock": 137.85,
+      "box_top": 122.0,
+      "volume_ratio": 2.82,
+      "catalyst": "Dec 10 +3.9% to 125.32, 2.7% over box top 122.00 on 2.82x vol. Follows Dec 9 Investor Day (+9.4%): raised 2026 adj. EPS guide to $9.05-$9.45 (from $8.65-$9.15, above $8.87 consensus), 2027 adj. EPS guide $10.30-$10.90 vs $9.68 consensus, 2029 targets, plus an increased quarterly dividend announced Dec 10; Stifel reiterated Buy. Last earnings Nov 4, none within 5 trading days. Two-day run (~+13%), so entry is near the 3% cap (max buy 125.66, only 0.3% above the close). 4.6% under 52-wk high 131.34; mkt cap $4.3B. Not among scanner signals (only this pipeline).",
       "earnings_date": "none upcoming (last reported 2026-11-04)",
       "reddit": {
         "sentiment": "none",
@@ -22,100 +22,100 @@
   ],
   "trending": [
     {
-      "ticker": "MBX",
-      "name": "MBX Biosciences Inc",
-      "price": 80.38,
-      "pct_change": 64.07,
-      "volume": 7744980,
-      "source": "Finviz screen, Nasdaq top gainers",
-      "status_note": "uptrend but EXTENDED 22.9% over box top 65.38 (+64.1% on 14.0x vol, positive Phase 1 data for a once-monthly obesity drug). Wait for a new box; biotech binary-event risk. | close 80.38 | only this pipeline (not a scanner signal)"
-    },
-    {
-      "ticker": "AVAV",
-      "name": "AeroVironment Inc",
-      "price": 140.05,
-      "pct_change": 33.84,
-      "volume": 8620357,
-      "source": "Finviz screen",
-      "status_note": "not uptrend-confirmed (below falling 50-day) and EXTENDED 26.0% over box top 111.18 (+33.8% on 6.2x vol; raised FY2027 outlook with large revenue visibility). Wait for a new box. | close 140.05 | only this pipeline (not a scanner signal)"
-    },
-    {
-      "ticker": "CHWY",
-      "name": "Chewy Inc",
-      "price": 26.38,
-      "pct_change": 28.25,
-      "volume": 48727478,
-      "source": "Finviz screen",
-      "status_note": "uptrend but EXTENDED 25.8% over box top 20.97 (+28.2% on 6.60x vol, best day ever: autoship sales ~85% of total, strong results/outlook). Wait for a new box. | close 26.38 | only this pipeline (not a scanner signal)"
-    },
-    {
-      "ticker": "MOD",
-      "name": "Modexus Solutions Inc",
-      "price": 251.0,
-      "pct_change": 22.7,
-      "volume": 30884605,
-      "source": "Finviz screen, Nasdaq most active ($)",
-      "status_note": "not uptrend-confirmed (below falling 50-day) and EXTENDED 19.8% over box top 209.51 (+22.7% on 13.1x vol). Wait for a new box. | close 251.0 | only this pipeline (not a scanner signal)"
-    },
-    {
-      "ticker": "DNTH",
-      "name": "Dianthus Therapeutics Inc",
-      "price": 98.09,
-      "pct_change": 20.96,
-      "volume": 4451056,
-      "source": "Finviz screen",
-      "status_note": "not uptrend-confirmed; 6.6% under box top 105.00 on 4.45x vol (+21%). Needs close above 105.00. | close 98.09 | only this pipeline (not a scanner signal)"
-    },
-    {
-      "ticker": "NAVN",
-      "name": "Navan Inc",
-      "price": 33.83,
-      "pct_change": 17.67,
-      "volume": 12443353,
-      "source": "Finviz screen",
-      "status_note": "uptrend but EXTENDED 10.8% over box top 30.53 (+17.7% on 4.86x vol after a fiscal Q3 beat and raised full-year revenue outlook; analyst PT hikes). Wait for a new box; also just reported earnings. | close 33.84 | only this pipeline (not a scanner signal)"
-    },
-    {
-      "ticker": "LUMN",
-      "name": "Lumen Technologies Inc",
-      "price": 4.66,
-      "pct_change": 9.13,
-      "volume": 25233097,
-      "source": "Finviz screen",
-      "status_note": "excluded: under $10 (4.66)"
-    },
-    {
-      "ticker": "OC",
-      "name": "Owens Corning",
-      "price": 136.99,
-      "pct_change": 4.4,
-      "volume": 2857163,
+      "ticker": "VAC",
+      "name": "Marriott Vacations Worldwide Corp",
+      "price": 125.32,
+      "pct_change": 3.86,
+      "volume": 1065756,
       "source": "Finviz screen",
       "status_note": "passed all filters -- see Pipeline picks"
     },
     {
-      "ticker": "IP",
-      "name": "International Paper Co",
-      "price": 31.21,
-      "pct_change": 1.5,
-      "volume": 10969884,
+      "ticker": "BAH",
+      "name": "Booz Allen Hamilton Holding Corp",
+      "price": 109.76,
+      "pct_change": 1.9,
+      "volume": 3976645,
       "source": "Finviz screen",
-      "status_note": "10.1% under 14-day box top 34.70 (1.68x vol); needs close above 34.70 on >=1.5x vol (max buy 35.74); downtrend (below falling 50-day avg); 38% off 52-wk high; $16.5B | close 31.21 | only this pipeline (not a scanner signal)"
+      "status_note": "TRENDING UP, not yet buyable: uptrend; 2.5% under box top 112.59 on 1.87x vol. Needs a close above 112.59 (max buy 115.97). | close 109.76 | AlluSkyRocketStocks scanner signal (2026-12-05 TRENDING)"
     },
     {
-      "ticker": "TANH",
-      "name": "Tantech Holdings Ltd.",
-      "price": 26.23,
-      "pct_change": 44.28,
+      "ticker": "UNFI",
+      "name": "United Natural Foods Inc",
+      "price": 56.28,
+      "pct_change": 1.22,
+      "volume": 1113097,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: uptrend; 0.2% under box top 56.39 on 1.93x vol. Needs a close above 56.39 (max buy 58.08). | close 56.28 | only this pipeline (not a scanner signal)"
+    },
+    {
+      "ticker": "MOD",
+      "name": "Modexus Solutions Inc",
+      "price": 253.0,
+      "pct_change": 0.8,
+      "volume": 8972531,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: uptrend; 0.1% under box top 253.25 on 3.06x vol. Needs a close above 253.25 (max buy 260.85); volume already satisfied. | close 253.0 | only this pipeline (not a scanner signal)"
+    },
+    {
+      "ticker": "CHWY",
+      "name": "Chewy Inc",
+      "price": 25.78,
+      "pct_change": -2.27,
+      "volume": 16227483,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: uptrend; -2.3% today, 5.4% under box top 27.25 on 2.15x vol. Needs a close above 27.25 (max buy 28.07). | close 25.78 | only this pipeline (not a scanner signal)"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom Inc.",
+      "price": 322.24,
+      "pct_change": 1.86,
       "volume": null,
-      "source": "Nasdaq top gainers",
-      "status_note": "under $300M market cap ($18M) | close 26.64 | only this pipeline (not a scanner signal)"
+      "source": "Nasdaq most active ($)",
+      "status_note": "12.6% under 14-day box top 369.26 (2.08x vol); needs close above 369.26 on >=1.5x vol (max buy 380.34); downtrend (below falling 50-day avg); 35% off 52-wk high; $1.54T | close 322.66 | only this pipeline (not a scanner signal)"
+    },
+    {
+      "ticker": "SPCX",
+      "name": "Space Exploration Technologies Corp. Class A Common Stock",
+      "price": 139.17,
+      "pct_change": 0.86,
+      "volume": 92659477,
+      "source": "Nasdaq most active (shares), Nasdaq most active ($)",
+      "status_note": null
+    },
+    {
+      "ticker": "META",
+      "name": "Meta Platforms, Inc.",
+      "price": 649.37,
+      "pct_change": -0.28,
+      "volume": null,
+      "source": "Nasdaq most active ($)",
+      "status_note": "3.0% under 14-day box top 669.30 (0.78x vol); needs close above 669.30 on >=1.5x vol (max buy 689.38); downtrend (below falling 50-day avg); 17% off 52-wk high; $1.66T | close 649.34 | only this pipeline (not a scanner signal)"
+    },
+    {
+      "ticker": "TSLA",
+      "name": "Tesla, Inc.",
+      "price": 347.8,
+      "pct_change": -0.35,
+      "volume": null,
+      "source": "Nasdaq most active ($)",
+      "status_note": "19.2% under 14-day box top 430.50 (0.87x vol); needs close above 430.50 on >=1.5x vol (max buy 443.42); 30% off 52-wk high; $1.38T | close 347.87 | only this pipeline (not a scanner signal) | ZipTrader (info only): neutral (2026-12-03 video)"
+    },
+    {
+      "ticker": "ANT",
+      "name": "Anthropic, PBC Class A Common Stock",
+      "price": 116.06,
+      "pct_change": -2.03,
+      "volume": 82088467,
+      "source": "Nasdaq most active (shares), Nasdaq most active ($)",
+      "status_note": "data error: no usable Yahoo bars (not evaluated) | close None | only this pipeline (not a scanner signal)"
     }
   ],
   "holding_notes": [
     {
       "ticker": "MGNI",
-      "note": "Open holding: 221 sh, entry 30.59 (Dec 7). Dec 9 close 31.16 (+1.9% vs entry), new 52-week high; closed 0.3% over its box top 31.08 on only 1.24x vol. Stop 27.53 unchanged, lock 33.65 not reached (no manual stop raise). Magnite reached a new 12-month high Dec 9; Dec 8 news: acquiring Yospace from RTL Deutschland, closing early Jan 2027. S&P SmallCap 600 add effective Dec 21 open; earnings ~Feb 24 2027. Reddit data unavailable; not mentioned by ZipTrader."
+      "note": "Open holding: 221 sh, entry 30.59 (Dec 7). Dec 10 close 30.94 (+1.1% vs entry); box top 31.18, 1.06x vol. Stop 27.53 unchanged, lock 33.65 (+10%) not reached. No manual stop raise. No Reddit data this run; ZipTrader did not mention it."
     }
   ],
   "youtube": {
@@ -123,9 +123,15 @@
       "handle": "@ZipTrader",
       "url": "https://www.youtube.com/@ziptrader"
     },
-    "checked_at": "2026-12-09T16:37:29-07:00",
-    "asof_close": "2026-12-09",
+    "checked_at": "2026-12-10T16:32:08-07:00",
+    "asof_close": "2026-12-10",
     "videos": [
+      {
+        "video_id": "RV_AiYPjiG0",
+        "title": "NANCY PELOSI PUT MILLIONS IN THIS STOCK! (listed as: NANCY PELOSI WENT \"ALL-IN\" ON THIS STOCK!)",
+        "url": "https://www.youtube.com/watch?v=RV_AiYPjiG0",
+        "published_at": "2026-12-10"
+      },
       {
         "video_id": "8IYtlQlgADU",
         "title": "This Is The Next BIG Opportunity?",
@@ -149,15 +155,69 @@
         "title": "This Is A Once In A 100 Year Investment Opportunity.",
         "url": "https://www.youtube.com/watch?v=d7O0_LxCuEs",
         "published_at": "2026-11-29"
-      },
-      {
-        "video_id": "TYPcEac-MTw",
-        "title": "THE #1 CRASHED STOCK TO BUY NOW",
-        "url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
-        "published_at": "2026-11-25"
       }
     ],
     "stocks": [
+      {
+        "ticker": "BE",
+        "company": "Bloom Energy Corp",
+        "stance": "bullish",
+        "context": "Pelosis' biggest final-year bet (Jul 24 + Jul 28 2026: 15k shares + 200 calls). On-site fuel cells for AI data centers. Nov 30 SpaceX Starbase permit listed ~4.3 GW of Bloom cells (+18% that day, +39% in 2 days) - permit only, no signed contract. Revenue +138% y/y last qtr; FY guide raised 3x to $4.4-4.6B; customers Oracle, AEP, Brookfield (up to $5B). ~44% below June record. Catalysts: SpaceX order, Q4 earnings early next year, Army bases deal. 'I'm bullish on Bloom.'",
+        "timestamp": "8:54",
+        "creator_level": null,
+        "video_id": "RV_AiYPjiG0",
+        "video_title": "NANCY PELOSI PUT MILLIONS IN THIS STOCK! (listed as: NANCY PELOSI WENT \"ALL-IN\" ON THIS STOCK!)",
+        "video_url": "https://www.youtube.com/watch?v=RV_AiYPjiG0",
+        "status": "watch",
+        "note": "23.0% under 14-day box top 234.15 (0.69x vol); needs close above 234.15 on >=1.5x vol (max buy 241.17); downtrend (below falling 50-day avg); 49% off 52-wk high; $53.3B",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 234.15,
+        "volume_ratio": 0.69,
+        "close": 180.31,
+        "earnings_date": null
+      },
+      {
+        "ticker": "UBER",
+        "company": "Uber Technologies Inc",
+        "stance": "neutral",
+        "context": "Pelosis bought 200 call options May 29 ($0.5-1M) - read as a robotaxi bet; listed among her latest bets that are below their buy price.",
+        "timestamp": "6:30",
+        "creator_level": null,
+        "video_id": "RV_AiYPjiG0",
+        "video_title": "NANCY PELOSI PUT MILLIONS IN THIS STOCK! (listed as: NANCY PELOSI WENT \"ALL-IN\" ON THIS STOCK!)",
+        "video_url": "https://www.youtube.com/watch?v=RV_AiYPjiG0",
+        "status": "watch",
+        "note": "12.6% under 14-day box top 69.26 (1.21x vol); needs close above 69.26 on >=1.5x vol (max buy 71.34); downtrend (below falling 50-day avg); 31% off 52-wk high; $123.6B",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 69.26,
+        "volume_ratio": 1.21,
+        "close": 60.55,
+        "earnings_date": null
+      },
+      {
+        "ticker": "INTC",
+        "company": "Intel Corp",
+        "stance": "neutral",
+        "context": "Pelosis bought 200 calls May 29 ($1-5M), plus 10,000 shares and 50 calls in July; US govt holds ~10% stake (CHIPS Act). Stock down about half since the May calls.",
+        "timestamp": "7:07",
+        "creator_level": null,
+        "video_id": "RV_AiYPjiG0",
+        "video_title": "NANCY PELOSI PUT MILLIONS IN THIS STOCK! (listed as: NANCY PELOSI WENT \"ALL-IN\" ON THIS STOCK!)",
+        "video_url": "https://www.youtube.com/watch?v=RV_AiYPjiG0",
+        "status": "watch",
+        "note": "16.6% under 14-day box top 63.92 (0.74x vol); needs close above 63.92 on >=1.5x vol (max buy 65.84); downtrend (below falling 50-day avg); 63% off 52-wk high; $283.2B",
+        "max_buy": null,
+        "stop": null,
+        "lock": null,
+        "box_top": 63.92,
+        "volume_ratio": 0.74,
+        "close": 53.28,
+        "earnings_date": null
+      },
       {
         "ticker": "PANW",
         "company": "Palo Alto Networks Inc",
@@ -169,13 +229,13 @@
         "video_title": "This Is The Next BIG Opportunity?",
         "video_url": "https://www.youtube.com/watch?v=8IYtlQlgADU",
         "status": "watch",
-        "note": "5.3% under 14-day box top 481.24 (1.08x vol); needs close above 481.24 on >=1.5x vol (max buy 495.68); 5% off 52-wk high; $374.3B",
+        "note": "8.8% under 14-day box top 481.24 (0.91x vol); needs close above 481.24 on >=1.5x vol (max buy 495.68); 9% off 52-wk high; $360.5B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 481.24,
-        "volume_ratio": 1.08,
-        "close": 455.87,
+        "volume_ratio": 0.91,
+        "close": 439.12,
         "earnings_date": null
       },
       {
@@ -189,13 +249,13 @@
         "video_title": "This Is The Next BIG Opportunity?",
         "video_url": "https://www.youtube.com/watch?v=8IYtlQlgADU",
         "status": "watch",
-        "note": "11.5% under 14-day box top 278.37 (0.84x vol); needs close above 278.37 on >=1.5x vol (max buy 286.72); 14% off 52-wk high; $253.9B",
+        "note": "15.7% under 14-day box top 278.37 (0.87x vol); needs close above 278.37 on >=1.5x vol (max buy 286.72); downtrend (below falling 50-day avg); 18% off 52-wk high; $241.8B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 278.37,
-        "volume_ratio": 0.84,
-        "close": 246.37,
+        "volume_ratio": 0.87,
+        "close": 234.57,
         "earnings_date": null
       },
       {
@@ -209,13 +269,13 @@
         "video_title": "This Is The Next BIG Opportunity?",
         "video_url": "https://www.youtube.com/watch?v=8IYtlQlgADU",
         "status": "watch",
-        "note": "6.6% under 14-day box top 429.63 (1.53x vol); needs close above 429.63 on >=1.5x vol (max buy 442.52); 17% off 52-wk high; $22.9B",
+        "note": "9.9% under 14-day box top 429.63 (1.03x vol); needs close above 429.63 on >=1.5x vol (max buy 442.52); 20% off 52-wk high; $22.1B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 429.63,
-        "volume_ratio": 1.53,
-        "close": 401.31,
+        "volume_ratio": 1.03,
+        "close": 387.27,
         "earnings_date": null
       },
       {
@@ -229,13 +289,13 @@
         "video_title": "This Is The Next BIG Opportunity?",
         "video_url": "https://www.youtube.com/watch?v=8IYtlQlgADU",
         "status": "watch",
-        "note": "10.1% under 14-day box top 389.00 (1.87x vol); needs close above 389.00 on >=1.5x vol (max buy 400.67); 10% off 52-wk high; $124.4B",
+        "note": "14.9% under 14-day box top 389.00 (1.52x vol); needs close above 389.00 on >=1.5x vol (max buy 400.67); 15% off 52-wk high; $117.8B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 389.0,
-        "volume_ratio": 1.87,
-        "close": 349.6,
+        "volume_ratio": 1.52,
+        "close": 330.87,
         "earnings_date": null
       },
       {
@@ -249,13 +309,13 @@
         "video_title": "This Is The Next BIG Opportunity?",
         "video_url": "https://www.youtube.com/watch?v=8IYtlQlgADU",
         "status": "watch",
-        "note": "6.1% under 14-day box top 34.19 (0.93x vol); needs close above 34.19 on >=1.5x vol (max buy 35.22); 6% off 52-wk high; $11.1B",
+        "note": "6.6% under 14-day box top 34.19 (0.79x vol); needs close above 34.19 on >=1.5x vol (max buy 35.22); 7% off 52-wk high; $11.1B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 34.19,
-        "volume_ratio": 0.93,
-        "close": 32.11,
+        "volume_ratio": 0.79,
+        "close": 31.92,
         "earnings_date": null
       },
       {
@@ -269,33 +329,13 @@
         "video_title": "ALL SPACEX HOLDERS, GET READY!",
         "video_url": "https://www.youtube.com/watch?v=WNZ4aADk2ko",
         "status": "watch",
-        "note": "6.3% under 14-day box top 147.29 (1.18x vol); needs close above 147.29 on >=1.5x vol (max buy 151.71); downtrend (below falling 50-day avg); 39% off 52-wk high; $1.87T",
+        "note": "5.5% under 14-day box top 147.29 (0.93x vol); needs close above 147.29 on >=1.5x vol (max buy 151.71); downtrend (below falling 50-day avg); 38% off 52-wk high; $1.89T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 147.29,
-        "volume_ratio": 1.18,
-        "close": 137.98,
-        "earnings_date": null
-      },
-      {
-        "ticker": "BE",
-        "company": "Bloom Energy Corp",
-        "stance": "bullish",
-        "context": "Bloomberg: SpaceX filed a Texas permit to power a ~$24B Starbase AI data center with Bloom fuel cells (unconfirmed by either company); BE jumped ~40% in two days; recalled as one of his favorite buy-the-dip plays.",
-        "timestamp": "9:49",
-        "creator_level": null,
-        "video_id": "WNZ4aADk2ko",
-        "video_title": "ALL SPACEX HOLDERS, GET READY!",
-        "video_url": "https://www.youtube.com/watch?v=WNZ4aADk2ko",
-        "status": "watch",
-        "note": "17.3% under 14-day box top 234.15 (0.62x vol); needs close above 234.15 on >=1.5x vol (max buy 241.17); downtrend (below falling 50-day avg); 45% off 52-wk high; $57.2B",
-        "max_buy": null,
-        "stop": null,
-        "lock": null,
-        "box_top": 234.15,
-        "volume_ratio": 0.62,
-        "close": 193.59,
+        "volume_ratio": 0.93,
+        "close": 139.22,
         "earnings_date": null
       },
       {
@@ -309,13 +349,13 @@
         "video_title": "ALL SPACEX HOLDERS, GET READY!",
         "video_url": "https://www.youtube.com/watch?v=WNZ4aADk2ko",
         "status": "watch",
-        "note": "22.6% under 14-day box top 171.50 (1.14x vol); needs close above 171.50 on >=1.5x vol (max buy 176.65); downtrend (below falling 50-day avg); 45% off 52-wk high; $3.20T",
+        "note": "26.8% under 14-day box top 171.50 (1.14x vol); needs close above 171.50 on >=1.5x vol (max buy 176.65); downtrend (below falling 50-day avg); 48% off 52-wk high; $3.03T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 171.5,
         "volume_ratio": 1.14,
-        "close": 132.82,
+        "close": 125.57,
         "earnings_date": null
       },
       {
@@ -329,13 +369,13 @@
         "video_title": "ALL SPACEX HOLDERS, GET READY!",
         "video_url": "https://www.youtube.com/watch?v=WNZ4aADk2ko",
         "status": "watch",
-        "note": "18.9% under 14-day box top 430.50 (1.04x vol); needs close above 430.50 on >=1.5x vol (max buy 443.42); 30% off 52-wk high; $1.38T",
+        "note": "19.2% under 14-day box top 430.50 (0.87x vol); needs close above 430.50 on >=1.5x vol (max buy 443.42); 30% off 52-wk high; $1.38T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 430.5,
-        "volume_ratio": 1.04,
-        "close": 349.02,
+        "volume_ratio": 0.87,
+        "close": 347.87,
         "earnings_date": null
       },
       {
@@ -417,86 +457,6 @@
         "volume_ratio": null,
         "close": null,
         "earnings_date": null
-      },
-      {
-        "ticker": "CRWV",
-        "company": "CoreWeave",
-        "stance": "bullish",
-        "context": "'AI landlord': revenue +168%, raised guide, CEO cancelled share-sale plan, $132.5B backlog (~10 yrs of sales); back near $40 IPO price after 22% bounce Monday. Risk: ~$40B debt.",
-        "timestamp": "4:42",
-        "creator_level": "wants a move back above ~$61 (post-earnings high)",
-        "video_id": "TYPcEac-MTw",
-        "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
-        "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
-        "status": "watch",
-        "note": "not evaluated (older than 7 days)",
-        "max_buy": null,
-        "stop": null,
-        "lock": null,
-        "box_top": null,
-        "volume_ratio": null,
-        "close": null,
-        "earnings_date": null
-      },
-      {
-        "ticker": "SNDK",
-        "company": "SanDisk",
-        "stance": "bullish",
-        "context": "AI flash storage; revenue ~5x YoY, data center ~half of sales, just did an 8-for-1 split; down 70%+ from June high on memory-price worries; ~$7 EPS guide for the quarter = 'under 3 years of earnings'.",
-        "timestamp": "7:07",
-        "creator_level": "close back above ~$94 = reversal signal",
-        "video_id": "TYPcEac-MTw",
-        "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
-        "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
-        "status": "watch",
-        "note": "not evaluated (older than 7 days)",
-        "max_buy": null,
-        "stop": null,
-        "lock": null,
-        "box_top": null,
-        "volume_ratio": null,
-        "close": null,
-        "earnings_date": null
-      },
-      {
-        "ticker": "AMD",
-        "company": "Advanced Micro Devices",
-        "stance": "bullish",
-        "context": "Second-source AI GPUs + server CPUs; OpenAI 6 GW deal with warrants for up to 160M shares, Anthropic $20B+ first order, Helios ramping; shrugged off a China short report; >1/3 off October high.",
-        "timestamp": "11:12",
-        "creator_level": null,
-        "video_id": "TYPcEac-MTw",
-        "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
-        "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
-        "status": "watch",
-        "note": "not evaluated (older than 7 days)",
-        "max_buy": null,
-        "stop": null,
-        "lock": null,
-        "box_top": null,
-        "volume_ratio": null,
-        "close": null,
-        "earnings_date": null
-      },
-      {
-        "ticker": "NVTS",
-        "company": "Navitas Semiconductor",
-        "stance": "bullish",
-        "context": "MAIN PICK ('screaming buy'): GaN/SiC power chips, built an 800-volt power board with Nvidia, rev +33% q/q, backlog into mid-2027, ~$531M cash/no debt vs ~$1.7B cap; ~80% off highs at ~$6.50. Still losing money and diluting.",
-        "timestamp": "15:46",
-        "creator_level": "~$6.50 at recording",
-        "video_id": "TYPcEac-MTw",
-        "video_title": "THE #1 CRASHED STOCK TO BUY NOW",
-        "video_url": "https://www.youtube.com/watch?v=TYPcEac-MTw",
-        "status": "watch",
-        "note": "not evaluated (older than 7 days)",
-        "max_buy": null,
-        "stop": null,
-        "lock": null,
-        "box_top": null,
-        "volume_ratio": null,
-        "close": null,
-        "earnings_date": null
       }
     ],
     "sponsored_excluded": [
@@ -508,6 +468,20 @@
       }
     ],
     "other_assets": [
+      {
+        "name": "S&P 500",
+        "type": "index",
+        "timestamp": "4:50",
+        "context": "Benchmark: copying Pelosi ~18.7%/yr vs ~14%.",
+        "video_id": "RV_AiYPjiG0"
+      },
+      {
+        "name": "SpaceX",
+        "type": "private",
+        "timestamp": "10:20",
+        "context": "Starbase permit listing ~4.3 GW of Bloom fuel cells.",
+        "video_id": "RV_AiYPjiG0"
+      },
       {
         "name": "Bitcoin (BTC)",
         "type": "crypto",
@@ -696,41 +670,6 @@
         "timestamp": "8:13",
         "context": "AI task-length benchmark doubling every ~3.5 months.",
         "video_id": "d7O0_LxCuEs"
-      },
-      {
-        "name": "OpenAI",
-        "type": "private",
-        "timestamp": "4:42",
-        "context": "Customer of CoreWeave/AMD; holds AMD share warrants.",
-        "video_id": "TYPcEac-MTw"
-      },
-      {
-        "name": "Anthropic",
-        "type": "recent IPO (ticker not stated)",
-        "timestamp": "1:41",
-        "context": "Its IPO/side deal (~$107B) pulled money out of other tech stocks; big AMD order.",
-        "video_id": "TYPcEac-MTw"
-      },
-      {
-        "name": "SK Hynix",
-        "type": "foreign (Korea)",
-        "timestamp": "7:47",
-        "context": "Partnering with SanDisk on high-bandwidth flash.",
-        "video_id": "TYPcEac-MTw"
-      },
-      {
-        "name": "Wayve ('Wave')",
-        "type": "private",
-        "timestamp": "5:24",
-        "context": "New CoreWeave self-driving AI training deal (auto-caption spelled it 'Wave').",
-        "video_id": "TYPcEac-MTw"
-      },
-      {
-        "name": "US Treasuries",
-        "type": "bonds",
-        "timestamp": "2:01",
-        "context": "Higher rates pulling money into Treasuries / draining liquidity.",
-        "video_id": "TYPcEac-MTw"
       }
     ]
   }
