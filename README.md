@@ -6,7 +6,49 @@ SQLite-backed, single-file dashboard. Both markets (US + NSE), one codebase.
 ## Pipeline (GitHub Actions, free tier)
 universe -> bulk history -> trend gate (4 checks) -> Darvas trigger (14d box, 2x vol)
 -> RS percentile rank -> SQLite -> analyzer backfills 7/14/30d outcomes
--> data.json -> dashboard (GitHub Pages) + Telegram digest
+-> data.json -> dashboard (GitHub Pages)
+
+## Evening Telegram report
+
+The weekday scans do not send Telegram. The message is the evening chat
+report, once a day, when the evening process commits it to `main`.
+
+That process is the local job that already commits `tracker.json` around
+5:50 PM PT on weekdays. It commits this file in the same commit:
+
+`evening_report.md` at the repository root.
+
+```
+---
+date: YYYY-MM-DD
+---
+<exact report text, Markdown or plain, as written for chat>
+```
+
+- `date` is the trading date the report covers, `YYYY-MM-DD` in Pacific
+  time. It is the same date as the `tracker: update picks YYYY-MM-DD` commit.
+- The front matter is those three lines and nothing else. The body starts
+  on the next line and is sent to Telegram unchanged. The front matter is
+  not sent. If the chat report itself shows a date, that line lives in the body.
+- A body that is empty or missing the header fails the job and sends nothing.
+
+`.github/workflows/evening_telegram.yml` runs on a push to `main` that
+changes `evening_report.md`. It has no manual trigger. It reads the sent-date
+list from the tip of `main` (`.github/evening_report_sent.json`), not from
+the report commit, so a rerun still knows what already went out. After a
+successful send it commits that file with message
+`telegram: sent evening report YYYY-MM-DD`. A date already in the file is
+not sent again, including when the text for that date changed. The file
+keeps the newest 180 dates.
+
+Text longer than Telegram's 4096-character limit is split on line
+boundaries and sent in order. The limit is counted in UTF-16 code units,
+which is what the Bot API counts. Markdown is tried first. If Telegram
+rejects the parse, the same text is sent as plain text.
+
+Until the evening process starts committing `evening_report.md`, no
+Telegram message is sent. The workflow only runs from `main`, so it starts
+doing this on the first report commit after this workflow is on `main`.
 
 ## Setup on the existing repo
 1. Copy these files over the repo root (legacy CSVs can stay until migration is confirmed)

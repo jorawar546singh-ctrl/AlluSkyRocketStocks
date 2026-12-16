@@ -155,9 +155,6 @@ jobs:
           echo "::error::could not publish after 3 attempts"
           exit 1
 
-      # After publishing, so a retry cannot send the digest twice.
-      - name: Telegram digest
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python telegram_digest.py || echo "digest failed (non-fatal)"
+      # No Telegram step. Scans used to run telegram_digest.py up to three
+      # times a weekday. The evening chat report is sent instead, once, by
+      # evening_telegram.yml when evening_report.md is pushed to main.
