@@ -1,4 +1,9 @@
 """
+Retired from the scan. .github/workflows/scanner.yml does not run this
+script, and main() prints the old digest without sending it. Telegram is
+the evening chat report: evening_report.md on main, sent by
+.github/workflows/evening_telegram.yml via send_evening_telegram.py.
+
 Telegram EOD digest, v8 — grouped by market, one clean top-5, bold numbers.
 
 Format goal: tell me what to DO, then let me close the app — and let me
@@ -34,14 +39,9 @@ Reads data.json (written by export_dashboard.py earlier in the same workflow)
 so it sees the same enriched fields the dashboard does.
 """
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-import requests
-
-TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
 FLAG = {"US": "\U0001F1FA\U0001F1F8", "IN": "\U0001F1EE\U0001F1F3", "CA": "\U0001F1E8\U0001F1E6"}
 MARKET_ORDER = ["US", "IN", "CA"]  # fixed order, matches the dashboard tabs
 TIER = [(30, "trail 7% below high"), (20, "trail 10% below high"),
@@ -50,14 +50,11 @@ TOP_N = 5  # top-N-on-streak cap per market
 
 
 def send(text: str):
-    if not (TOKEN and CHAT):
-        print("digest (telegram disabled):\n" + text)
-        return
-    requests.post(
-        f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-        json={"chat_id": CHAT, "text": text, "parse_mode": "Markdown",
-              "disable_web_page_preview": True},
-        timeout=15,
+    """Print the digest. Delivery to Telegram has been removed."""
+    print(text)
+    print(
+        "\n(not sent: scanner digests are disabled. "
+        "Telegram is the evening report in evening_report.md.)"
     )
 
 
@@ -177,5 +174,10 @@ def build() -> str:
     return "\n".join(lines)
 
 
-if __name__ == "__main__":
+def main() -> int:
     send(build())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
