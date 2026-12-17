@@ -1,21 +1,31 @@
 ---
-date: 2026-12-15
+date: 2026-12-16
 ---
-**Evening report: Tue Dec 15** (final closes)
+**Evening report: Wed Dec 16**
 
-**Open trade: MGNI, hold.** There's nothing to change in Wealthsimple. It closed at 30.18, 1.3% under your 30.59 entry. The best high since you bought is 31.65, so the 33.65 lock is still well away. **The stop stays at 27.53.** The S&P SmallCap 600 add takes effect Monday, Dec 21.
+**Open trade:** MGNI +2.1%, hold
 
-**Runners:** 130 in total: 11 running, 71 basing and 48 rolling over. The market sweep has 37 more, and every winner is covered with none missing.
-- **New leaders:** MANE +61.7% (running; up 14.3% today, but 6.5% over its box top, so it's extended), LIFE +33.0% (running), AMLX +92.0%, ORKA +31.7%, DCTH +25.7% and INDP +22.9% (basing; INDP is under $10), and MAAS +16.6% (rolling over).
-- **Top 5 by 5-day change:** S +20.8%, MAAS +16.1%, MANE +15.7%, VAC +15.2% and LIFE +10.9%.
-- **State changes:** KOD, LIFE, POWW and AMC went back to running, and MANE recovered from rolling over. CHEF, ARDT, MICC and GTN cooled to basing. MRNA, EL, OPRT, PACS and ULCC turned to rolling over.
-- **Removed** because they fell back under +10%: REGN, PRCH, PD, DK, TRMD, SLS and MGNI. MGNI leaving the runners list doesn't affect your trade, which is tracked separately above.
-- **Basing close to the box top.** Each needs a close above its top on at least 1.5× volume: CHEF 113.07, AMLX 33.64, DCTH 21.14, LIND 40.75, LFST 14.86, SLN 20.16, AXGN 64.87, HAE 129.36, NWE 86.34, MICC 20.92, ZIM 32.83, ALKS 54.65, ARDT 17.62 and BB 11.47.
-- **Market sweep** (strong stocks the scanner never flagged): TLS, FEIM, DNLI, RLAY, SWBI, DRUG, AVEX and ATEX are new. The top 3 by 1-month gain are IQMX +82.5%, BRBR +69.0% and BRVE +62.7%. DRUG and AVEX are basing near their box tops. Skip INSM, because Sanofi is buying it at $175.
+**Runners**
+- **New leaders:** ALKS +77.4%, KOD +46.5%, HAE +25.3%, OBIO +47.0%, FIGS +27.5%, BTSG +26.6%, RAL +26.5%, DBX +25.3%, RXO +25.2%, SGHT +6.1%, NNBR +36.4%, MAAS +32.1%
+- **Top 5 by 5-day change:** ALKS +30.2%, ORKA +27.4%, MAAS +26.7%, INDP +26.2%, S +20.8%
+- **State changes**
+  - Back to running: AMLX +96.3%, ALKS +77.4%, AXGN +56.4%, ORKA +52.2%, CHEF +50.5%, HAE +25.3%, ZIM +20.1%, RDWR +20.1%
+  - Cooled to basing: XERS +95.3%, MANE +59.3%, XMTR +42.7%, EXTR +38.2%, LIFE +31.5%, NEO +17.8%, AMC +15.6%, POWW +12.8%
+  - Turned to rolling over: SEZL +47.3%, IMAX +12.3%, VAC -2.4%
+  - New on the list: CBLL +12.8%, FFIV +11.5%, SEPN +10.5%, MGNI +13.4%, RVTY +11.4%, REGN +10.2%, SGHT +6.1%, HPQ +13.2%, TRMD +10.0%
+- **Removed:** NTRA +1.2%
+- **Basing close to the box top:** HNGE +149.0%, CDNA +116.8%, XERS +95.3%, LFST +94.0%, MANE +59.3%, ARDT +46.4%, BB +44.8%, MICC +38.2%, LIFE +31.5%, GTN +30.2%, SLN +29.0%, DCTH +25.9%, RXO +25.2%, LIND +21.9%, RCEL +20.7%, VCEL +20.0%, TFX +18.6%, DGX +17.8%, AVAH +14.0%, MGNI +13.4%, NWE +13.3%, CART +13.2%, RVTY +11.4%, SGHT +6.1%
+- **Market sweep:**
+  - New: FRVO +50.7%, TXG +30.3%, ATRO +28.8%, IRTC +27.7%, GRND +27.3%, CSCO +27.1%, UPBD +25.9%, PVLA +25.3%, ADPT +16.0%, PAYS +44.7%, SHAZ +39.0%, ETRA +31.4%, BEAM +28.6%, AXON +27.7%, COHR +27.3%, HROW +26.7%, TYRA +26.6%, CBRS +26.4%, AD +25.3%
+  - Top 3 by 1-month gain: IQMX +100.0%, SMMT +91.3%, BRVE +80.8%
+  - Basing near the box top: DRUG +64.1%, PAYS +44.7%, VRDN +34.1%, ETRA +31.4%, DNLI +29.6%, CBRS +26.4%, AD +25.3%
+  - Skip (buyout): INSM +38.3%
+  - Dropped off: CHTR +7.7%, QLYS -1.8%, AVEX -4.6%, SWBI -5.4%
 
-**Buy zone:** You have $25.58 cash, so none of these is affordable right now.
-1. **SHOP (Shopify), the top pick.** It closed at 168.52, 0.4% over its 167.85 box top, on 1.51× volume, just enough. Max buy is 172.89, the stop is 151.67 and the lock is 185.37. JPMorgan named it a top internet pick for 2027, and Morningstar upgraded it.
-2. **KOD.** It closed at 123.09, just over its 123.00 box top, on 3.6× volume, after its drug passed a pivotal Phase 3 trial. Max buy is 126.69, the stop is 110.78 and the lock is 135.40. One caution: it spiked to 135 during the day and gave most of that back, and it may need to sell new shares to fund itself.
-3. **LFTO, from the pipeline only.** It closed at 28.67, 2.4% over its 27.98 box top, on 2.17× volume, its second day above the box. Max buy is 28.82, the stop is 25.80 and the lock is 31.53. There's no news behind the move.
+**Buy zone:** FFIV +1.7%, ORKA +2.6%, RLAY +1.9%, CTRI +0.5%, IQMX +2.3%
 
-**Watch:** OOMA is 2.2% under 22.98, and MBX is 3.5% under 85.84. DIS dropped off after 10 days without setting up, and VRSK fell back under its breakout. Reddit data wasn't available again today.
+**Early winners:** FFIV +11.5%, ATEN +8.3%, FTNT +5.8%, SGHT +6.1%
+
+**Watch:** SHOP -2.2%, KOD -1.7%, MBX -2.7%, ATEN -2.8%, OOMA -3.4%
+- Extended: LFTO +3.6%
+- Dropped off: BIIB -3.9%, PANW -5.4%, NTSK -5.4%, VAC -0.6%
