@@ -1,31 +1,33 @@
 ---
-date: 2026-12-16
+date: 2026-12-17
 ---
-**Evening report: Wed Dec 16**
+**Evening report: Thu Dec 17**
 
-**Open trade:** MGNI +2.1%, hold
+**Open trade:** MGNI +7.8%, hold
 
 **Runners**
-- **New leaders:** ALKS +77.4%, KOD +46.5%, HAE +25.3%, OBIO +47.0%, FIGS +27.5%, BTSG +26.6%, RAL +26.5%, DBX +25.3%, RXO +25.2%, SGHT +6.1%, NNBR +36.4%, MAAS +32.1%
-- **Top 5 by 5-day change:** ALKS +30.2%, ORKA +27.4%, MAAS +26.7%, INDP +26.2%, S +20.8%
+- **New leaders:** CDNA +121.9%, XERS +100.8%, EXTR +50.3%, BB +48.2%, INDP +30.7%, PLX +28.3%, SYNA +25.6%, RDWR +20.6%, ANET +11.3%, ALEC +7.9%, ANRO +7.9%, AMLX +95.4%, ETON +66.2%, FROG +65.2%, ZETA +54.9%, SEZL +53.7%, XMTR +51.1%, CON +27.4%, FFIV +12.8%, CORT +56.5%, CNC +25.2%, SENS +16.1%
+- **Top 5 by 5-day change:** INDP +36.9%, ALKS +36.4%, MAAS +36.1%, MXL +29.2%, IRD +23.8%
 - **State changes**
-  - Back to running: AMLX +96.3%, ALKS +77.4%, AXGN +56.4%, ORKA +52.2%, CHEF +50.5%, HAE +25.3%, ZIM +20.1%, RDWR +20.1%
-  - Cooled to basing: XERS +95.3%, MANE +59.3%, XMTR +42.7%, EXTR +38.2%, LIFE +31.5%, NEO +17.8%, AMC +15.6%, POWW +12.8%
-  - Turned to rolling over: SEZL +47.3%, IMAX +12.3%, VAC -2.4%
-  - New on the list: CBLL +12.8%, FFIV +11.5%, SEPN +10.5%, MGNI +13.4%, RVTY +11.4%, REGN +10.2%, SGHT +6.1%, HPQ +13.2%, TRMD +10.0%
-- **Removed:** NTRA +1.2%
-- **Basing close to the box top:** HNGE +149.0%, CDNA +116.8%, XERS +95.3%, LFST +94.0%, MANE +59.3%, ARDT +46.4%, BB +44.8%, MICC +38.2%, LIFE +31.5%, GTN +30.2%, SLN +29.0%, DCTH +25.9%, RXO +25.2%, LIND +21.9%, RCEL +20.7%, VCEL +20.0%, TFX +18.6%, DGX +17.8%, AVAH +14.0%, MGNI +13.4%, NWE +13.3%, CART +13.2%, RVTY +11.4%, SGHT +6.1%
+  - Back to running: MRNA +336.9%, HNGE +161.6%, CDNA +121.9%, XERS +100.8%, MANE +63.5%, OBIO +55.1%, GEO +50.5%, ARDT +50.3%, EXTR +50.3%, BB +48.2%, MAAS +38.9%, LIFE +35.7%, GTN +33.9%, PUBM +31.3%, INDP +30.7%, SYNA +25.6%, RCEL +22.2%, MGNI +19.8%, AVAH +18.7%, RVTY +12.4%
+  - Cooled to basing: NSIT +98.2%, AMLX +95.4%, OABI +66.6%, ABCL +59.4%, AXGN +55.2%, ZETA +54.9%, SEZL +53.7%, OPRT +24.5%, PACS +20.2%, FFIV +12.8%, VAC +2.8%
+  - Turned to rolling over: DBX +22.3%, STGW +18.7%
+  - New on the list: PLX +28.3%, CRCT +12.3%, MRVI +11.8%, ANET +11.3%, ATEN +10.5%, ALEC +7.9%, ANRO +7.9%, CMBT +13.9%, RBRK +11.8%, CODI +11.1%, PRCH +10.6%, SENS +16.1%, DK +15.6%, NTRA +12.9%, SDGR +11.0%
+- **Removed:** TRMD -1.7%, S +0.5%, CEVA -2.9%, SGHT +7.8%, AMC +9.0%
+- **Basing close to the box top:** AMLX +95.4%, LFST +92.3%, AXGN +55.2%, ZETA +54.9%, XMTR +51.1%, SLN +28.8%, RXO +28.2%, DCTH +26.9%, LIND +21.9%, PACS +20.2%, NEO +19.2%, DGX +19.1%, TBI +18.7%, NWE +13.3%, FFIV +12.8%, CART +12.2%, GFR +12.1%, RBRK +11.8%
 - **Market sweep:**
-  - New: FRVO +50.7%, TXG +30.3%, ATRO +28.8%, IRTC +27.7%, GRND +27.3%, CSCO +27.1%, UPBD +25.9%, PVLA +25.3%, ADPT +16.0%, PAYS +44.7%, SHAZ +39.0%, ETRA +31.4%, BEAM +28.6%, AXON +27.7%, COHR +27.3%, HROW +26.7%, TYRA +26.6%, CBRS +26.4%, AD +25.3%
-  - Top 3 by 1-month gain: IQMX +100.0%, SMMT +91.3%, BRVE +80.8%
-  - Basing near the box top: DRUG +64.1%, PAYS +44.7%, VRDN +34.1%, ETRA +31.4%, DNLI +29.6%, CBRS +26.4%, AD +25.3%
-  - Skip (buyout): INSM +38.3%
-  - Dropped off: CHTR +7.7%, QLYS -1.8%, AVEX -4.6%, SWBI -5.4%
+  - New: BLZE +45.1%, WDC +34.1%, CLYM +34.0%, IA +33.6%, GPGI +31.6%, AVLN +30.2%, PI +28.2%, WOLF +27.8%, COAG +27.3%, JBL +26.4%, VSTS +25.8%, CHWY +25.8%, ATTO +25.2%, CPNG +25.1%, STX +25.1%, SBGI +19.9%, SYRE +17.8%, MLAB +14.4%, SONO +14.1%, JAN +13.2%, IBEX +13.2%, CLMB +11.5%, ERAS +38.3%, GENB +37.5%, QTTB +33.1%, IONQ +33.0%, RGTI +33.0%, QLYS +29.3%, AVEX +28.4%, AVAV +28.2%, VOR +26.5%, PBLS +25.8%, CHTR +25.0%
+  - Top 3 by 1-month gain: SMMT +119.7%, BRVE +112.6%, IQMX +106.3%
+  - Basing near the box top: DRUG +82.2%, BRBR +58.7%, BEAM +38.6%, ERAS +38.3%, GENB +37.5%, AKAM +32.8%, DNLI +29.0%, AVEX +28.4%, HROW +26.2%
+  - Skip (buyout): INSM +39.8%
+  - Dropped off: GRND -2.0%, TXG -2.1%
 
-**Buy zone:** FFIV +1.7%, ORKA +2.6%, RLAY +1.9%, CTRI +0.5%, IQMX +2.3%
+**Buy zone:** CDNA +1.1%
 
-**Early winners:** FFIV +11.5%, ATEN +8.3%, FTNT +5.8%, SGHT +6.1%
+**Early winners:** ATEN +10.5%, SGHT +7.8%, FFIV +12.8%, OOMA +5.9%, EXTR +6.5%, FTNT +9.1%
 
-**Watch:** SHOP -2.2%, KOD -1.7%, MBX -2.7%, ATEN -2.8%, OOMA -3.4%
-- Extended: LFTO +3.6%
-- Dropped off: BIIB -3.9%, PANW -5.4%, NTSK -5.4%, VAC -0.6%
+**Watch:** ATEN -0.8%, SGHT +0.6%, FFIV -1.3%, KOD -3.0%, SHOP -3.1%, FTNT -3.7%, PRCH -4.5%, MBX -5.8%, S -6.2%, QNST -7.2%, UNFI -7.4%, BAH -9.3%
+- Pipeline: DMRA -0.6%, IQMX +3.2%, LSCC +4.8%, AD +5.9%, FRVO +6.1%, ALMR +2.3%
+- Extended: OOMA +3.0%, RLAY +3.5%, EXTR +4.3%
+- Skip (earnings): KMX +7.0%
+- Dropped off: MMSI -1.0%
