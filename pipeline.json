@@ -1,121 +1,172 @@
 {
-  "generated_at": "2026-12-17T17:19:38-07:00",
-  "source_scrape_at": "2026-12-17T14:32:00-07:00",
+  "generated_at": "2026-12-18T17:16:48-07:00",
+  "source_scrape_at": "2026-12-18T14:27:11-07:00",
   "qualifiers": [
     {
-      "ticker": "CDNA",
-      "name": "Caredx Inc",
-      "close": 89.52,
-      "max_buy": 91.17,
-      "stop": 80.57,
-      "lock": 98.47,
-      "box_top": 88.51,
-      "volume_ratio": 2.01,
-      "catalyst": "Dec 17 +2.4% to 89.52 on 2.01x volume, 1.1% over box top 88.51; opened at 90.60 and hit a new 52-wk high 91.28 intraday, then closed off the high. Catalyst: TD Cowen initiated coverage Dec 16 with Buy and $110 PT (+6.4% that day), plus new AlloHeme data at ASH 2026 (Dec 15). Uptrend (above rising 50-day), 1.9% off 52-wk high. Known scanner name (older open TRENDING signals). Max buy 91.17.",
-      "earnings_date": "none within 5 trading days (last reported 2026-10-29; next projected ~2027-02-23)",
+      "ticker": "PANW",
+      "name": "Palo Alto Networks Inc",
+      "close": 487.45,
+      "max_buy": 495.68,
+      "stop": 438.71,
+      "lock": 536.2,
+      "box_top": 481.24,
+      "volume_ratio": 2.03,
+      "catalyst": "Dec 18 +4.6% to 487.45 on 2.03x volume, 1.3% over box top 481.24; intraday high 503.50 = new record, closed well off the high. Catalyst: broad cybersecurity rally - Wells Fargo named cybersecurity a 2027 software winner and raised its PANW target to $540 from $510 (TIKR, Dec 18); Dec 17 Palo Alto announced it will acquire Clutch Security (AI-agent identity security, terms undisclosed). Uptrend (close above rising 50-day 381.98), 3.2% off 52-wk high. Known scanner name (2026-12-03 TRENDING). Max buy 495.68.",
+      "earnings_date": "none within 5 trading days (last reported 2026-11-18; next estimated ~2027-02-16)",
+      "reddit": {
+        "sentiment": "bullish",
+        "note": "Info only; not a buy rule. 0 recent posts found in the five target subreddits; 1 recent Reddit post outside them (r/TheRaceTo10Million, ~4h ago). r/TheRaceTo10Million \"Palo Alto just hit a record high, and analysts expect CrowdStrike to grow its revenue 24% next year. Is cybersecurity the next AI trade?\""
+      },
+      "source": "pipeline"
+    },
+    {
+      "ticker": "TLN",
+      "name": "Talen Energy Corp",
+      "close": 409.15,
+      "max_buy": 412.74,
+      "stop": 368.23,
+      "lock": 450.06,
+      "box_top": 400.71,
+      "volume_ratio": 2.38,
+      "catalyst": "Dec 18 +5.0% to 409.15 on 2.38x volume, 2.1% over box top 400.71 (Dec 3 high); closed near the day high 411.05. Catalyst: no company-specific release found for Dec 18; Zacks commentary (Dec 17) on faster nuclear power sales to AWS, and power peers CEG/VST also rose (per Yahoo Finance TLN news tags). Uptrend (above rising 50-day 360.79), 9.0% off 52-wk high. Scanner flagged TLN 2026-12-18 WATCHING. Max buy 412.74.",
+      "earnings_date": "none within 5 trading days (last reported 2026-11-03; next estimated ~2027-02-25)",
       "reddit": {
         "sentiment": "none",
-        "note": "Info only; not a buy rule. Reddit scrape found no reddit.com results today (data unavailable, not zero chatter)."
+        "note": "Info only; not a buy rule. No recent Reddit posts found today (search not exhaustive; not proof of zero chatter)."
+      },
+      "source": "pipeline"
+    },
+    {
+      "ticker": "ETON",
+      "name": "Eton Pharmaceuticals Inc",
+      "close": 74.02,
+      "max_buy": 74.84,
+      "stop": 66.62,
+      "lock": 81.42,
+      "box_top": 72.66,
+      "volume_ratio": 1.76,
+      "catalyst": "Dec 18 +5.2% to 74.02 on 1.76x volume, 1.9% over box top 72.66 (Dec 4 high); intraday high 74.46 = new 52-wk high, closed near it. Catalyst: no new company release found for Dec 18 (latest IR release Nov 5, Q3 results); Zacks piece Dec 17 on the Libervant licensing deal; fourth straight up day (Dec 15-18). Uptrend (above rising 50-day 59.42). Known scanner name (2026-11-06 TRENDING, open). Max buy 74.84.",
+      "earnings_date": "none within 5 trading days (last reported 2026-11-05; earnings_overrides next 2027-03-10)",
+      "reddit": {
+        "sentiment": "none",
+        "note": "Info only; not a buy rule. No recent Reddit posts found today (search not exhaustive; not proof of zero chatter)."
+      },
+      "source": "pipeline"
+    },
+    {
+      "ticker": "CRCT",
+      "name": "Cricut Inc",
+      "close": 10.51,
+      "max_buy": 10.72,
+      "stop": 9.46,
+      "lock": 11.56,
+      "box_top": 10.41,
+      "volume_ratio": 1.92,
+      "catalyst": "Dec 18 +1.2% to 10.51 on 1.92x volume, 1.0% over box top 10.41 (Dec 17 high); intraday high 10.65 = new 52-wk high. Catalyst: no company-specific news found for Dec 18; steady climb from 9.37 (Dec 11). Price is just above the $10 minimum. Uptrend (above rising 50-day 8.13). Known scanner name (2026-11-05 signal, stopped out 2026-11-06). Max buy 10.72.",
+      "earnings_date": "none within 5 trading days (last reported 2026-11-03; next estimated ~2027-03-02)",
+      "reddit": {
+        "sentiment": "none",
+        "note": "Info only; not a buy rule. No recent Reddit posts found today (search not exhaustive; not proof of zero chatter)."
       },
       "source": "pipeline"
     }
   ],
   "trending": [
     {
+      "ticker": "QNT",
+      "name": "Quantinuum Inc",
+      "price": 67.44,
+      "pct_change": 15.8,
+      "volume": 6425527,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: uptrend, +16.2% on 2.07x vol but extended 8.1% over box top 62.61 (max buy 64.49); wait for a new box | close 67.7 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
+    },
+    {
+      "ticker": "ANT",
+      "name": "Anthropic PBC",
+      "price": 155.18,
+      "pct_change": 12.86,
+      "volume": 432992189,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: recent listing (first Yahoo bar 2026-11-19, 21 sessions, so no 50-day avg; higher highs/lows since late Nov), +12.8% on 2.53x vol (vs avg of prior sessions) but extended 10.9% over box top 139.89 (max buy 144.09); wait for a new box. Evaluator errored (too few bars); checked by hand | close 155.07 | only this pipeline (not a known scanner signal) | Reddit (info only): mixed - 3 recent r/wallstreetbets posts (~2 days ago); no recent posts found in the othe"
+    },
+    {
+      "ticker": "RBRK",
+      "name": "Rubrik Inc",
+      "price": 131.25,
+      "pct_change": 9.67,
+      "volume": 7105962,
+      "source": "Finviz screen",
+      "status_note": "not buyable: +9.7% on 1.97x vol, extended 7.0% over box top 122.65 (max buy 126.33); no uptrend (falling 50-day) | close 131.25 | AlluSkyRocketStocks scanner signal (2026-08-27 TRENDING (closed 2026-08-28 stopped_out)) | Reddit (info only): bullish - 0 recent posts found in the five target subreddits; 1 recent Reddit post outside"
+    },
+    {
+      "ticker": "ATEN",
+      "name": "A10 Networks Inc",
+      "price": 44.19,
+      "pct_change": 9.08,
+      "volume": 7304248,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: uptrend, +9.1% on 5.26x vol but extended 7.6% over box top 41.06 (max buy 42.29); wait for a new box | close 44.19 | AlluSkyRocketStocks scanner signal (2026-12-08 TRENDING) | Reddit (info only): none"
+    },
+    {
+      "ticker": "NTSK",
+      "name": "Netskope Inc",
+      "price": 39.29,
+      "pct_change": 9.02,
+      "volume": 25095966,
+      "source": "Finviz screen",
+      "status_note": "TRENDING UP, not yet buyable: uptrend, +9.0% on 2.98x vol but extended 4.2% over box top 37.70 (max buy 38.83); wait for a new box | close 39.29 | AlluSkyRocketStocks scanner signal (2026-12-03 TRENDING) | Reddit (info only): bullish - 0 recent posts found in the five target subreddits; 1 recent Reddit post outside"
+    },
+    {
+      "ticker": "HRMY",
+      "name": "Harmony Biosciences Holdings Inc",
+      "price": 39.84,
+      "pct_change": 7.44,
+      "volume": 1669933,
+      "source": "Finviz screen",
+      "status_note": "not buyable: +7.4% on 1.72x vol, extended 5.3% over box top 37.85 (max buy 38.98); no uptrend (falling 50-day) | close 39.84 | AlluSkyRocketStocks scanner signal (2026-08-04 TRENDING (closed 2026-10-13 stopped_out); 2026-12-18 WATCHING) | Reddit (info only): none"
+    },
+    {
+      "ticker": "RDDT",
+      "name": "Reddit Inc",
+      "price": 107.84,
+      "pct_change": 7.27,
+      "volume": 12587919,
+      "source": "Finviz screen",
+      "status_note": "extended 5.2% over box top 102.50 (max buy 105.58, 2.27x vol); wait for a new box; downtrend (below falling 50-day avg); 59% off 52-wk high; $20.8B | close 107.84 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
+    },
+    {
+      "ticker": "PTEN",
+      "name": "Patterson-UTI Energy Inc",
+      "price": 10.56,
+      "pct_change": 7.1,
+      "volume": 11273116,
+      "source": "Finviz screen",
+      "status_note": "8.6% under 14-day box top 11.55 (1.57x vol); needs close above 11.55 on >=1.5x vol (max buy 11.90); downtrend (below falling 50-day avg); 21% off 52-wk high; $4.0B | close 10.56 | AlluSkyRocketStocks scanner signal (2026-10-31 FADING (closed 2026-11-02 stopped_out)) | Reddit (info only): none"
+    },
+    {
       "ticker": "KMX",
       "name": "Carmax Inc",
-      "price": 56.29,
-      "pct_change": 13.9,
-      "volume": 7538050,
+      "price": 60.25,
+      "pct_change": 7.03,
+      "volume": 6355772,
       "source": "Finviz screen",
-      "status_note": "not buyable: +13.9% on 3.05x vol, extended 7.0% over box top 52.62 (max buy 54.20); no uptrend; EARNINGS DEC 17 (inside the 5-day window), so no entry regardless | close 56.29 | AlluSkyRocketStocks scanner signal (2026-12-17 WATCHING) | Reddit (info only): no data today"
+      "status_note": "not buyable: +7.0% on 2.50x vol, extended 3.3% over box top 58.30 (max buy 60.05); no uptrend (50-day 52.18 vs 52.33 five sessions ago); reported earnings Dec 17 (inside the 5-day window) | close 60.25 | AlluSkyRocketStocks scanner signal (2026-12-17 TRENDING) | Reddit (info only): none"
     },
     {
-      "ticker": "SKYD",
-      "name": "Skydance Corp",
-      "price": 8.45,
-      "pct_change": 10.6,
-      "volume": 40875866,
+      "ticker": "AGLT",
+      "name": "Agility Robotics Inc",
+      "price": 13.61,
+      "pct_change": 6.91,
+      "volume": 14250571,
       "source": "Finviz screen",
-      "status_note": "under $10 (close 8.45); playbook skips it | close 8.45 | only this pipeline (not a known scanner signal) | Reddit (info only): no data today"
-    },
-    {
-      "ticker": "ONTO",
-      "name": "Onto Innovation Inc",
-      "price": 194.26,
-      "pct_change": 10.59,
-      "volume": 1855860,
-      "source": "Finviz screen",
-      "status_note": "not buyable: 6.3% under box top 207.23 on 1.76x vol; downtrend (below falling 50-day avg) | close 194.26 | only this pipeline (not a known scanner signal) | Reddit (info only): no data today"
-    },
-    {
-      "ticker": "ALMR",
-      "name": "Alamar Biosciences Inc",
-      "price": 34.55,
-      "pct_change": 10.21,
-      "volume": 1253437,
-      "source": "Finviz screen",
-      "status_note": "breakout but NO UPTREND: close 2.3% over box top 33.78 on 1.59x vol (inside the 3% zone, max buy 34.79), +10.2% today, but the 50-day avg (29.29) is still below its level 5 sessions ago (29.63) after the Dec 9-11 drop on pre-IPO insider/venture selling; a 4-day rebound (Dec 14-17) from 24.59. No company-specific news found for today. Needs the 50-day to turn up while holding above 33.78. Mechanical screen passed it; held back on the uptrend rule | close 34.55 | only this pipeline (not a known scanner signal) | Reddit (info only): no data today"
-    },
-    {
-      "ticker": "FRVO",
-      "name": "Fervo Energy Co",
-      "price": 18.08,
-      "pct_change": 9.24,
-      "volume": 20922493,
-      "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +9.2% on 2.35x vol but extended 6.1% over box top 17.04 (max buy 17.55); wait for a new box | close 18.08 | only this pipeline (not a known scanner signal) | Reddit (info only): no data today"
-    },
-    {
-      "ticker": "EXTR",
-      "name": "Extreme Networks Inc",
-      "price": 32.58,
-      "pct_change": 8.71,
-      "volume": 2488748,
-      "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +8.7% on 1.53x vol but extended 4.3% over box top 31.24 (max buy 32.18); wait for a new box | close 32.58 | AlluSkyRocketStocks scanner signal (2026-12-09 signal, stopped out 2026-12-10) | Reddit (info only): no data today"
-    },
-    {
-      "ticker": "AD",
-      "name": "Array Digital Infrastructure Inc",
-      "price": 37.41,
-      "pct_change": 8.25,
-      "volume": 535806,
-      "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +8.2% on 1.54x vol but extended 5.9% over box top 35.31 (max buy 36.37); wait for a new box | close 37.41 | only this pipeline (not a known scanner signal) | Reddit (info only): no data today"
-    },
-    {
-      "ticker": "JBL",
-      "name": "Jabil Inc",
-      "price": 308.0,
-      "pct_change": 7.16,
-      "volume": 3085221,
-      "source": "Finviz screen",
-      "status_note": "not buyable: +7.2% on 2.39x vol, extended 4.9% over box top 293.50 (max buy 302.31); no uptrend (falling 50-day); reported earnings Dec 16 | close 308.0 | only this pipeline (not a known scanner signal) | Reddit (info only): no data today"
-    },
-    {
-      "ticker": "LSCC",
-      "name": "Lattice Semiconductor Corp",
-      "price": 181.36,
-      "pct_change": 6.37,
-      "volume": 6081318,
-      "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +6.4% on 1.82x vol but extended 4.8% over box top 173.06 (max buy 178.25); wait for a new box | close 181.36 | only this pipeline (not a known scanner signal) | Reddit (info only): no data today"
-    },
-    {
-      "ticker": "DMRA",
-      "name": "Damora Therapeutics Inc",
-      "price": 33.96,
-      "pct_change": 6.29,
-      "volume": 2762047,
-      "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, 0.6% under box top 34.15 on 4.96x vol; needs close above 34.15 (max buy 35.17) on >=1.5x vol | close 33.96 | only this pipeline (not a known scanner signal) | Reddit (info only): no data today"
+      "status_note": "not buyable: +6.0% on 3.72x vol, extended 5.2% over box top 12.82 (max buy 13.20); no uptrend (50-day flat/falling) | close 13.49 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
     }
   ],
   "holding_notes": [
     {
       "ticker": "MGNI",
-      "note": "Open holding: 221 sh, entry 30.59 (Dec 7). Dec 17 close 32.97 (+7.8% vs entry), +5.6% on the day, intraday high 33.17 = new 52-wk high. Stop 27.53 unchanged, lock 33.65 (+10%) not reached (high 33.17, 0.48 short). No manual stop raise. News: no new company release found for Dec 17; sector lift after AppLovin's binding $27.50/share cash offer for Criteo (reported Dec 16); Yospace acquisition (Dec 8); S&P SmallCap 600 addition. Reddit: no data today. ZipTrader did not mention it."
+      "note": "Open holding: 221 sh, entry 30.59 (Dec 7). Dec 18 close 32.88 (+7.5% vs entry), -0.3% on the day; intraday high 33.74 = new high and ABOVE the +10% lock 33.65 (reached intraday), but it closed back below at 32.88. Stop in holdings file 27.53, unchanged; no manual stop raise. The +10% lock was tagged intraday; any stop move follows the lock-then-trail exit rule and is not changed here. Volume 23,626,151 shares = 8.92x 50-day avg (scanner agrees), likely tied to the S&P quarterly rebalance: MGNI joins the S&P SmallCap 600 effective before the open Mon Dec 21 (S&P DJI, Dec 4). News: Barchart '5 Reasons to Watch Red-Hot Magnite Stock Here' (Dec 18, momentum piece, 5-yr high); no new company release found for Dec 18. Reddit: no recent posts found. ZipTrader did not mention it."
     }
   ],
   "youtube": {
@@ -123,8 +174,8 @@
       "handle": "@ZipTrader",
       "url": "https://www.youtube.com/@ziptrader"
     },
-    "checked_at": "2026-12-17T16:31:27-07:00",
-    "asof_close": "2026-12-17",
+    "checked_at": "2026-12-18T16:39:43-07:00",
+    "asof_close": "2026-12-18",
     "videos": [
       {
         "video_id": "M5VwcO03Cpk",
@@ -169,13 +220,13 @@
         "video_title": "4 Stocks To BUY NOW Before 2027 (listed as: THIS DIP IS A GIFT! 4 Stocks To Buy Now.)",
         "video_url": "https://www.youtube.com/watch?v=M5VwcO03Cpk",
         "status": "watch",
-        "note": "6.5% under 14-day box top 381.87 (1.02x vol); needs close above 381.87 on >=1.5x vol (max buy 393.33); downtrend (below falling 50-day avg); 27% off 52-wk high; $1.85T",
+        "note": "7.0% under 14-day box top 381.87 (0.84x vol); needs close above 381.87 on >=1.5x vol (max buy 393.33); downtrend (below falling 50-day avg); 27% off 52-wk high; $1.84T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 381.87,
-        "volume_ratio": 1.02,
-        "close": 357.07,
+        "volume_ratio": 0.84,
+        "close": 355.06,
         "earnings_date": null
       },
       {
@@ -189,14 +240,14 @@
         "video_title": "4 Stocks To BUY NOW Before 2027 (listed as: THIS DIP IS A GIFT! 4 Stocks To Buy Now.)",
         "video_url": "https://www.youtube.com/watch?v=M5VwcO03Cpk",
         "status": "watch",
-        "note": "extended 6.0% over box top 811.11 (max buy 835.44, 1.42x vol); wait for a new box; 32% off 52-wk high; $1.10T",
+        "note": "8.1% under 14-day box top 877.00 (2.02x vol); needs close above 877.00 on >=1.5x vol (max buy 903.31); 36% off 52-wk high; $1.03T",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 811.11,
-        "volume_ratio": 1.42,
-        "close": 859.81,
-        "earnings_date": "2026-12-17"
+        "box_top": 877.0,
+        "volume_ratio": 2.02,
+        "close": 806.37,
+        "earnings_date": null
       },
       {
         "ticker": "AMD",
@@ -209,13 +260,13 @@
         "video_title": "4 Stocks To BUY NOW Before 2027 (listed as: THIS DIP IS A GIFT! 4 Stocks To Buy Now.)",
         "video_url": "https://www.youtube.com/watch?v=M5VwcO03Cpk",
         "status": "watch",
-        "note": "over box top 492.77 by 2.9% but only 0.96x vol (<1.5x); needs a volume close; 23% off 52-wk high; $831.8B",
+        "note": "over box top 509.38 by 0.7% but only 1.07x vol (<1.5x); needs a volume close; 22% off 52-wk high; $841.1B",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 492.77,
-        "volume_ratio": 0.96,
-        "close": 507.18,
+        "box_top": 509.38,
+        "volume_ratio": 1.07,
+        "close": 512.84,
         "earnings_date": "2027-02-02"
       },
       {
@@ -229,18 +280,18 @@
         "video_title": "4 Stocks To BUY NOW Before 2027 (listed as: THIS DIP IS A GIFT! 4 Stocks To Buy Now.)",
         "video_url": "https://www.youtube.com/watch?v=M5VwcO03Cpk",
         "status": "watch",
-        "note": "9.4% under 14-day box top 234.15 (0.95x vol); needs close above 234.15 on >=1.5x vol (max buy 241.17); 40% off 52-wk high; $62.7B",
+        "note": "9.1% under 14-day box top 234.15 (0.63x vol); needs close above 234.15 on >=1.5x vol (max buy 241.17); 39% off 52-wk high; $62.9B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 234.15,
-        "volume_ratio": 0.95,
-        "close": 212.21,
+        "volume_ratio": 0.63,
+        "close": 212.87,
         "earnings_date": null
       },
       {
         "ticker": "UBER",
-        "company": "Uber Technologies Inc",
+        "company": "Uber Technologies",
         "stance": "neutral",
         "context": "Pelosis bought 200 call options May 29 ($0.5-1M) - read as a robotaxi bet; listed among her latest bets that are below their buy price.",
         "timestamp": "6:30",
@@ -249,18 +300,18 @@
         "video_title": "NANCY PELOSI PUT MILLIONS IN THIS STOCK! (listed as: NANCY PELOSI WENT \"ALL-IN\" ON THIS STOCK!)",
         "video_url": "https://www.youtube.com/watch?v=RV_AiYPjiG0",
         "status": "watch",
-        "note": "13.0% under 14-day box top 67.76 (1.34x vol); needs close above 67.76 on >=1.5x vol (max buy 69.79); downtrend (below falling 50-day avg); 33% off 52-wk high; $120.3B",
+        "note": "not evaluated (older than 7 days)",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 67.76,
-        "volume_ratio": 1.34,
-        "close": 58.93,
+        "box_top": null,
+        "volume_ratio": null,
+        "close": null,
         "earnings_date": null
       },
       {
         "ticker": "INTC",
-        "company": "Intel Corp",
+        "company": "Intel",
         "stance": "neutral",
         "context": "Pelosis bought 200 calls May 29 ($1-5M), plus 10,000 shares and 50 calls in July; US govt holds ~10% stake (CHIPS Act). Stock down about half since the May calls.",
         "timestamp": "7:07",
@@ -269,13 +320,13 @@
         "video_title": "NANCY PELOSI PUT MILLIONS IN THIS STOCK! (listed as: NANCY PELOSI WENT \"ALL-IN\" ON THIS STOCK!)",
         "video_url": "https://www.youtube.com/watch?v=RV_AiYPjiG0",
         "status": "watch",
-        "note": "8.3% under 14-day box top 63.92 (0.94x vol); needs close above 63.92 on >=1.5x vol (max buy 65.84); downtrend (below falling 50-day avg); 59% off 52-wk high; $311.4B",
+        "note": "not evaluated (older than 7 days)",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 63.92,
-        "volume_ratio": 0.94,
-        "close": 58.59,
+        "box_top": null,
+        "volume_ratio": null,
+        "close": null,
         "earnings_date": null
       },
       {
