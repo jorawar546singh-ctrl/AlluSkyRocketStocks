@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T17:56:34-07:00",
+ "generated_at": "2026-12-22T17:57:54-07:00",
  "as_of": "2026-12-22",
  "account": {
   "cash_usd": 25.58
@@ -61,6 +61,20 @@
    "vol_x": 1.97,
    "earnings": "2027-02-18",
    "catalyst": "Dec 22 +4.3% to 45.22 on 1.97x vol (+1.4% over 44.59 box top). Activist Elliott Investment Management disclosed a 3.26% stake (Reuters/Benzinga Dec 22), saying Amrize's North American cement business is undervalued (activist stake, not a buyout). Pipeline-only find; next earnings est. Feb 18 2027."
+  },
+  {
+   "ticker": "BNED",
+   "rank": 4,
+   "top": false,
+   "close": 16.78,
+   "box_top": 16.58,
+   "max_buy": 17.08,
+   "stop": 15.1,
+   "lock": 18.46,
+   "stop_basis": null,
+   "vol_x": 2.11,
+   "earnings": "2027-03-09",
+   "catalyst": "Dec 22 +1.2% over 16.58 box top to 16.78 on 2.11x vol (new 52w high). Follow-through on Dec 8 Q2 FY27 results (BNC First Day Complete sales +33% YoY, quarterly dividend raised +25% to $0.10/sh). Market sweep find; next earnings est. Mar 2027."
   }
  ],
  "watch": [
