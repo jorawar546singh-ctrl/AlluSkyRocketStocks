@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T17:49:05-07:00",
+ "generated_at": "2026-12-23T17:50:57-07:00",
  "as_of": "2026-12-23",
  "account": {
   "cash_usd": 25.58
@@ -19,7 +19,22 @@
    "as_of": "2026-12-23"
   }
  ],
- "buy_zone": [],
+ "buy_zone": [
+  {
+   "ticker": "SMC",
+   "rank": 1,
+   "top": true,
+   "close": 37.59,
+   "box_top": 36.8,
+   "max_buy": 37.9,
+   "stop": 33.83,
+   "lock": 41.35,
+   "stop_basis": null,
+   "vol_x": 1.81,
+   "earnings": "~2027-02 (est; Q3 reported 2026-11-09)",
+   "catalyst": "Dec 23 +2.4% to 37.59 on 1.81x vol (+2.1% over 36.80 box top, new 52w high 37.82). Follow-through on Nov 9 Q3 beat & raised 2026 Adj EBITDA guide ($250M-$260M) plus Dec analyst upgrades (Truist initiated Buy $49 PT Dec 7; Zacks Strong Buy Dec 1). Market sweep find (not from scanner); next earnings est. Feb-Mar 2027."
+  }
+ ],
  "watch": [
   {
    "ticker": "BB",
@@ -3905,6 +3920,54 @@
    "also_signaled": "Oct 2"
   },
   {
+   "ticker": "RDWR",
+   "company": "Radware",
+   "signal_date": "2026-10-28",
+   "signal_price": 37.16,
+   "close": 47.48,
+   "gain_pct": 27.77,
+   "chg_5d": 6.41,
+   "chg_20d": null,
+   "days_since_signal": 56,
+   "days_as_runner": 57,
+   "pct_off_52w_high": 4.52,
+   "box_top": 49.73,
+   "box_bottom": 38.6,
+   "box_pos": "inside",
+   "vol_x": 1.38,
+   "setup": "pulling back; inside new box 49.73, a close above on \u22651.5\u00d7 = entry",
+   "state": "basing",
+   "under_10": false,
+   "new_leader": false,
+   "last_bar": "2026-12-23",
+   "spark": [
+    40.7,
+    42.65,
+    41.29,
+    43.21,
+    40.93,
+    39.87,
+    40.84,
+    40.41,
+    42.8,
+    44.62,
+    44.8,
+    47.5,
+    47.4,
+    46.79,
+    47.48
+   ],
+   "other_signals": [
+    {
+     "date": "2026-12-18",
+     "price": 47.5,
+     "gain_pct": -0.04,
+     "closed": null
+    }
+   ],
+   "also_signaled": "Dec 18"
+  },
+  {
    "ticker": "HPQ",
    "company": "HP Inc",
    "signal_date": "2026-05-22",
@@ -3966,54 +4029,6 @@
     }
    ],
    "also_signaled": "Nov 26"
-  },
-  {
-   "ticker": "RDWR",
-   "company": "Radware",
-   "signal_date": "2026-10-28",
-   "signal_price": 37.16,
-   "close": 47.48,
-   "gain_pct": 27.77,
-   "chg_5d": 6.41,
-   "chg_20d": null,
-   "days_since_signal": 56,
-   "days_as_runner": 57,
-   "pct_off_52w_high": 4.52,
-   "box_top": 49.73,
-   "box_bottom": 38.6,
-   "box_pos": "inside",
-   "vol_x": 1.38,
-   "setup": "pulling back; inside new box 49.73, a close above on \u22651.5\u00d7 = entry",
-   "state": "basing",
-   "under_10": false,
-   "new_leader": false,
-   "last_bar": "2026-12-23",
-   "spark": [
-    40.7,
-    42.65,
-    41.29,
-    43.21,
-    40.93,
-    39.87,
-    40.84,
-    40.41,
-    42.8,
-    44.62,
-    44.8,
-    47.5,
-    47.4,
-    46.79,
-    47.48
-   ],
-   "other_signals": [
-    {
-     "date": "2026-12-18",
-     "price": 47.5,
-     "gain_pct": -0.04,
-     "closed": null
-    }
-   ],
-   "also_signaled": "Dec 18"
   },
   {
    "ticker": "SIBN",
@@ -16899,6 +16914,54 @@
    "also_signaled": "Oct 2"
   },
   {
+   "ticker": "RDWR",
+   "company": "Radware",
+   "signal_date": "2026-10-28",
+   "signal_price": 37.16,
+   "close": 47.48,
+   "gain_pct": 27.77,
+   "chg_5d": 6.41,
+   "chg_20d": null,
+   "days_since_signal": 56,
+   "days_as_runner": 57,
+   "pct_off_52w_high": 4.52,
+   "box_top": 49.73,
+   "box_bottom": 38.6,
+   "box_pos": "inside",
+   "vol_x": 1.38,
+   "setup": "pulling back; inside new box 49.73, a close above on \u22651.5\u00d7 = entry",
+   "state": "basing",
+   "under_10": false,
+   "new_leader": false,
+   "last_bar": "2026-12-23",
+   "spark": [
+    40.7,
+    42.65,
+    41.29,
+    43.21,
+    40.93,
+    39.87,
+    40.84,
+    40.41,
+    42.8,
+    44.62,
+    44.8,
+    47.5,
+    47.4,
+    46.79,
+    47.48
+   ],
+   "other_signals": [
+    {
+     "date": "2026-12-18",
+     "price": 47.5,
+     "gain_pct": -0.04,
+     "closed": null
+    }
+   ],
+   "also_signaled": "Dec 18"
+  },
+  {
    "ticker": "HPQ",
    "company": "HP Inc",
    "signal_date": "2026-05-22",
@@ -16960,54 +17023,6 @@
     }
    ],
    "also_signaled": "Nov 26"
-  },
-  {
-   "ticker": "RDWR",
-   "company": "Radware",
-   "signal_date": "2026-10-28",
-   "signal_price": 37.16,
-   "close": 47.48,
-   "gain_pct": 27.77,
-   "chg_5d": 6.41,
-   "chg_20d": null,
-   "days_since_signal": 56,
-   "days_as_runner": 57,
-   "pct_off_52w_high": 4.52,
-   "box_top": 49.73,
-   "box_bottom": 38.6,
-   "box_pos": "inside",
-   "vol_x": 1.38,
-   "setup": "pulling back; inside new box 49.73, a close above on \u22651.5\u00d7 = entry",
-   "state": "basing",
-   "under_10": false,
-   "new_leader": false,
-   "last_bar": "2026-12-23",
-   "spark": [
-    40.7,
-    42.65,
-    41.29,
-    43.21,
-    40.93,
-    39.87,
-    40.84,
-    40.41,
-    42.8,
-    44.62,
-    44.8,
-    47.5,
-    47.4,
-    46.79,
-    47.48
-   ],
-   "other_signals": [
-    {
-     "date": "2026-12-18",
-     "price": 47.5,
-     "gain_pct": -0.04,
-     "closed": null
-    }
-   ],
-   "also_signaled": "Dec 18"
   },
   {
    "ticker": "SIBN",
