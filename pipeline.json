@@ -1,103 +1,121 @@
 {
-  "generated_at": "2026-12-23T17:39:56-07:00",
-  "source_scrape_at": "2026-12-23T14:30:58-07:00",
-  "qualifiers": [],
+  "generated_at": "2026-12-24T17:19:34-07:00",
+  "source_scrape_at": "2026-12-24T14:34:45-07:00",
+  "qualifiers": [
+    {
+      "ticker": "AGLT",
+      "name": "Agility Robotics Inc",
+      "close": 17.86,
+      "max_buy": 18.2,
+      "stop": 16.07,
+      "lock": 19.65,
+      "box_top": 17.67,
+      "volume_ratio": 2.85,
+      "catalyst": "Rebound +22.8% after the Dec 23 pullback. Investing.com (Dec 24): still driven by the Dec 16 business update (>$300M conditional multi-year Digit 5 orders, pipeline 30 to 40 prospects, eight new facility deployments) plus Morgan Stanley adding Agility to its Humanoid 100 list. Form 4s dated Dec 21 for senior leadership were published today; filings did not disclose nature, size or direction.",
+      "earnings_date": null,
+      "reddit": {
+        "sentiment": "mixed",
+        "note": "Moderate WSB chatter Dec 22-24; tone flipped from Dec 23 crash complaints to Dec 24 rebound celebration. Info only, not a buy rule."
+      },
+      "source": "pipeline+youtube"
+    }
+  ],
   "trending": [
     {
-      "ticker": "ALM",
-      "name": "Almonty Industries Inc",
-      "price": 9.21,
-      "pct_change": 10.3,
-      "volume": 18840043,
+      "ticker": "XIFR",
+      "name": "XPLR Infrastructure LP",
+      "price": 10.78,
+      "pct_change": 95.64,
+      "volume": 27821911,
       "source": "Finviz screen",
-      "status_note": "not buyable: under $10 (close 9.21); playbook skips it; also 4.2% over box top 8.84 (extended past the 3% max buy) and 50-day avg falling | close 9.21 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
-    },
-    {
-      "ticker": "USAR",
-      "name": "USA Rare Earth Inc",
-      "price": 5.82,
-      "pct_change": 4.3,
-      "volume": 156315987,
-      "source": "Finviz screen",
-      "status_note": "not buyable: under $10 (close 5.82); playbook skips it | close 5.82 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
-    },
-    {
-      "ticker": "MP",
-      "name": "MP Materials Corp",
-      "price": 40.08,
-      "pct_change": -1.84,
-      "volume": 47995855,
-      "source": "Finviz screen, Yahoo most active (shares)",
-      "status_note": "not buyable: 5.6% under 14-day box top 42.44 (6.76x vol); needs close above 42.44 on >=1.5x vol (max buy 43.71); 48% off 52-wk high; $7.1B | close 40.08 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
+      "status_note": "not buyable: buyout. Ares Management infrastructure fund agreed to buy all public units for $11 cash (Motley Fool / Bloomberg Law, Dec 24). Close 10.78 is +95.6% and 63.3% over box top 6.60 on 12.25x vol, extended past the 3% max; 50-day avg falling | close 10.78 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
     },
     {
       "ticker": "AGLT",
       "name": "Agility Robotics Inc",
-      "price": 14.54,
-      "pct_change": -8.09,
-      "volume": 9795927,
-      "source": "Finviz screen",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, -8.1% today, 12.3% under box top 16.57 on 2.22x vol; needs close above 16.57 (max buy 17.07) on >=1.5x vol; intraday high 17.67 cleared the box top but it closed back at 14.54 (-8.1%) | close 14.54 | only this pipeline (not a known scanner signal) | ZipTrader (info only): bullish (2026-12-20 video) | Reddit (info only): none"
+      "price": 17.86,
+      "pct_change": 22.83,
+      "volume": 12959193,
+      "source": "Finviz screen, Yahoo top gainers",
+      "status_note": "QUALIFIER (pipeline+youtube): uptrend, +22.8% today, close 17.86 is 1.1% over 14-day box top 17.67 on 2.85x vol; max buy 18.20, stop 16.07, lock 19.65. Last earnings 2026-12-02, next not within ~5 trading days. Not a buyout. Not fading. Catalyst: Dec 16 business update plus Morgan Stanley Humanoid 100 add (Investing.com Dec 24) | close 17.86 | only this pipeline (not a known scanner signal) | ZipTrader (info only): bullish (2026-12-20 video) | Reddit (info only): mixed - Moderate: about 18 sampled r/wallstreetbets comments/posts from Dec 22-24, including a Dec 22 YOLO-style post and repeated Dec 24 daily-thread and 2027-pick comments. Sample is capped and not a full count.. r/wallstreetbets \"ANOTHER GME moment $AGLT\"; r/wallstreetbets \"Daily Discussion Thread for December 24, 2026\""
     },
     {
-      "ticker": "SA",
-      "name": "Seabridge Gold, Inc.",
-      "price": 24.65,
-      "pct_change": 14.54,
-      "volume": 2151871,
+      "ticker": "MAAS",
+      "name": "Maase Inc.",
+      "price": 24.3,
+      "pct_change": 18.94,
+      "volume": 244321,
       "source": "Yahoo top gainers",
-      "status_note": "not buyable: extended 3.4% over box top 23.83 (max buy 24.54, 2.16x vol); wait for a new box; 38% off 52-wk high; $2.7B | close 24.65 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
+      "status_note": "TRENDING UP, not yet buyable: uptrend, +18.9% today on 3.20x vol but extended 7.8% over box top 22.54 (max buy 23.22); wait for a new box | close 24.3 | AlluSkyRocketStocks scanner signal (2026-06-12 TRENDING (closed 2026-06-26 stopped_out); 2026-07-16 TRENDING (closed 2026-07-17 stopped_out)) | Reddit (info only): none"
     },
     {
-      "ticker": "ANT",
-      "name": "Anthropic, PBC",
-      "price": 152.91,
-      "pct_change": 10.92,
-      "volume": 150117887,
+      "ticker": "LYCA",
+      "name": "Lycia Therapeutics, Inc.",
+      "price": 46.81,
+      "pct_change": 10.19,
+      "volume": 114076,
+      "source": "Yahoo top gainers",
+      "status_note": "TRENDING UP, not yet buyable: recent listing, checked by hand; first Yahoo bar 2026-10-23, 44 sessions, so no full 50-day avg. Dec 24 +10.2% to 46.81, 8.7% under box top 51.26 (Dec 14 high) on 0.21x vol vs avg of prior sessions; above its rising 20-day average (~41.86). Needs close above 51.26 (max buy 52.80) on >=1.5x vol | close 46.81 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
+    },
+    {
+      "ticker": "GLXY",
+      "name": "Galaxy Digital Inc.",
+      "price": 10.7,
+      "pct_change": 8.85,
+      "volume": 5902936,
+      "source": "Yahoo top gainers",
+      "status_note": "not buyable: 6.6% under 14-day box top 11.46 (0.62x vol); needs close above 11.46 on >=1.5x vol (max buy 11.80); downtrend (below falling 50-day avg); 70% off 52-wk high; $4.1B | close 10.7 | AlluSkyRocketStocks scanner signal (2026-06-09 FADING (closed 2026-06-10 stopped_out)) | Reddit (info only): mixed - Low: 1 sampled r/wallstreetbets comment on Dec 24.. r/wallstreetbets \"Daily Discussion Thread for December 24, 2026\""
+    },
+    {
+      "ticker": "IREN",
+      "name": "IREN LIMITED",
+      "price": 13.74,
+      "pct_change": 8.62,
+      "volume": 60535098,
       "source": "Yahoo most active (shares), Yahoo top gainers",
-      "status_note": "recent listing, checked by hand, not buyable: first Yahoo bar 2026-11-19, 24 sessions, so no 50-day avg; Dec 23 +10.9% to 152.91 on 0.64x vol (vs avg of prior sessions), 2.0% under box top 155.99 (Dec 18 high); intraday high 153.07 stayed under it; needs close above 155.99 (max buy 160.67) on >=1.5x vol. Evaluator errored (too few bars) | close 152.91 | only this pipeline (not a known scanner signal) | Reddit (info only): mixed - High: the Dec 22 r/stocks index-inclusion post was still on the r/stocks rising listing on Dec 23, plus repeated ANT comments in WSB daily and moves threads Dec 22-23. r/stocks \"QQQ bought ANT around $155.07 on Dec. 18 at its ATH. Where is the SEC? How is this not a pump and dump on retail investors?\"; r/wallstreetbets \"FULLPORTING ANT SHORTS (regard edition)\""
+      "status_note": "not buyable: 11.6% under 14-day box top 15.55 (0.80x vol); needs close above 15.55 on >=1.5x vol (max buy 16.02); downtrend (below falling 50-day avg); 81% off 52-wk high; $5.8B | close 13.74 | only this pipeline (not a known scanner signal) | Reddit (info only): mixed - Moderate: about 18 sampled target-subreddit comments from Dec 22-24, mostly r/wallstreetbets daily and pick threads, plus one r/investing neocloud comment.. r/wallstreetbets \"Daily Discussion Thread for December 24, 2026\"; r/wallstreetbets \"Daily Discussion Thread for December 23, 2026\""
     },
     {
-      "ticker": "APLD",
-      "name": "Applied Digital Corporation",
-      "price": 11.58,
-      "pct_change": 8.43,
-      "volume": 23349507,
+      "ticker": "XE",
+      "name": "X-Energy, Inc.",
+      "price": 10.75,
+      "pct_change": 7.39,
+      "volume": 7805632,
       "source": "Yahoo top gainers",
-      "status_note": "not buyable: 31.0% under 14-day box top 16.79 (0.82x vol); needs close above 16.79 on >=1.5x vol (max buy 17.29); downtrend (below falling 50-day avg); 77% off 52-wk high; $3.5B | close 11.58 | AlluSkyRocketStocks scanner signal (2026-04-23 FADING (closed 2026-04-27 stopped_out)) | Reddit (info only): none"
+      "status_note": "not buyable: 5.0% under 14-day box top 11.32 (1.03x vol); needs close above 11.32 on >=1.5x vol (max buy 11.66); 71% off 52-wk high; $4.4B | close 10.75 | only this pipeline (not a known scanner signal) | Reddit (info only): bullish - Low: 1 sampled r/wallstreetbets comment about 2 days ago.. r/wallstreetbets \"What Are Your Moves Tomorrow, December 22, 2026\""
     },
     {
-      "ticker": "ABVX",
-      "name": "Abivax SA",
-      "price": 81.85,
-      "pct_change": 7.75,
-      "volume": 1529795,
-      "source": "Yahoo top gainers",
-      "status_note": "not buyable: 4.8% under 14-day box top 85.95 (1.07x vol); needs close above 85.95 on >=1.5x vol (max buy 88.53); downtrend (below falling 50-day avg); 45% off 52-wk high; $7.2B | close 81.85 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
+      "ticker": "MSTR",
+      "name": "Strategy Inc",
+      "price": 65.9,
+      "pct_change": 7.31,
+      "volume": 33907515,
+      "source": "Yahoo most active (shares), Yahoo top gainers",
+      "status_note": "not buyable: 7.3% under 14-day box top 71.10 (1.25x vol); needs close above 71.10 on >=1.5x vol (max buy 73.23); downtrend (below falling 50-day avg); 66% off 52-wk high; $27.8B | close 65.9 | only this pipeline (not a known scanner signal) | Reddit (info only): mixed - High: about 24 sampled r/wallstreetbets comments from Dec 22-24, many on the Dec 24 daily thread. MarketGrep listed MSTR with 17 WSB mentions.. r/wallstreetbets \"Daily Discussion Thread for December 24, 2026\"; r/wallstreetbets \"What Are Your Moves Tomorrow, December 24, 2026\""
     },
     {
-      "ticker": "ERAS",
-      "name": "Erasca, Inc.",
-      "price": 19.64,
-      "pct_change": 7.73,
-      "volume": 3948955,
+      "ticker": "GNRC",
+      "name": "Generac Holdlings Inc.",
+      "price": 239.55,
+      "pct_change": 6.41,
+      "volume": 1191377,
       "source": "Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +7.7% today, 2.3% under box top 20.10 on 0.63x vol; needs close above 20.10 (max buy 20.70) on >=1.5x vol | close 19.64 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
+      "status_note": "TRENDING UP, not yet buyable: uptrend, +6.4% today, 0.3% over box top 238.92 (max buy 246.09) but only 1.06x vol (<1.5x); needs a volume close | close 239.55 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
     },
     {
-      "ticker": "VERA",
-      "name": "Vera Therapeutics, Inc.",
-      "price": 30.46,
-      "pct_change": 7.63,
-      "volume": 1121748,
+      "ticker": "TPR",
+      "name": "Tapestry, Inc.",
+      "price": 129.87,
+      "pct_change": 5.79,
+      "volume": 2371693,
       "source": "Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +7.6% today, 18.6% under box top 37.40 on 0.76x vol; needs close above 37.40 (max buy 38.52) on >=1.5x vol | close 30.46 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
+      "status_note": "TRENDING UP, not yet buyable: uptrend, +5.8% today, 2.0% under box top 132.54 on 0.87x vol; needs close above 132.54 (max buy 136.52) on >=1.5x vol | close 129.87 | only this pipeline (not a known scanner signal) | Reddit (info only): none"
     }
   ],
   "holding_notes": [
     {
       "ticker": "MGNI",
-      "note": "Open holding per holdings.json: 221 sh, entry 30.59 (Dec 7); user confirmed Dec 22 still holding with the stop still at 27.53 in Wealthsimple. Lock level 33.65: if it trades at or above 33.65, move the stop to 33.65 (the Dec 18 high 33.74 and Dec 21 high 33.90 reached it, but the stop was not moved). Dec 23: open 32.21, high 32.48, low 31.34, close 31.50 (-1.7% day, +3.0% vs entry 30.59), volume 2,441,973 = 0.77x 50-day avg. High 32.48 stayed below the 33.65 lock; low 31.34 stayed well above the 27.53 stop. Close 31.50 is 7.1% under the 14-day box top 33.90; uptrend intact (above rising 50-day 27.14). News: no new Magnite company release found for Dec 23 (recent items: S&P SmallCap 600 inclusion effective Dec 21, pending Yospace acquisition expected to close early January, NBCUniversal live-inventory pact Dec 19). Reddit: no recent posts found. ZipTrader did not mention it."
+      "note": "Open holding per holdings.json: 221 sh, entry 30.59 (Dec 7); user confirmed Dec 22 still holding with the stop still at 27.53 in Wealthsimple. Lock level 33.65: if it trades at or above 33.65, move the stop to 33.65 (the Dec 18 high 33.74 and Dec 21 high 33.90 reached it, but the stop was not moved). Dec 24 (Christmas Eve early close): open 31.89, high 33.51, low 31.83, close 33.27 (+5.6% day, +8.8% vs entry 30.59), volume 1,917,850 = 0.60x 50-day avg. High 33.51 stayed below the 33.65 lock; low 31.83 stayed well above the 27.53 stop. Close 33.27 is 1.9% under the 14-day box top 33.90; uptrend intact (above rising 50-day 27.33). News: MarketBeat Dec 24 notes the +5.2% midday move and light volume; no new Magnite company release found for Dec 24 (recent items: S&P SmallCap 600 inclusion effective Dec 21, pending Yospace acquisition). Reddit: no recent posts found. ZipTrader did not mention it."
     }
   ],
   "youtube": {
@@ -105,8 +123,8 @@
       "handle": "@ZipTrader",
       "url": "https://www.youtube.com/@ziptrader"
     },
-    "checked_at": "2026-12-23T16:41:24-07:00",
-    "asof_close": "2026-12-23",
+    "checked_at": "2026-12-24T16:32:12-07:00",
+    "asof_close": "2026-12-24",
     "videos": [
       {
         "video_id": "ZgnGW-xpiJY",
@@ -150,14 +168,14 @@
         "video_id": "ZgnGW-xpiJY",
         "video_title": "This Stock Looks Like The NEXT NVIDIA (listed as: This $13 Stock Can Change (EARLY BUYERS) Lives)",
         "video_url": "https://www.youtube.com/watch?v=ZgnGW-xpiJY",
-        "status": "watch",
-        "note": "10.5% under 14-day box top 16.25 (2.29x vol); needs close above 16.25 on >=1.5x vol (max buy 16.74); 26% off 52-wk high; $3.5B",
-        "max_buy": null,
-        "stop": null,
-        "lock": null,
-        "box_top": 16.25,
-        "volume_ratio": 2.29,
-        "close": 14.54,
+        "status": "qualifier",
+        "note": "passes all rules: close 17.86, 1.1% over box top 17.67 on 2.85x vol; buy <= 18.20, stop 16.07, lock 19.65 (recompute from your fill)",
+        "max_buy": 18.2,
+        "stop": 16.07,
+        "lock": 19.65,
+        "box_top": 17.67,
+        "volume_ratio": 2.85,
+        "close": 17.86,
         "earnings_date": null
       },
       {
