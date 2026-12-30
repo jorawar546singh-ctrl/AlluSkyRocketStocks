@@ -1,35 +1,34 @@
 ---
-date: 2026-12-28
+date: 2026-12-29
 ---
-**Evening report: Mon Dec 28**
+**Evening report: Tue Dec 29**
 
-**Open trade:** MGNI +8.5% hold
+**Open trade:** MGNI +8.7% hold
 
 **Runners:**
-- **New leaders:** CMBT +26.6%, SYNA +25.1%
-- **New on the runner list:** MMM +10.5%, MSI +10.2%
-- **Top 5 by 5-day change:** ECO +15.6%, CLF +15.0%, ALEC +10.9%, HPQ +9.6%, RBRK +9.5%
+- **New leaders:** GTN +50.5%, FTNT +26.4%, FIGS +25.8%, PLX +25.2%, RPD +11.9%, DSX +9.0%
+- **New on the runner list:** S +14.7%, QMCO +13.9%, NTSK +12.0%, RPD +11.9%, ATRC +11.3%, TRMD +11.2%, DSX +9.0%
+- **Top 5 by 5-day change:** ECO +14.0%, RPD +12.7%, GTN +10.8%, DSX +10.7%, CLF +10.5%
 - **State changes:**
-  - Basing to running: PACS +25.8%, TPC +15.4%, FTRE +12.4%
-  - Running to basing: HNGE +167.5%, GKOS +72.2%, BB +65.1%, RAL +41.0%, MAAS +36.8%, ATEN +26.3%, FTNT +23.2%, ZIM +23.1%, ANET +18.9%, AMC +12.8%, SEPN +12.2%, CRCT +10.7%, RLAY +10.5%
-  - Rolling over to basing: OSPN +32.0%
-  - Basing to rolling over: TEVA +15.5%, EWTX +12.9%, IMAX +11.9%
-- **Removed:** ATRC +9.1%, SHOP +8.6%, TRMD +8.0%, SENS -13.7%, MPC -14.0%, INDP -28.1%
-- **Basing close to the box top:** HNGE +167.5%, SAIL +112.8%, NSIT +109.8%, GKOS +72.2%, CHEF +55.9%, ARDT +51.6%, LIFE +49.8%, GTN +42.5%, RAL +41.0%, OKTA +33.6%, RDWR +31.5%, HPQ +30.5%, HAE +28.9%, RXO +28.7%, ATEN +26.3%, SYNA +25.1%, FTNT +23.2%, ZIM +23.1%, SIGI +22.2%, LIND +21.9%, MGNI +20.6%, DGX +19.1%, ANET +18.9%, APPN +17.2%, AMGN +16.4%, PRCH +13.6%, NWE +13.3%, GFR +12.8%, RVTY +12.8%, REGN +12.1%, PGNY +11.5%, MMM +10.5%
-- **Above the box on light volume:** CON, RBRK, CLF, CMBT, ARMK, ECO, FTRE, MSI, SGHT
+  - Basing to running: EXTR +59.7%, ARDT +52.8%, GTN +50.5%, OKTA +40.3%, RDWR +33.8%, HAE +30.9%, ATEN +29.0%, FTNT +26.4%, ZIM +24.1%, DGX +19.9%, ZIP +18.5%, ANET +18.0%
+  - Running to basing: PUBM +37.3%, CON +34.7%, CLF +30.2%, RCEL +30.2%, ANF +28.2%, BIP +26.7%, PACS +26.6%, ARMK +25.5%, TPC +15.7%
+  - Rolling over to basing: HELE +48.8%, ABM +26.7%
+  - Basing to rolling over: MAAS +36.9%, TBBB +30.1%, SYNA +24.5%, DCTH +14.7%
+- **Removed:** ALEC +0.3%, CEVA -13.8%, INTC -29.3%
+- **Basing close to the box top:** HNGE +170.6%, SAIL +114.1%, NSIT +111.1%, XERS +103.8%, GKOS +70.7%, FROG +68.2%, CHEF +56.8%, LIFE +50.3%, HELE +48.8%, RAL +39.2%, PUBM +37.3%, CON +34.7%, OSPN +34.0%, HPQ +30.4%, CLF +30.2%, RXO +28.3%, BIP +26.7%, PACS +26.6%, ARMK +25.5%, SIGI +22.8%, LIND +22.0%, MGNI +20.8%, SLDE +19.9%, AVAH +19.7%, APPN +18.8%, AMGN +16.9%, OOMA +16.4%, TPC +15.7%, CRWD +15.4%, PRCH +15.3%, PD +14.1%, CRCT +13.3%, NWE +13.3%, REGN +13.0%, AVPT +12.9%, RVTY +12.8%, PGNY +12.2%, GFR +12.0%, MMM +11.3%
+- **Above the box on volume but extended:** CMBT +31.9%, DSX +9.0%
+- **Above the box on light volume:** EXTR +59.7%, ARDT +52.8%, GTN +50.5%, OKTA +40.3%, RBRK +39.6%, PCRX +32.1%, HAE +30.9%, FTNT +26.4%, DK +24.9%, ZIM +24.1%, ECO +20.2%, SGHT +20.2%, ZIP +18.5%, S +14.7%, QMCO +13.9%, FTRE +13.3%, NTSK +12.0%, RPD +11.9%, TRMD +11.2%
 - **Market sweep:**
-  - New: MOD +86.1%, PLAY +69.7%, QMCO +67.4%, AMBQ +30.7%, XE +29.1%, STX +28.4%, TXG +27.1%, MTZ +25.7%, ZS +25.6%, EE +20.4%
-  - Top 3 by 1-month gain: AGLT +144.4%, SMMT +107.8%, IQMX +92.9%
-  - Basing near the box top: UTI +42.5%, RBLX +41.1%, ATRO +29.5%, ADEA +26.1%, CHTR +26.0%
+  - New: IONQ +28.4%, LINC +27.1%
+  - Top 3 by 1-month gain: AGLT +121.2%, SMMT +102.3%, MOD +80.2%
+  - Basing near the box top: XRN +41.0%, RBLX +37.6%, CRWV +27.9%, AVGO +27.4%
 
-**Buy zone:** none
-- Dropped off: AGLT -13.2%
-- Not yet: BNED -1.8%
+**Buy zone:** TLS +3.0%, YOU +2.8%
 
-**Early winners:** ATEN +26.3%, TLN +8.7%, EXTR +8.7%, KMX +8.4%
+**Early winners:** RPD +11.9%, RLAY +10.7%, SHOP +9.9%, TLN +8.8%, VAC +5.8%
 
-**Watch:** TLS +0.2%, TLN +0.1%, CARS -0.3%, KMX -0.9%, CSCO -1.3%, RDWR -1.7%, PLTR -2.0%, SSNC -2.1%, LOAR -3.0%, JOYY -3.1%, HRMY -3.2%, RLAY -4.0%, BB -4.3%, RELY -4.8%
-- Pipeline: DG +0.1%, ANF -0.5%, S -0.5%, YOU -0.9%, DLTR -1.5%, F -2.2%, MZTI -3.6%, ANT -4.8%, TSLA -5.0%, TXRH -6.5%, BOOT -8.2%
-- Fails uptrend: AB +2.5%
-- Reddit (info only): NVDA, INTC, CRWV, SPCX, ANF, ANT
-- Dropped off: SHOP, SGRY
+**Watch:** CSCO +0.7%, TLN +0.0%, RDWR -0.0%, CARS -0.2%, KMX -1.1%, PLTR -1.2%, SSNC -2.0%, JOYY -3.4%, RLAY -3.8%, LOAR -3.8%, HRMY -3.9%, BB -4.9%, RELY -5.6%
+- Under $10: NLST +3.2%
+- Pipeline: AKAM +0.5%, EXTR +1.0%, BCO +1.7%, BEP -0.3%, BRBR -0.6%, DG -0.8%, MZTI -1.4%, FROG -2.9%, SPCX -3.4%, ANF -4.1%, TXRH -4.3%, TSLA -5.4%, JMKE -7.1%
+- Extended: NMM +5.1%, S +4.3%, CMBT +4.0%, OKTA +3.7%, RBRK +3.6%
+- Reddit (info only): USAR, NVDA, MP, SPCX, SNDK, INTC, ANT
