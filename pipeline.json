@@ -1,103 +1,121 @@
 {
-  "generated_at": "2026-12-30T17:15:08-07:00",
-  "source_scrape_at": "2026-12-30T14:36:24-07:00",
-  "qualifiers": [],
-  "trending": [
-    {
-      "ticker": "AVPT",
-      "name": "AvePoint Inc",
-      "price": 22.04,
-      "pct_change": 13.49,
-      "volume": 7444481,
-      "source": "Finviz screen, Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +13.5% today, extended 12.4% over box top 19.60 (max buy 20.19, 2.51x vol); wait for a new box; 3% off 52-wk high; $4.6B | close 22.04 | AlluSkyRocketStocks scanner signal (2026-10-28 TRENDING (closed 2026-10-29 stopped_out)) | Reddit (info only): none - Only stored mention is 36 days old in r/Wallstreetbetsnew and is not about AvePoint's move. Web search did not surface a newer target-subreddit post."
-    },
+  "generated_at": "2026-12-31T17:22:36-07:00",
+  "source_scrape_at": "2026-12-31T14:36:55-07:00",
+  "qualifiers": [
     {
       "ticker": "RBRK",
       "name": "Rubrik Inc",
-      "price": 164.62,
-      "pct_change": 10.17,
-      "volume": 7323949,
-      "source": "Finviz screen, Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +10.2% today, extended 9.3% over box top 150.64 (max buy 155.16, 1.97x vol); wait for a new box; 2% off 52-wk high; $34.4B | close 164.62 | AlluSkyRocketStocks scanner signal (2026-08-27 TRENDING (closed 2026-08-28 stopped_out)) | Reddit (info only): mixed - Bullish momentum comments sit next to skepticism that an unprofitable name keeps rising."
+      "close": 167.97,
+      "max_buy": 172.16,
+      "stop": 151.17,
+      "lock": 184.77,
+      "box_top": 167.15,
+      "volume_ratio": 1.98,
+      "catalyst": "Cybersecurity rally after Alphabet's Dec 29 disclosure that an intruder copied code from two Gemini AI models, plus reports of attempted infiltrations of Anthropic's Claude systems. Investing.com Dec 31: sector rotation into data-protection names, Wedbush named Rubrik among companies positioned for AI-driven threats, and year-end buying. No new Rubrik company release on the IR press-release list after Dec 8. Not a buyout.",
+      "earnings_date": "2027-03-11",
+      "reddit": {
+        "sentiment": "mixed",
+        "note": "Profit-taking and dip complaints sit next to a fundamental defense; some skepticism that an unprofitable name keeps rising. Info only."
+      },
+      "source": "pipeline"
+    }
+  ],
+  "trending": [
+    {
+      "ticker": "RBRK",
+      "name": "Rubrik Inc",
+      "price": 167.97,
+      "pct_change": 2.03,
+      "volume": 7579105,
+      "source": "Finviz screen",
+      "status_note": "QUALIFIER: passes every playbook rule: uptrend, +2.0% today; close 167.97, 0.5% over 14-day box top 167.15 on 1.98x vol; max buy 172.16, stop 151.17, lock 184.77; 2% off 52-wk high; $35.1B | close 167.97 | AlluSkyRocketStocks scanner signal (2026-08-27 TRENDING (closed 2026-08-28 stopped_out)) | Reddit (info only): mixed - Tone mixes profit-taking and dip complaints with a fundamental defense. Background only."
     },
     {
-      "ticker": "NTSK",
-      "name": "Netskope Inc",
-      "price": 44.88,
-      "pct_change": 8.17,
-      "volume": 13024519,
-      "source": "Finviz screen, Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +8.2% today, extended 7.7% over box top 41.69 (max buy 42.94, 1.45x vol); wait for a new box; 1% off 52-wk high; $18.7B | close 44.88 | AlluSkyRocketStocks scanner signal (2026-12-03 TRENDING) | Reddit (info only): bullish - Small but one-sided bullish sample tied to the cybersecurity move."
+      "ticker": "USAR",
+      "name": "USA Rare Earth Inc",
+      "price": 6.45,
+      "pct_change": -2.71,
+      "volume": 52221396,
+      "source": "Finviz screen",
+      "status_note": "excluded: under $10 (close 6.45); playbook skips it | close 6.45 | only this pipeline (not a known scanner signal) | Reddit (info only): bullish - Most sampled comments are calls, upside targets, or rare-earth catalyst questions. One Dec 31 comment says USAR dropped as magnet restrictions went in place. Background only."
     },
     {
-      "ticker": "S",
-      "name": "SentinelOne Inc",
-      "price": 39.41,
-      "pct_change": 7.74,
-      "volume": 32732544,
-      "source": "Finviz screen, Yahoo most active (shares), Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +7.7% today, extended 7.6% over box top 36.61 (max buy 37.71, 2.79x vol); wait for a new box; 4% off 52-wk high; $13.7B | close 39.41 | AlluSkyRocketStocks scanner signal (2026-12-05 TRENDING) | ZipTrader (info only): bullish (2026-12-27 video); YouTube evaluation status watch, not a qualifier | Reddit (info only): none - No sampled comment in r/stocks, r/wallstreetbets, r/investing, r/StockMarket or r/options clearly discussed SentinelOne. Web search only returned older SentinelOne posts. A 'none' here is not proof of zero chatter, be..."
+      "ticker": "HBM",
+      "name": "Hudbay Minerals Inc.",
+      "price": 20.44,
+      "pct_change": 13.05,
+      "volume": 10778627,
+      "source": "Yahoo top gainers",
+      "status_note": "not buyable: not an uptrend (close above a falling 50-day avg), +13.1% today; extended 5.3% over box top 19.41 (max buy 19.99, 2.25x vol); wait for a new box; 36% off 52-wk high; $9.1B | close 20.44 | only this pipeline (not a known scanner signal) | Reddit (info only): none - Do not treat memory-chip HBM comments as Hudbay discussion. Background only."
     },
     {
-      "ticker": "CVLT",
-      "name": "Commvault Systems Inc",
-      "price": 198.36,
-      "pct_change": 5.28,
-      "volume": 1071208,
-      "source": "Finviz screen, Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +5.3% today, extended 4.9% over box top 189.16 (max buy 194.83, 1.53x vol); wait for a new box; 1% off 52-wk high; $8.1B | close 198.36 | AlluSkyRocketStocks scanner signal (2026-12-03 TRENDING (closed 2026-12-11 stopped_out)) | Reddit (info only): none - The r/stockstobuytoday comment is about 5 hours old and mildly constructive, but it is outside r/stocks, r/wallstreetbets, r/investing, r/StockMarket and r/options. A WSB one-word CVLT comment is 6 days old."
-    },
-    {
-      "ticker": "BB",
-      "name": "BlackBerry Limited",
-      "price": 14.46,
-      "pct_change": 11.66,
-      "volume": 43820792,
+      "ticker": "FCX",
+      "name": "Freeport-McMoRan, Inc.",
+      "price": 56.3,
+      "pct_change": 12.53,
+      "volume": 42414236,
       "source": "Yahoo most active (shares), Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +11.7% today, extended 6.2% over box top 13.62 (max buy 14.03, 2.99x vol); wait for a new box; 1% off 52-wk high; $8.4B | close 14.46 | AlluSkyRocketStocks scanner signal (2026-05-22 TRENDING (closed 2026-11-18 expired); 2026-12-18 TRENDING) | Reddit (info only): bullish - Tone is mostly celebratory after the cybersecurity/CES run. One WSB comment regrets selling BB calls yesterday. Background only."
+      "status_note": "not buyable: not an uptrend (close above a falling 50-day avg), +12.5% today; extended 5.0% over box top 53.64 (max buy 55.25, 3.07x vol); wait for a new box; 30% off 52-wk high; $80.8B | close 56.30 | AlluSkyRocketStocks scanner signal (2026-08-21 FADING (closed 2026-09-10 stopped_out)) | Reddit (info only): bullish - Tone is mostly profit and surprise at the copper rally. Background only."
     },
     {
-      "ticker": "FSLY",
-      "name": "Fastly, Inc.",
-      "price": 21.67,
-      "pct_change": 6.7,
-      "volume": 5200566,
+      "ticker": "JSM",
+      "name": "Navient Corporation - 6% Senior",
+      "price": 12.35,
+      "pct_change": 7.48,
+      "volume": 100112,
       "source": "Yahoo top gainers",
-      "status_note": "not buyable: not an uptrend (close above a falling 50-day avg), +6.7% today. over box top 21.64 by 0.2% but only 1.02x vol (<1.5x); needs a volume close; 38% off 52-wk high; $3.5B | close 21.67 | AlluSkyRocketStocks scanner signal (2026-08-10 FADING (closed 2026-08-18 stopped_out); 2026-09-23 FADING (closed 2026-09-24 stopped_out)) | Reddit (info only): none - Latest ChartExchange hit is a 6-day-old WSB comment that only says 'FSLY'."
+      "status_note": null
     },
     {
-      "ticker": "IONQ",
-      "name": "IonQ, Inc.",
-      "price": 33.92,
-      "pct_change": 5.83,
-      "volume": 64152222,
-      "source": "Yahoo most active (shares), Yahoo top gainers",
-      "status_note": "not buyable: not an uptrend (close above a falling 50-day avg), +5.8% today. 11.2% under 14-day box top 38.19 (2.39x vol); needs close above 38.19 on >=1.5x vol (max buy 39.34); 54% off 52-wk high; $15.7B | close 33.92 | only this pipeline (not a known scanner signal) (market-sweep runner, not a scanner signal) | Reddit (info only): mixed - The catalyst discussed is S&P MidCap 400 inclusion effective Jan 4. Holders cheering the gain sit beside people calling it a pump."
-    },
-    {
-      "ticker": "RDWR",
-      "name": "Radware Ltd.",
-      "price": 52.54,
-      "pct_change": 5.67,
-      "volume": 588010,
+      "ticker": "SLS",
+      "name": "SELLAS Life Sciences Group, Inc",
+      "price": 10.24,
+      "pct_change": 7.45,
+      "volume": 9951799,
       "source": "Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +5.7% today, extended 4.6% over box top 50.25 (max buy 51.76, 1.06x vol); wait for a new box; 2% off 52-wk high; $2.2B | close 52.54 | AlluSkyRocketStocks scanner signal (2026-10-28 TRENDING (closed 2026-10-29 stopped_out); 2026-12-18 TRENDING) | Reddit (info only): none - Only ChartExchange hit is a 63-day-old r/RobinHood earnings calendar that is not a Radware discussion."
+      "status_note": "not buyable: downtrend (below falling 50-day avg), +7.5% today; 43.6% under 14-day box top 18.14 (0.83x vol); needs close above 18.14 on >=1.5x vol (max buy 18.68); 59% off 52-wk high; $2.2B | close 10.24 | AlluSkyRocketStocks scanner signal (2026-06-26 FADING (closed 2026-07-27 stopped_out); 2026-08-21 FADING (closed 2026-08-24 stopped_out); 2026-11-18 FADING (closed 2026-11-25 stopped_out)) | Reddit (info only): mixed - Most recent SLS chatter is in biotech and stock-pick subs, not the five target subs. Background only."
     },
     {
-      "ticker": "NET",
-      "name": "Cloudflare, Inc.",
-      "price": 417.01,
-      "pct_change": 4.9,
-      "volume": 4351406,
+      "ticker": "HCM",
+      "name": "HUTCHMED (China) Limited",
+      "price": 14.45,
+      "pct_change": 5.24,
+      "volume": 83612,
       "source": "Yahoo top gainers",
-      "status_note": "TRENDING UP, not yet buyable: uptrend, +4.9% today, extended 3.4% over box top 403.26 (max buy 415.36, 0.91x vol); wait for a new box; 3% off 52-wk high; $148.4B | close 417.01 | AlluSkyRocketStocks scanner signal (2026-12-03 TRENDING (closed 2026-12-10 stopped_out)) | Reddit (info only): bullish - Most comments are about the rally and cybersecurity strength, with some profit/valuation skepticism."
+      "status_note": "not buyable: not an uptrend (close above a falling 50-day avg), +5.2% today; 3.8% under 14-day box top 15.02 (2.07x vol); needs close above 15.02 on >=1.5x vol (max buy 15.47); 12% off 52-wk high; $2.5B | close 14.45 | only this pipeline (not a known scanner signal) | Reddit (info only): none - False ticker match. No recent HUTCHMED discussion found. Background only."
+    },
+    {
+      "ticker": "AGLT",
+      "name": "Agility Robotics, Inc.",
+      "price": 13.97,
+      "pct_change": 5.04,
+      "volume": 6088821,
+      "source": "Yahoo top gainers",
+      "status_note": "TRENDING UP, not yet buyable: uptrend, +5.0% today; 23.5% under 14-day box top 18.27 (1.21x vol); needs close above 18.27 on >=1.5x vol (max buy 18.82); 29% off 52-wk high; $3.4B | close 13.97 | only this pipeline (not a known scanner signal) (market-sweep runner, not a scanner signal) | ZipTrader (info only): bullish (2026-12-27 video); YouTube evaluation status watch, not a qualifier | Reddit (info only): bullish - Thin and mildly constructive. Background only."
+    },
+    {
+      "ticker": "ERO",
+      "name": "Ero Copper Corp.",
+      "price": 20.19,
+      "pct_change": 4.99,
+      "volume": 2454533,
+      "source": "Yahoo top gainers",
+      "status_note": "not buyable: downtrend (below falling 50-day avg), +5.0% today; 8.3% under 14-day box top 22.01 (1.48x vol); needs close above 22.01 on >=1.5x vol (max buy 22.67); 51% off 52-wk high; $2.1B | close 20.19 | AlluSkyRocketStocks scanner signal (2026-08-07 FADING (closed 2026-10-21 faded)) | Reddit (info only): none - No target-subreddit discussion found. Background only."
+    },
+    {
+      "ticker": "PSLV",
+      "name": "\"Sprott Physical Silver Trust\"",
+      "price": 13.52,
+      "pct_change": 4.64,
+      "volume": 8895398,
+      "source": "Yahoo top gainers",
+      "status_note": null
     }
   ],
   "holding_notes": [
     {
       "ticker": "MGNI",
-      "note": "Open holding per holdings.json: 221 sh, entry 30.59 (Dec 7); user confirmed Dec 22 still holding with the stop still at 27.53 in Wealthsimple. Lock level 33.65: if it trades at or above 33.65, move the stop to 33.65 (the Dec 18 high 33.74 and Dec 21 high 33.90 reached it, but the stop was not moved). Dec 30 session: open 33.22, high 33.39, low 32.46, close 32.55 (-2.1% day, +6.4% vs entry 30.59), volume 1,557,159 = 0.49x 50-day avg. High 33.39 stayed 0.26 below the 33.65 lock; low 32.46 stayed well above the 27.53 stop. Close 32.55 is 4.0% under the 14-day box top 33.90; uptrend intact (above rising 50-day 27.88). News: no new Magnite company release found for Dec 30; a Dec 30 midday note said no new company-specific catalyst was detected. Recent items remain the Dec 7 S&P SmallCap 600 addition, the Dec 8 agreement to acquire Yospace and the Dec 9 Zee 5 partnership. Next catalyst noted is Q4 earnings expected Feb 24, 2027. Reddit: no recent target-subreddit posts found (latest ChartExchange hit is 5 days old in r/ValueInvesting). ZipTrader did not mention it."
+      "note": "Open holding per holdings.json: 221 sh, entry 30.59 (Dec 7); user confirmed Dec 22 still holding with the stop still at 27.53 in Wealthsimple. Lock level 33.65: if it trades at or above 33.65, move the stop to 33.65 (the Dec 18 high 33.74 and Dec 21 high 33.90 reached it, but the stop was not moved). Dec 31 session: open 32.34, high 32.50, low 31.76, close 32.31 (-0.7% day, +5.6% vs entry 30.59), volume ratio 0.64x 50-day avg. High 32.50 stayed 1.15 below the 33.65 lock; low 31.76 stayed well above the 27.53 stop. Close 32.31 is 4.7% under the 14-day box top 33.90; uptrend intact (above rising 50-day 28.05). News: Freedom Broker initiated coverage of Magnite on Dec 31 at Hold with a $26 price target (MarketBeat/Briefing.com). No new Magnite company release found for Dec 31. Earlier items remain the Dec 7 S&P SmallCap 600 addition, the Dec 8 agreement to acquire Yospace and the Dec 9 Zee 5 partnership. Next catalyst noted is Q4 earnings expected Feb 24, 2027. Reddit: no recent target-subreddit posts found (latest ChartExchange hit is about 6 days old in r/ValueInvesting). ZipTrader did not mention it."
     }
   ],
   "youtube": {
@@ -105,8 +123,8 @@
       "handle": "@ZipTrader",
       "url": "https://www.youtube.com/@ziptrader"
     },
-    "checked_at": "2026-12-30T16:34:21-07:00",
-    "asof_close": "2026-12-30",
+    "checked_at": "2026-12-31T16:33:09-07:00",
+    "asof_close": "2026-12-31",
     "videos": [
       {
         "video_id": "ILg6bzYJaXc",
@@ -151,13 +169,13 @@
         "video_title": "THE #1 STOCK TO BUY FOR 2027 (listed as: 7 Stocks To BUY & HOLD For 2027)",
         "video_url": "https://www.youtube.com/watch?v=ILg6bzYJaXc",
         "status": "watch",
-        "note": "27.2% under 14-day box top 18.27 (1.85x vol); needs close above 18.27 on >=1.5x vol (max buy 18.82); 32% off 52-wk high; $3.2B",
+        "note": "23.5% under 14-day box top 18.27 (1.21x vol); needs close above 18.27 on >=1.5x vol (max buy 18.82); 29% off 52-wk high; $3.4B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 18.27,
-        "volume_ratio": 1.85,
-        "close": 13.3,
+        "volume_ratio": 1.21,
+        "close": 13.97,
         "earnings_date": "2027-03-03"
       },
       {
@@ -171,13 +189,13 @@
         "video_title": "THE #1 STOCK TO BUY FOR 2027 (listed as: 7 Stocks To BUY & HOLD For 2027)",
         "video_url": "https://www.youtube.com/watch?v=ILg6bzYJaXc",
         "status": "watch",
-        "note": "4.6% under 14-day box top 406.20 (0.55x vol); needs close above 406.20 on >=1.5x vol (max buy 418.39); 15% off 52-wk high; $1.53T",
+        "note": "4.0% under 14-day box top 406.20 (0.69x vol); needs close above 406.20 on >=1.5x vol (max buy 418.39); 15% off 52-wk high; $1.54T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 406.2,
-        "volume_ratio": 0.55,
-        "close": 387.54,
+        "volume_ratio": 0.69,
+        "close": 389.99,
         "earnings_date": null
       },
       {
@@ -191,13 +209,13 @@
         "video_title": "THE #1 STOCK TO BUY FOR 2027 (listed as: 7 Stocks To BUY & HOLD For 2027)",
         "video_url": "https://www.youtube.com/watch?v=ILg6bzYJaXc",
         "status": "watch",
-        "note": "extended 7.6% over box top 36.61 (max buy 37.71, 2.79x vol); wait for a new box; 4% off 52-wk high; $13.7B",
+        "note": "4.7% under 14-day box top 41.23 (1.23x vol); needs close above 41.23 on >=1.5x vol (max buy 42.47); 5% off 52-wk high; $13.6B",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 36.61,
-        "volume_ratio": 2.79,
-        "close": 39.41,
+        "box_top": 41.23,
+        "volume_ratio": 1.23,
+        "close": 39.29,
         "earnings_date": null
       },
       {
@@ -211,13 +229,13 @@
         "video_title": "THE #1 STOCK TO BUY FOR 2027 (listed as: 7 Stocks To BUY & HOLD For 2027)",
         "video_url": "https://www.youtube.com/watch?v=ILg6bzYJaXc",
         "status": "watch",
-        "note": "over box top 210.97 by 0.9% but only 0.99x vol (<1.5x); needs a volume close; 2% off 52-wk high; $513.0B",
+        "note": "2.6% under 14-day box top 216.19 (0.70x vol); needs close above 216.19 on >=1.5x vol (max buy 222.68); 3% off 52-wk high; $507.3B",
         "max_buy": null,
         "stop": null,
         "lock": null,
-        "box_top": 210.97,
-        "volume_ratio": 0.99,
-        "close": 212.92,
+        "box_top": 216.19,
+        "volume_ratio": 0.7,
+        "close": 210.54,
         "earnings_date": null
       },
       {
@@ -231,13 +249,13 @@
         "video_title": "THE #1 STOCK TO BUY FOR 2027 (listed as: 7 Stocks To BUY & HOLD For 2027)",
         "video_url": "https://www.youtube.com/watch?v=ILg6bzYJaXc",
         "status": "watch",
-        "note": "4.9% under 14-day box top 296.69 (0.56x vol); needs close above 296.69 on >=1.5x vol (max buy 305.59); downtrend (below falling 50-day avg); 31% off 52-wk high; $3.43T",
+        "note": "5.2% under 14-day box top 296.69 (0.55x vol); needs close above 296.69 on >=1.5x vol (max buy 305.59); downtrend (below falling 50-day avg); 31% off 52-wk high; $3.42T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 296.69,
-        "volume_ratio": 0.56,
-        "close": 282.05,
+        "volume_ratio": 0.55,
+        "close": 281.25,
         "earnings_date": null
       },
       {
@@ -251,13 +269,13 @@
         "video_title": "THE #1 STOCK TO BUY FOR 2027 (listed as: 7 Stocks To BUY & HOLD For 2027)",
         "video_url": "https://www.youtube.com/watch?v=ILg6bzYJaXc",
         "status": "watch",
-        "note": "9.2% under 14-day box top 198.78 (0.49x vol); needs close above 198.78 on >=1.5x vol (max buy 204.74); downtrend (below falling 50-day avg); 52% off 52-wk high; $69.5B",
+        "note": "11.4% under 14-day box top 198.78 (0.47x vol); needs close above 198.78 on >=1.5x vol (max buy 204.74); downtrend (below falling 50-day avg); 54% off 52-wk high; $67.8B",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 198.78,
-        "volume_ratio": 0.49,
-        "close": 180.58,
+        "volume_ratio": 0.47,
+        "close": 176.13,
         "earnings_date": null
       },
       {
@@ -271,13 +289,13 @@
         "video_title": "THE #1 STOCK TO BUY FOR 2027 (listed as: 7 Stocks To BUY & HOLD For 2027)",
         "video_url": "https://www.youtube.com/watch?v=ILg6bzYJaXc",
         "status": "watch",
-        "note": "6.3% under 14-day box top 145.93 (0.59x vol); needs close above 145.93 on >=1.5x vol (max buy 150.31); downtrend (below falling 50-day avg); 44% off 52-wk high; $3.28T",
+        "note": "7.6% under 14-day box top 145.93 (0.52x vol); needs close above 145.93 on >=1.5x vol (max buy 150.31); downtrend (below falling 50-day avg); 45% off 52-wk high; $3.24T",
         "max_buy": null,
         "stop": null,
         "lock": null,
         "box_top": 145.93,
-        "volume_ratio": 0.59,
-        "close": 136.67,
+        "volume_ratio": 0.52,
+        "close": 134.85,
         "earnings_date": null
       },
       {
