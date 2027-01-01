@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T17:52:52-07:00",
+ "generated_at": "2026-12-31T17:53:23-07:00",
  "as_of": "2026-12-31",
  "account": {
   "cash_usd": 25.58
@@ -77,16 +77,6 @@
    "note": "8.1% below box top 41.84 (0.52x vol); needs close > 41.84 on >=1.5x"
   },
   {
-   "ticker": "KMX",
-   "close": 57.44,
-   "trigger": 61.56,
-   "max_buy": 63.41,
-   "vol_x": 0.76,
-   "status": "WATCHING",
-   "needs": "close above 61.56 on \u22651.5\u00d7 volume",
-   "note": "6.7% below box top 61.56 (0.76x vol); needs close > 61.56 on >=1.5x"
-  },
-  {
    "ticker": "NLST",
    "close": 6.48,
    "trigger": 6.85,
@@ -125,16 +115,6 @@
    "status": "WATCHING",
    "needs": "close above 28.41 on \u22651.5\u00d7 volume",
    "note": "5.0% below box top 28.41 (0.64x vol); needs close > 28.41 on >=1.5x"
-  },
-  {
-   "ticker": "RLAY",
-   "close": 24.72,
-   "trigger": 26.25,
-   "max_buy": 27.04,
-   "vol_x": 0.58,
-   "status": "TRENDING",
-   "needs": "close above 26.25 on \u22651.5\u00d7 volume",
-   "note": "5.8% below box top 26.25 (0.58x vol); needs close > 26.25 on >=1.5x"
   },
   {
    "ticker": "SSNC",
